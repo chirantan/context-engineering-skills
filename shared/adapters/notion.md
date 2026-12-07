@@ -12,6 +12,18 @@ Use when setup selects Notion. This is connector guidance, not a bundled network
 
 ## Read reliably
 
+### One database, several saved views
+
+Map the unified log to one existing or explicitly authorized Notion database per workspace. Use properties for Who (agent name), What (one-line title plus an evidence link in the body or a link property), When (date with time and zone), Type (select: `work`, `routine`, `decision`, `event`, `achievement`), and Relevance tags (agent-name multi-select or relation to the Agent Registry). Map the journal, decision and event roles to that same data source. Use page identity plus operation identity for reconciliation; record the store's creation time/cursor separately when needed for reliable catch-up. Do not change published rows to send a nudge: attach tags when appending the work entry, or append a linked correction if its routing changes later.
+
+Save views per agent and per type. An agent's catch-up view filters Relevance tags to that agent and the unread interval; an achievement view filters Type to `achievement`. All views expose the same records, including session checkpoints and routine runs. They do not create an event bus or duplicate trails. The Agent Registry supplies purposes and routing; a tag or filtered view is not a permission boundary.
+
+Prefer saved views for wake-time catch-up because Notion query allowances are limited and vary by connector/plan. Verify the actual filters, ordering and complete page metadata, not just the view title. A tag-only view sorted newest first is insufficient by itself: combine it with the private last-read marker, a fixed scan boundary and verified pagination. If the connector cannot constrain or resume the unread slice, report that setup limitation instead of loading the whole trail. Keep the marker unchanged on quota exhaustion or incomplete coverage. One logical catch-up can require multiple page requests; never call a capped first page complete. A last-read marker reduces the slice but does not bypass a connector's query allowance.
+
+Only the named writer appends an entry. Preserve corrections and checkpoint transitions as new rows linked to earlier rows. When a handoff requires a receiver receipt/backlink, append the receiving record and relationship rather than editing the sender's log row. Use the existing recoverable-write procedure to verify both ends.
+
+### Other scoped reads
+
 Prefer structured row queries when supported. With SQL, fetch schemas first and use parameters for values; never guess column names. Some connectors throttle filtered requests even when their documentation describes rows mode as unrestricted. Respond to the actual error. A matching saved view with full pagination can provide a fallback; otherwise report unknown coverage.
 
 Follow `has_more` and cursor fields until the intended population is exhausted. Validate unchanged filters across pages. Search results and query caps cannot prove absence. A materialized view is current only for its observed scope and time.

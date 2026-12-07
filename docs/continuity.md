@@ -15,6 +15,14 @@ flowchart LR
 
 There is no central chat transcript to replay. There is also no push synchronization: open sessions refresh governing sources at the next relevant action. A store does not lock writers or deliver notifications merely because all clients can access it.
 
+## Use the existing trail to catch attention
+
+The work or routine entry an agent already writes carries relevance tags derived from the Agent Registry. The next agent sees that same entry in its catch-up view on wake. There is no extra notification record or parallel event bus. Decisions, session checkpoints, distinct events and achievements share the same append-only log per workspace. A directed nudge tags one named agent; the achievement trail is a `Type = achievement` view. Portable routine definitions say what to run, when, who owns it, what output to expect and where to log that run.
+
+One logical catch-up read per agent per wake keeps coordination query starts linear as the team grows: for one wake each, N agents make N filtered reads rather than N × (N − 1) cross-agent reads. This is a query-shape argument, not a measured token or cost guarantee. Pagination, relevant-entry volume, routing lookups and necessary artifact verification still cost work; tagging every entry to everyone can make total retrieved text quadratic again. Keep tags selective and preserve the [last-read boundary](../shared/model.md#catch-up-and-last-read-markers) across failures.
+
+The [source-sync record](notion-sync.md) tracks which design decisions this package reflects. Store selection and markers stay in private workspace configuration; separate business and personal stores are not joined by a relevance tag. The package supplies contracts, not a hosted log, scheduler or automatic migration.
+
 The [handoff contract](../shared/handoff.md) preserves project identity, exact packet revision, sources, decision scope, applied principles, actual checks, uncertainty and next action. Receipt and acceptance are separate from the sender's preparation. A partial receipt can be a correct outcome when independent work can proceed and a dependency remains blocked.
 
 ## Five principles in one work loop

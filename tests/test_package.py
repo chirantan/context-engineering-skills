@@ -55,6 +55,67 @@ class ConfigTests(unittest.TestCase):
                 configure.create_config(p, self.config)
             self.assertEqual(p.read_bytes(), before)
 
+    def unified_config(self):
+        config = copy.deepcopy(self.config)
+        config["roles"] = {x: {"locator": x + ".json"} for x in configure.REQUIRED["resume"]}
+        for role in ("log", "journal", "decisions", "events"):
+            config["roles"][role] = {"locator": "log", "fields": {"type": "Type"}}
+        config["roles"]["agents"] = {"locator": "agents.json"}
+        config["roles"]["routines"] = {"locator": "routines.json"}
+        config["catch_up"] = {"agents": {
+            "Finch": {"marker": "markers/finch.json", "view": "views/finch"},
+            "Pebble": {"marker": "markers/pebble.json"},
+        }}
+        config["verification"].update(read="pass", enumerate="pass", evidence=["Synthetic scoped log and boundary inspected."])
+        return config
+
+    def test_unified_roles_share_one_log_without_write_authority(self):
+        config = self.unified_config()
+        self.assertEqual(configure.validate(config, "resume"), [])
+        self.assertEqual(configure.validate(config, "preserve"), [])
+        self.assertEqual(config["mode"], "read-only")
+        self.assertEqual(config["verification"]["write"], "untested")
+
+    def test_unified_log_rejects_parallel_journal_decision_or_event_store(self):
+        for role in ("journal", "decisions", "events"):
+            with self.subTest(role=role):
+                config = self.unified_config()
+                config["roles"][role]["locator"] = "separate-trail"
+                self.assertTrue(any(f"roles.{role}" in e for e in configure.validate(config)))
+
+    def test_catch_up_needs_identity_marker_and_registry(self):
+        config = self.unified_config()
+        del config["catch_up"]["agents"]
+        self.assertTrue(any("catch_up.agents" in e for e in configure.validate(config)))
+        config = self.unified_config()
+        del config["catch_up"]["agents"]["Finch"]["marker"]
+        self.assertTrue(any("Finch.marker" in e for e in configure.validate(config)))
+        config = self.unified_config()
+        config["catch_up"]["agents"]["Pebble"]["marker"] = "markers/finch.json"
+        self.assertTrue(any("separate last-read marker" in e for e in configure.validate(config)))
+        for missing in ("log", "agents"):
+            config = self.unified_config()
+            del config["roles"][missing]
+            self.assertTrue(any("mapping for " + missing in e for e in configure.validate(config)))
+        config = self.unified_config()
+        del config["catch_up"]
+        self.assertEqual(configure.validate(config), [])
+        self.assertTrue(any("catch_up" in e for e in configure.validate(config, "resume")))
+
+    def test_malformed_catch_up_fails_without_crashing(self):
+        for value in (None, [], "view", {}, {"agents": []}, {"agents": {}}, {"agents": {"": {}}}, {"agents": {"Finch": None}}, {"agents": {"Finch": {"marker": [], "view": []}}}):
+            with self.subTest(value=value):
+                config = self.unified_config()
+                config["catch_up"] = value
+                self.assertTrue(configure.validate(config))
+
+    def test_catch_up_view_optional_and_credentials_still_rejected(self):
+        config = self.unified_config()
+        del config["catch_up"]["agents"]["Finch"]["view"]
+        self.assertEqual(configure.validate(config, "resume"), [])
+        config["catch_up"]["agents"]["Finch"]["access_token"] = "synthetic-secret"
+        self.assertTrue(any("credentials" in e for e in configure.validate(config)))
+
     def test_symlink_config_not_followed(self):
         with tempfile.TemporaryDirectory() as tmp:
             target, link = Path(tmp).resolve() / "target", Path(tmp).resolve() / "config.json"

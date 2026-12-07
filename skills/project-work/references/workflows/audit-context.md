@@ -16,6 +16,7 @@ Choose checks appropriate to the system. Unconfigured optional roles are not fai
 | Source authority | Applicable instructions and active decisions have compatible scope and explicit supersession; timestamps alone do not decide |
 | Canonical ownership | Each artifact in the declared population has a current route; each route points to the intended artifact; duplicate ownership is investigated |
 | Working continuity | Unfinished records have a goal, current evidence, usable source links and an exact next step; a claimed handoff has a real receiver |
+| Wake catch-up | One configured log, purpose-based relevance tags, immutable writer-owned entries, and markers that do not skip unread or partially fetched entries; work records themselves carry attention without duplicate notification trails |
 | Decision preservation | Relevant approved decisions are represented with authority evidence and correct status |
 | Derived state | Summaries incorporate the relevant source changes and identify their source revisions/as-of boundary |
 | Write completion | Multi-record operations are verified or visibly pending; retries have not created duplicate identities |

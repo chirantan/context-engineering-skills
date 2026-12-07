@@ -2,7 +2,15 @@
 
 Status: public development preview for user testing; cross-provider stable-release gate pending. The recorded Claude authentication failure remains unresolved by these historical trials.
 
-## Short workflow names
+## Unified log and wake catch-up contracts
+
+The current deterministic suite passes 50 tests. Five new configuration tests cover a shared log locator for journal/decision/event roles, agent and marker requirements, malformed catch-up configuration, optional saved views, and credential exclusion. Legacy mappings remain supported until an authorized cutover. These tests validate configuration, not remote filtering, scheduler execution or model behavior.
+
+The shared model, save/resume/audit guidance and adapters now describe how the existing work trail carries attention. Published log entries remain immutable; handoff relationships use appended records. The package still has nine skills. The [sync record](notion-sync.md) records the source decisions and explicit exclusions.
+
+The startup text measurement was rerun for the larger instructions, with the [preceding measurement](../evals/results/startup-tokens-before-unified-log.json) preserved. It does not exercise a live unified-log catch-up or establish its token savings. Historical behavioral evidence below remains unchanged and is not a pass claim for this new contract. Live saved-view pagination, marker recovery and cross-runtime routine behavior remain to be tested in a configured store.
+
+## Earlier short workflow names update
 
 The workflows are now `save`, `resume-context` and `audit-context`. The router, standalone metadata, current evaluation scenarios and client setup guides use those names. The deterministic suite passes 45 tests, including a new regression that retains original behavioral evidence in the bundle while excluding obsolete skill folders. All nine skill-format validators pass; the full bundle rebuilds byte-identically after extraction. The refreshed startup measurement reproduces with the renamed entry point.
 

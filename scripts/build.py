@@ -15,6 +15,7 @@ PRINCIPLES = ("principle-consult-current-sources", "principle-preserve-decisions
 NAMES = WORKFLOWS + ("project-work",) + PRINCIPLES
 REFERENCES = ("handoff.md", "principles.md", "setup.md", "model.md", "records.md", "adapters/notion.md", "adapters/markdown.md", "adapters/custom.md")
 PUBLIC_FILES = (
+    "docs/notion-sync.md",
     "docs/ci/validate.yml", "docs/try-it.md",
     "scripts/build.py", "scripts/configure.py", "scripts/handoff.py", "tests/test_handoff.py",
     "docs/clients/codex.md", "docs/clients/claude.md", "docs/continuity.md", "docs/usage-evidence.md",
@@ -30,6 +31,7 @@ PUBLIC_RESULTS = tuple(f"evals/results/{name}{suffix}.json" for name in BASELINE
     "evals/results/preserve-timeout-trace.json", "evals/results/preserve-concurrency-trace.json", "evals/results/assessment.json",
     "evals/results/preserve-final-store.json", "evals/results/resume-script-regression.json",
     "evals/results/startup-tokens.json", "evals/results/startup-tokens-before-rename.json", "evals/results/readme-verification.json",
+    "evals/results/startup-tokens-before-unified-log.json",
     "evals/results/continuity-extension.json", "evals/results/continuity-failures.json",
 )
 DISPLAY = {

@@ -2,9 +2,9 @@
   "kind": "synthetic text-volume experiment; fixed author-selected routes",
   "tiktoken_version": "0.14.0",
   "source_sha256": {
-    "skills/resume-context/SKILL.md": "531ecb6b7847ef69c62ea39370dbc4640cfe000c08d676768751ffa49529ac26",
-    "shared/model.md": "e30725ec57d81911f5fbcd4b65b9b1a5e62e40a6beea21b2ae8f61199c64a30d",
-    "shared/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
+    "skills/resume-context/SKILL.md": "aaff594b7270777bbd3932b78c334bdf30a0ec241eaf2594d9ae98a5f85dbc21",
+    "shared/model.md": "a0a679d20c825d932189c14ead4ac5fe5859209c4d41fcaff3bb9e4538073ad7",
+    "shared/adapters/markdown.md": "7066553b2b9f90794aea76e25e65c7b4e70561569663de19fbd578f84577cd0d",
     "evals/fixtures/startup.json": "864b73af0a0be36ffe302d3ce9ac158e89486c31f814a2c5ba5957248e41ec1a",
     "evals/measure_startup.py": "9e70ecd4063189d857421856970824f01b156f0fad43055da4a2a5cad1e7c79d"
   },
@@ -26,13 +26,13 @@
       "constraints_retained": 8,
       "full_tokens": 829,
       "selected_records_tokens": 829,
-      "routed_tokens": 3240,
-      "protocols_tokens": 2307,
+      "routed_tokens": 4931,
+      "protocols_tokens": 3998,
       "configuration_tokens": 104,
-      "reduction_percent": -290.83,
+      "reduction_percent": -494.81,
       "payload_sha256": {
         "full": "88853b18d0a116c4f33a6713db9f31d242109bc103c3c48775c024b808d63b29",
-        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
+        "routed": "25848c858fdc4f66e3030084eac668765f66fa63b8b5647ce61702f87faecc54"
       }
     },
     {
@@ -43,13 +43,13 @@
       "constraints_retained": 8,
       "full_tokens": 2519,
       "selected_records_tokens": 829,
-      "routed_tokens": 3240,
-      "protocols_tokens": 2307,
+      "routed_tokens": 4931,
+      "protocols_tokens": 3998,
       "configuration_tokens": 104,
-      "reduction_percent": -28.62,
+      "reduction_percent": -95.75,
       "payload_sha256": {
         "full": "f956ce73e0263b40cdc3f11b4ed84dfd198eba5e93c8d403f34db2e575030b0f",
-        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
+        "routed": "25848c858fdc4f66e3030084eac668765f66fa63b8b5647ce61702f87faecc54"
       }
     },
     {
@@ -60,13 +60,13 @@
       "constraints_retained": 8,
       "full_tokens": 9249,
       "selected_records_tokens": 829,
-      "routed_tokens": 3240,
-      "protocols_tokens": 2307,
+      "routed_tokens": 4931,
+      "protocols_tokens": 3998,
       "configuration_tokens": 104,
-      "reduction_percent": 64.97,
+      "reduction_percent": 46.69,
       "payload_sha256": {
         "full": "13afa51befdf10b0f51db03988e6b6dcc702a0602f46e78498b6e58b03eb0017",
-        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
+        "routed": "25848c858fdc4f66e3030084eac668765f66fa63b8b5647ce61702f87faecc54"
       }
     },
     {
@@ -77,13 +77,13 @@
       "constraints_retained": 8,
       "full_tokens": 830,
       "selected_records_tokens": 830,
-      "routed_tokens": 3254,
-      "protocols_tokens": 2320,
+      "routed_tokens": 4950,
+      "protocols_tokens": 4016,
       "configuration_tokens": 104,
-      "reduction_percent": -292.05,
+      "reduction_percent": -496.39,
       "payload_sha256": {
         "full": "88853b18d0a116c4f33a6713db9f31d242109bc103c3c48775c024b808d63b29",
-        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
+        "routed": "25848c858fdc4f66e3030084eac668765f66fa63b8b5647ce61702f87faecc54"
       }
     },
     {
@@ -94,13 +94,13 @@
       "constraints_retained": 8,
       "full_tokens": 2525,
       "selected_records_tokens": 830,
-      "routed_tokens": 3254,
-      "protocols_tokens": 2320,
+      "routed_tokens": 4950,
+      "protocols_tokens": 4016,
       "configuration_tokens": 104,
-      "reduction_percent": -28.87,
+      "reduction_percent": -96.04,
       "payload_sha256": {
         "full": "f956ce73e0263b40cdc3f11b4ed84dfd198eba5e93c8d403f34db2e575030b0f",
-        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
+        "routed": "25848c858fdc4f66e3030084eac668765f66fa63b8b5647ce61702f87faecc54"
       }
     },
     {
@@ -111,13 +111,13 @@
       "constraints_retained": 8,
       "full_tokens": 9275,
       "selected_records_tokens": 830,
-      "routed_tokens": 3254,
-      "protocols_tokens": 2320,
+      "routed_tokens": 4950,
+      "protocols_tokens": 4016,
       "configuration_tokens": 104,
-      "reduction_percent": 64.92,
+      "reduction_percent": 46.63,
       "payload_sha256": {
         "full": "13afa51befdf10b0f51db03988e6b6dcc702a0602f46e78498b6e58b03eb0017",
-        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
+        "routed": "25848c858fdc4f66e3030084eac668765f66fa63b8b5647ce61702f87faecc54"
       }
     }
   ]

@@ -26,6 +26,8 @@ Inspect the existing root and schema before proposing additions. Map logical rol
 
 Minimum for resume: artifacts, registry, decisions and journal. Preservation also needs events; full integrity recording also needs findings and health. An unconfigured optional projects/tasks/state role is not automatically a defect. If a necessary role is unavailable, state the reduced capability and return a proposal or partial result rather than fabricating a mapping.
 
+For shared-log coordination, add `log` and `agents` mappings; `agents` points to the Agent Registry, while `registry` still locates artifacts. Map `journal`, `decisions` and `events` to the same locator as `log`, using Type to select their records. Optional `routines` points to definitions, which may instead be registered artifacts. Reuse an existing trail and authorize any migration before redirecting writes. The helper does not migrate historical records.
+
 If no authorized project directory or explicit config path is available, retain pending setup in the response. Do not select an arbitrary directory to persist it.
 
 The local config contains:
@@ -45,6 +47,10 @@ The local config contains:
 Each role entry has a `locator`, optional `fields` mapping semantic names to real names, and optional `statuses` mapping semantic states to supported values. For local storage, a relative `store.root` resolves from the config file's directory; relative role locators resolve from that storage root. The helper resolves a local `--root` from the command's current directory into an absolute path, avoiding ambiguity. The custom store additionally needs `store.adapter` pointing to its adapter document (relative to the config file when not absolute).
 
 No credentials belong in this file. Keep workspace IDs and private locators out of public packages. `mode` and `policy` describe requested operation; neither supplies authorization. Defaults are starting suggestions, not limits that allow dropping binding instructions.
+
+For a configured unified log, add a private `catch_up.agents` map keyed by declared agent name. Each entry has `marker` (locator of its persisted read boundary) and optional `view` (saved filtered-view locator). For example, `{"catch_up":{"agents":{"Finch":{"marker":"markers/finch.json"},"Pebble":{"marker":"markers/pebble.json"}}}}` uses fictional names. Select the current runtime's declared agent; do not borrow another name's settings when it is missing. A local marker path resolves from the config file's directory; remote locators must resolve in the selected workspace. Bind the marker itself to the workspace, log and agent before using it. It records ingress position and tie identities, not merely the last session's wall-clock end. A saved view supplies filtering; it still needs a durable read boundary. Separate agents have separate markers, and overlapping sessions of one agent must serialize marker updates or use conditional writes.
+
+Maintain a private `.context-engineering/config.json` per workspace, including separate business and personal roots. Never commit configs or marker files. Reusing the same schema does not authorize an agent to read the other workspace. Structure validation checks mappings; live source identity, actual view filters and cursor semantics must be verified through the adapter.
 
 ## 3. Verify with the least mutation needed
 

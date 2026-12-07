@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from urllib.parse import parse_qsl, urlparse
 
-ROLES = {"artifacts", "registry", "journal", "decisions", "events", "state", "findings", "health", "projects", "tasks", "principles"}
+ROLES = {"artifacts", "registry", "journal", "decisions", "events", "state", "findings", "health", "projects", "tasks", "principles", "log", "agents", "routines"}
 REQUIRED = {
     "resume": {"artifacts", "registry", "journal", "decisions"},
     "preserve": {"artifacts", "registry", "journal", "decisions", "events"},
@@ -87,6 +87,40 @@ def validate(config, ready=None):
             mapping = entry.get(field, {})
             if not isinstance(mapping, dict) or not all(nonempty(k) and nonempty(v) for k, v in mapping.items()):
                 errors.append(f"roles.{role}.{field} must map nonempty strings")
+    log = roles.get("log")
+    if isinstance(log, dict) and nonempty(log.get("locator")):
+        for role in ("journal", "decisions", "events"):
+            entry = roles.get(role)
+            if isinstance(entry, dict) and entry.get("locator") != log["locator"]:
+                errors.append(f"roles.{role} must use the unified log locator; select its records by Type")
+        if ready and "catch_up" not in config:
+            errors.append("a configured unified log requires catch_up before readiness")
+    if "catch_up" in config:
+        catch_up = config["catch_up"]
+        if not isinstance(catch_up, dict):
+            errors.append("catch_up must be an object")
+        else:
+            agents = catch_up.get("agents")
+            if not isinstance(agents, dict) or not agents:
+                errors.append("catch_up.agents must map declared agent names to read settings")
+            else:
+                markers = set()
+                for agent, settings in agents.items():
+                    if not nonempty(agent) or not isinstance(settings, dict):
+                        errors.append("catch_up.agents requires nonempty names and object settings")
+                        continue
+                    marker = settings.get("marker")
+                    if not nonempty(marker):
+                        errors.append(f"catch_up.agents.{agent}.marker must be nonempty")
+                    elif marker in markers:
+                        errors.append("each agent requires a separate last-read marker")
+                    else:
+                        markers.add(marker)
+                    if "view" in settings and not nonempty(settings["view"]):
+                        errors.append(f"catch_up.agents.{agent}.view must be a nonempty saved-view locator")
+        for role in ("log", "agents"):
+            if role not in roles:
+                errors.append(f"catch_up requires a mapping for {role}")
     verification = config.get("verification")
     if not isinstance(verification, dict):
         errors.append("verification must be an object")

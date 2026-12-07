@@ -25,16 +25,16 @@ Both arms preserve the current records verbatim. Routing is fixed by the fixture
 
 | Encoding | Archived notes | Full replay tokens | Routed startup tokens | Reduction versus replay |
 | --- | ---: | ---: | ---: | ---: |
-| o200k_base | 0 | 829 | 3,240 | -290.83% |
-| o200k_base | 10 | 2,519 | 3,240 | -28.62% |
-| o200k_base | 50 | 9,249 | 3,240 | +64.97% |
-| cl100k_base | 0 | 830 | 3,254 | -292.05% |
-| cl100k_base | 10 | 2,525 | 3,254 | -28.87% |
-| cl100k_base | 50 | 9,275 | 3,254 | +64.92% |
+| o200k_base | 0 | 829 | 4,931 | -494.81% |
+| o200k_base | 10 | 2,519 | 4,931 | -95.75% |
+| o200k_base | 50 | 9,249 | 4,931 | +46.69% |
+| cl100k_base | 0 | 830 | 4,950 | -496.39% |
+| cl100k_base | 10 | 2,525 | 4,950 | -96.04% |
+| cl100k_base | 50 | 9,275 | 4,950 | +46.63% |
 
-A negative reduction means the skills' instruction overhead made the routed payload larger. At 50 archived notes, the `o200k_base` result is 9,249 → 3,240 tokens, a 65.0% reduction. At zero notes, it is 829 → 3,240. Both results belong in the claim.
+A negative reduction means the skills' instruction overhead made the routed payload larger. At 50 archived notes, the `o200k_base` result is 9,249 → 4,931 tokens, a 46.7% reduction. At zero notes, it is 829 → 4,931. Both results belong in the claim.
 
-The routed `o200k_base` payload contains 829 tokens of request and current records, 2,307 tokens of protocol text, and 104 tokens of fixture configuration. Its size stays constant here because the task and applicable evidence stay constant. Real work can require older sources, new constraints or several retrieval rounds.
+The routed `o200k_base` payload contains 829 tokens of request and current records, 3,998 tokens of protocol text, and 104 tokens of fixture configuration. Its size stays constant here because the task and applicable evidence stay constant. Real work can require older sources, new constraints or several retrieval rounds.
 
 This supports keeping unrelated history out of startup for an established project. It does not show that these skills beat another retrieval system. The replay baseline is deliberately simple. The named encodings are not measurements of Claude's tokenizer.
 
@@ -56,7 +56,7 @@ The first tokenizer load may download encoding data. The measurement itself make
 
 [Fixture](../evals/fixtures/startup.json) · [Measurement script](../evals/measure_startup.py) · [Raw counts and input hashes](../evals/results/startup-tokens.json)
 
-These counts use the current `resume-context` entry point. The [pre-rename measurement](../evals/results/startup-tokens-before-rename.json) preserves the earlier names, counts and source hashes.
+These counts use the current `resume-context` entry point and the enlarged shared model. The [pre-rename measurement](../evals/results/startup-tokens-before-rename.json) and [pre-unified-log measurement](../evals/results/startup-tokens-before-unified-log.json) preserve earlier counts and source hashes. The fixture still uses its original record mapping; it measures the full instruction text but does not exercise the new log, saved-view filtering, registry routing or read-marker persistence. A team catch-up benchmark is still needed.
 
 ## Behavioral evidence behind the use cases
 
@@ -72,7 +72,7 @@ The independent runners used one agent per skill, with targeted reruns after fix
 
 ## Actual runtime evidence is separate
 
-The project-work extension includes a successful live Codex sender and fresh Codex receiver control. Claude authentication prevented the cross-provider trial from reaching project work. The [current test report](test-results.md) records full-run usage, including substantial repeated and cached input. The fixed 3,240-token resume payload is not the measured cost of those runs. There is no matched no-skill runtime baseline, so no production efficiency claim follows.
+The project-work extension includes a successful live Codex sender and fresh Codex receiver control. Claude authentication prevented the cross-provider trial from reaching project work. The [current test report](test-results.md) records full-run usage, including substantial repeated and cached input. The fixed 4,931-token resume payload is not the measured cost of those runs. There is no matched no-skill runtime baseline, so no production efficiency claim follows.
 
 ## Evidence to collect next
 
