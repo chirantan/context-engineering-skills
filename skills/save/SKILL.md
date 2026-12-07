@@ -1,10 +1,10 @@
 ---
-name: preserve-project-knowledge
+name: save
 description: Preserve useful project reasoning, decisions and artifacts during work or before a handoff, interruption or session close. Classify information into appropriate durable records, reconcile related writes, and leave an exact recovery step when persistence is incomplete. Includes first-use context-store setup.
 license: MIT
 ---
 
-# Preserve project knowledge
+# Save
 
 Make useful work recoverable and findable while preserving the strength and provenance of each claim. Checkpoint before continuity is at risk; session close is reconciliation, not the first save.
 

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Audit Context Integrity"
-  short_description: "Check context health, coverage and safe repairs"
-  default_prompt: "Use $audit-context-integrity for the current project work within the authorized scope."

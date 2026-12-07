@@ -17,8 +17,8 @@ The local mapping lives at `.context-engineering/config.json` under your project
 Python 3.10+ is optional for the local setup helper. The instructions also work through the agent's normal tools. After choosing local storage, the helper can create an unverified configuration:
 
 ```sh
-python3 skills/resume-project-work/scripts/configure.py init --store markdown --root ./context --output .context-engineering/config.json
-python3 skills/resume-project-work/scripts/configure.py validate .context-engineering/config.json
+python3 skills/resume-context/scripts/configure.py init --store markdown --root ./context --output .context-engineering/config.json
+python3 skills/resume-context/scripts/configure.py validate .context-engineering/config.json
 ```
 
 For Notion, use `--store notion` with the existing root URL. The helper writes only a local configuration file. The agent still needs to map the live schema and verify access. It creates no remote databases by itself.
@@ -27,7 +27,7 @@ For Notion, use `--store notion` with the existing root URL. The helper writes o
 
 Add a project instruction in each participating client, adapted to your authorization boundaries:
 
-> At the start of project work, use resume-project-work with this project's context configuration. After material progress or before a handoff, use preserve-project-knowledge within the current task's write permissions. Link the artifact and record what was actually verified. Before depending on shared state that may have changed, refresh its governing sources. Use audit-context-integrity when context is contradictory or a health check is requested.
+> At the start of project work, use resume-context with this project's context configuration. After material progress or before a handoff, use save within the current task's write permissions. Link the artifact and record what was actually verified. Before depending on shared state that may have changed, refresh its governing sources. Use audit-context when context is contradictory or a health check is requested.
 
 This is a protocol the agent follows when it runs. It is not a background notification service, scheduling mechanism or guarantee that all open chats hold identical state. Concurrent writers must follow the chosen adapter's coordination rules.
 
@@ -36,3 +36,17 @@ This is a protocol the agent follows when it runs. It is not a background notifi
 Have one agent preserve a small real work segment. Open a fresh conversation with another configured agent and ask it to resume read-only. Check whether it identifies the governing decision and exact unfinished step, with source links. Ask it what remains unverified.
 
 If it cannot read the shared source or reconcile an authority conflict, a useful result is a precise dependency. Restore access or resolve that decision before proceeding with the affected work. Keep the original evidence available for review.
+
+## Updating an earlier installation
+
+The three workflow skills now use shorter names:
+
+| Earlier folder | Current folder |
+| --- | --- |
+| `preserve-project-knowledge` | `save` |
+| `resume-project-work` | `resume-context` |
+| `audit-context-integrity` | `audit-context` |
+
+Pull the updated repository. Install the three current folders into each client's skill location and refresh the installed `project-work` folder with the updated bundled references. Preserve local customizations before replacing any installed folder. After checking those customizations, remove the obsolete workflow folders from that client's skill location to avoid duplicate discovery. Update any project instructions that name the old skills, then open a fresh session and verify the new names load.
+
+No aliases under the old names are shipped. Existing context-store configuration, records and handoff packets keep their identities. Historical test artifacts retain the names and hashes recorded during those runs; new scenario definitions target the current names.

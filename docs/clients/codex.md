@@ -1,13 +1,20 @@
 # Codex setup
 
-Copy the complete `project-work` skill folder into your project's `.agents/skills/`. Optionally install the three workflow skills and five principles beside it for direct invocation. Keep every folder's supporting files. Codex discovers repository skills through `.agents/skills`; user-wide installation uses the same folder under your home directory. Avoid installing multiple copies with the same name. [Official skill locations](https://learn.chatgpt.com/docs/build-skills).
+Copy `project-work`, `save`, `resume-context` and `audit-context` into your project's `.agents/skills/` to enable the entry point and three direct workflow commands. The five principle skills are optional separate installs. Keep every folder's supporting files. Codex discovers repository skills through `.agents/skills`; user-wide installation uses the same folder under your home directory. Avoid installing multiple copies with the same name. [Official skill locations](https://learn.chatgpt.com/docs/build-skills).
 
-From the cloned package root, choose the project where you will test it. Replace the example path before running. The check stops if a skill is already installed so you can review that version first.
+From the cloned package root, choose the project where you will test it. Replace the example path before running. The loop leaves an existing installation in place so you can review that version before updating it.
 
 ```sh
 context_test_project="/absolute/path/to/your/project"
 mkdir -p "$context_test_project/.agents/skills"
-test ! -e "$context_test_project/.agents/skills/project-work" && cp -R skills/project-work "$context_test_project/.agents/skills/project-work"
+for skill in project-work save resume-context audit-context; do
+  destination="$context_test_project/.agents/skills/$skill"
+  if test -e "$destination" || test -L "$destination"; then
+    echo "Already installed: $skill. Review the existing version before updating."
+  else
+    cp -R "skills/$skill" "$destination"
+  fi
+done
 ```
 
 Merge this small instruction into the project's `AGENTS.md`, preserving existing project rules:
@@ -21,3 +28,9 @@ Run the store setup once if needed. The context database is your choice; install
 Ask another client to receive a small packet and write its own receipt. Check the exact packet digest, source refresh and artifact verification. A successful sender run alone does not establish receiver readiness. See [continuity](../continuity.md).
 
 The guide was checked against Codex CLI 0.155.1. Desktop, web and organization policies may expose different installation or access paths; verify discovery and store access in each participating runtime. Local CLI testing does not establish those other surfaces work.
+
+## Direct workflows
+
+Use `$save` to preserve progress, `$resume-context` to reconstruct current context, and `$audit-context` to inspect integrity. Keep `$project-work` as the routine entry point. The built-in `/resume` command retains its session-switching meaning.
+
+If you installed an earlier version, follow the [rename migration](../get-started.md#updating-an-earlier-installation).

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Save"
+  short_description: "Save useful work with verified recovery steps"
+  default_prompt: "Use $save for the current project work within the authorized scope."

@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOWS = ("resume-project-work", "preserve-project-knowledge", "audit-context-integrity")
+WORKFLOWS = ("resume-context", "save", "audit-context")
 PRINCIPLES = ("principle-consult-current-sources", "principle-preserve-decisions-and-scope", "principle-surface-conflicts", "principle-make-uncertainty-actionable", "principle-leave-work-verifiable")
 NAMES = WORKFLOWS + ("project-work",) + PRINCIPLES
 REFERENCES = ("handoff.md", "principles.md", "setup.md", "model.md", "records.md", "adapters/notion.md", "adapters/markdown.md", "adapters/custom.md")
@@ -24,10 +24,12 @@ PUBLIC_FILES = (
     "docs/get-started.md", "docs/development.md", "docs/warm-start-evidence.md",
     "evals/measure_startup.py", "evals/fixtures/startup.json",
 )
-PUBLIC_RESULTS = tuple(f"evals/results/{name}{suffix}.json" for name in WORKFLOWS for suffix in ("", "-additional", "-regression")) + (
+# Immutable behavioral evidence keeps the workflow names used in those trials.
+BASELINE_WORKFLOWS = ("resume-project-work", "preserve-project-knowledge", "audit-context-integrity")
+PUBLIC_RESULTS = tuple(f"evals/results/{name}{suffix}.json" for name in BASELINE_WORKFLOWS for suffix in ("", "-additional", "-regression")) + (
     "evals/results/preserve-timeout-trace.json", "evals/results/preserve-concurrency-trace.json", "evals/results/assessment.json",
     "evals/results/preserve-final-store.json", "evals/results/resume-script-regression.json",
-    "evals/results/startup-tokens.json", "evals/results/readme-verification.json",
+    "evals/results/startup-tokens.json", "evals/results/startup-tokens-before-rename.json", "evals/results/readme-verification.json",
     "evals/results/continuity-extension.json", "evals/results/continuity-failures.json",
 )
 DISPLAY = {
@@ -37,9 +39,9 @@ DISPLAY = {
     "principle-surface-conflicts": ("Surface Conflicts", "Expose conflicting authority and overlapping edits"),
     "principle-make-uncertainty-actionable": ("Make Uncertainty Actionable", "Turn missing evidence into precise next actions"),
     "principle-leave-work-verifiable": ("Leave Work Verifiable", "Leave artifacts and evidence a successor can check"),
-    "resume-project-work": ("Resume Project Work", "Resume from current evidence and unfinished work"),
-    "preserve-project-knowledge": ("Preserve Project Knowledge", "Save useful work with verified recovery steps"),
-    "audit-context-integrity": ("Audit Context Integrity", "Check context health, coverage and safe repairs"),
+    "resume-context": ("Resume Context", "Resume from current evidence and unfinished work"),
+    "save": ("Save", "Save useful work with verified recovery steps"),
+    "audit-context": ("Audit Context", "Check context health, coverage and safe repairs"),
 }
 
 

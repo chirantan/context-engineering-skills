@@ -1,4 +1,0 @@
-interface:
-  display_name: "Preserve Project Knowledge"
-  short_description: "Save useful work with verified recovery steps"
-  default_prompt: "Use $preserve-project-knowledge for the current project work within the authorized scope."

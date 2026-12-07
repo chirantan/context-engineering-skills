@@ -47,11 +47,11 @@ Traceability changes the next action. When a reviewer sees that a deployment pau
 
 A useful start means the agent can explain the current goal, identify the governing decision and take the next step. It also knows which evidence is missing.
 
-`resume-project-work` starts with a compact set of relevant sources. It follows references when there is a gap or conflict, while older history stays available for questions that need it. Binding constraints stay in the working context even when a retrieval budget is tight.
+`resume-context` starts with a compact set of relevant sources. It follows references when there is a gap or conflict, while older history stays available for questions that need it. Binding constraints stay in the working context even when a retrieval budget is tight.
 
-We measured the text involved in a reproducible synthetic example. With **50 archived notes**, replaying all records used **9,249 tokens**. Loading the current records plus the resume instructions, record model, local adapter and configuration used **3,243 tokens** with `o200k_base`: **64.9% fewer in that example**. All eight explicit constraints remained present. This measures the resume path; the project-work router, selected principles and handoff processing add task-dependent overhead.
+We measured the text involved in a reproducible synthetic example. With **50 archived notes**, replaying all records used **9,249 tokens**. Loading the current records plus the resume instructions, record model, local adapter and configuration used **3,240 tokens** with `o200k_base`: **65.0% fewer in that example**. All eight explicit constraints remained present. This measures the resume path; the project-work router, selected principles and handoff processing add task-dependent overhead.
 
-The overhead matters. With zero archived notes, the same comparison was **829 versus 3,243 tokens**. This supports a narrower claim: selective loading can keep irrelevant history out of startup as a project grows. It does not establish optimal token use, lower API bills or better answers. The experiment uses fixed routes; it does not test an agent's retrieval choices. [Inspect the method, full results and reproduction steps](docs/warm-start-evidence.md).
+The overhead matters. With zero archived notes, the same comparison was **829 versus 3,240 tokens**. This supports a narrower claim: selective loading can keep irrelevant history out of startup as a project grows. It does not establish optimal token use, lower API bills or better answers. The experiment uses fixed routes; it does not test an agent's retrieval choices. [Inspect the method, full results and reproduction steps](docs/warm-start-evidence.md).
 
 ## Why I built this
 
@@ -80,20 +80,22 @@ Choose local Markdown/JSON instead if that fits your workflow. Setup maps existi
 
 At a useful stopping point:
 
-> Use preserve-project-knowledge. Save what we decided and what remains unfinished, with links to the work and its verification.
+> Use save. Save what we decided and what remains unfinished, with links to the work and its verification.
 
 When you want a check:
 
-> Use audit-context-integrity. Check this project's context and handoffs. Report conflicts and missing evidence before making repairs.
+> Use audit-context. Check this project's context and handoffs. Report conflicts and missing evidence before making repairs.
 
 | Skill | Its part in the collaboration |
 | --- | --- |
 | `project-work` | Coordinate the work, relevant principles and verified handoff |
-| `resume-project-work` | Establish what governs the next action |
-| `preserve-project-knowledge` | Leave useful, verifiable context for the next participant |
-| `audit-context-integrity` | Find contradictions and gaps in the shared record |
+| `resume-context` | Establish what governs the next action |
+| `save` | Leave useful, verifiable context for the next participant |
+| `audit-context` | Find contradictions and gaps in the shared record |
 
 For routine use, activate `project-work` in each agent's project instructions. Follow the [Codex](docs/clients/codex.md) and [Claude Code](docs/clients/claude.md) guides. The [shared handoff contract](shared/handoff.md) binds a receiver's acknowledgement to the exact packet it checked. They can then run as part of normal work. Your client controls when instructions run; these skills do not supply a background scheduler or push updates into a conversation already in progress. Before relying on shared state again, the agent needs to refresh it.
+
+Claude Code commands: `/save`, `/resume-context`, `/audit-context`. In Codex, invoke `$save`, `$resume-context`, `$audit-context`. Install the corresponding workflow folders for direct invocation. [Updating an earlier installation](docs/get-started.md#updating-an-earlier-installation).
 
 ## Principles that carry across tools
 
@@ -103,7 +105,7 @@ The shared-store pattern already appears in the author's work. The packaged rout
 
 ## What has been checked
 
-The current helpers and package pass **44 automated tests**. The earlier three-workflow baseline passed **17 behavioral scenarios** exercised by three independent agents. Executed fault trials covered a save that succeeded despite a timeout and an edit that encountered a newer owner constraint. Other scenarios covered stale summaries, missing context and conflicting authority.
+The current helpers and package pass **45 automated tests**. The earlier three-workflow baseline passed **17 behavioral scenarios** exercised by three independent agents. Executed fault trials covered a save that succeeded despite a timeout and an edit that encountered a newer owner constraint. Other scenarios covered stale summaries, missing context and conflicting authority.
 
 The [test report](docs/test-results.md) distinguishes actual fixture writes from simulated context exercises. The [source audit](docs/source-audit.md) records the source system's remaining limits. The live Codex sender and fresh Codex receiver control passed, including a changed decision between sessions. Two independent failure trials preserved blocked outcomes and recovery steps. The Claude receiver stopped at expired local authentication before performing project work, so the cross-provider gate remains pending. Production reliability and token savings still need direct measurement.
 

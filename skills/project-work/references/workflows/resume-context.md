@@ -1,4 +1,4 @@
-# Resume project work
+# Resume context
 
 Enable useful work without making the user retell the project. Completion means the next action is grounded in current sources, with remaining uncertainty visible.
 

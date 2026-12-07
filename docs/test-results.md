@@ -2,9 +2,15 @@
 
 Status: public development preview for user testing; cross-provider stable-release gate pending. The recorded Claude authentication failure remains unresolved by these historical trials.
 
-## Project-work extension
+## Short workflow names
 
-The package now contains nine skills: the project-work entry point, three workflow skills and five principles. Forty-four deterministic tests pass; all nine standard skill validators pass. The new helper rejects mismatched packet digests, missing source checks, unavailable sources hidden by accepted receipts, pending operations presented as ready, and file locators outside the selected root.
+The workflows are now `save`, `resume-context` and `audit-context`. The router, standalone metadata, current evaluation scenarios and client setup guides use those names. The deterministic suite passes 45 tests, including a new regression that retains original behavioral evidence in the bundle while excluding obsolete skill folders. All nine skill-format validators pass; the full bundle rebuilds byte-identically after extraction. The refreshed startup measurement reproduces with the renamed entry point.
+
+This update changes names and packaging references, with no change to the workflow instructions beyond their names and headings. Historical behavioral evidence remains byte-for-byte unchanged. No new live Codex-to-Claude trial is claimed. Existing installations need the [rename migration](get-started.md#updating-an-earlier-installation).
+
+## Project-work extension before the rename
+
+The extension introduced nine skills: the project-work entry point, three workflow skills and five principles. Forty-four deterministic tests passed; all nine standard skill validators passed. The new helper rejects mismatched packet digests, missing source checks, unavailable sources hidden by accepted receipts, pending operations presented as ready, and file locators outside the selected root.
 
 A live Codex CLI sender used the installed router and relevant principles, saved an 18-person draft, ran the provided check, and preserved a packet awaiting review. The harness then changed the governing limit to 37 while leaving the old summary intact. Claude Code stopped before project work because its local OAuth session was expired and could not refresh. That is a blocked execution, not a continuity pass. The return leg remains unrun.
 

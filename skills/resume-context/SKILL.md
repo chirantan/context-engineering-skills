@@ -1,10 +1,10 @@
 ---
-name: resume-project-work
+name: resume-context
 description: Reconstruct a compact, trustworthy working context when starting or resuming project work across conversations, people, or tools. Locate current decisions, unfinished work and canonical artifacts, identify stale or conflicting state, and produce an executable next step. Includes first-use context-store setup.
 license: MIT
 ---
 
-# Resume project work
+# Resume context
 
 Enable useful work without making the user retell the project. Completion means the next action is grounded in current sources, with remaining uncertainty visible.
 

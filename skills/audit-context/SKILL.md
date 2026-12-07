@@ -1,10 +1,10 @@
 ---
-name: audit-context-integrity
+name: audit-context
 description: Audit a project's context store for stale state, contradictory authority, missing or duplicate canonical routes, incomplete handoffs and unverified writes. Report coverage separately from severity and perform only authorized repairs. Use for explicit context health checks or observed continuity failures. Includes first-use context-store setup.
 license: MIT
 ---
 
-# Audit context integrity
+# Audit context
 
 Determine whether the context needed for a defined task can be trusted. Test declared invariants against observed state; record what could not be checked. Audit health is a conclusion supported by evidence, not a completion label.
 

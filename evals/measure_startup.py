@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL_FILES = (
-    "skills/resume-project-work/SKILL.md",
+    "skills/resume-context/SKILL.md",
     "shared/model.md",
     "shared/adapters/markdown.md",
 )

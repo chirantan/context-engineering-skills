@@ -2,11 +2,11 @@
   "kind": "synthetic text-volume experiment; fixed author-selected routes",
   "tiktoken_version": "0.14.0",
   "source_sha256": {
-    "skills/resume-project-work/SKILL.md": "15ff3219a6136ec89c7e531c0b79da1eb3b3398e527461ec1ac5c0dd81e10447",
+    "skills/resume-context/SKILL.md": "531ecb6b7847ef69c62ea39370dbc4640cfe000c08d676768751ffa49529ac26",
     "shared/model.md": "e30725ec57d81911f5fbcd4b65b9b1a5e62e40a6beea21b2ae8f61199c64a30d",
     "shared/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
     "evals/fixtures/startup.json": "864b73af0a0be36ffe302d3ce9ac158e89486c31f814a2c5ba5957248e41ec1a",
-    "evals/measure_startup.py": "c15aaa73a3a55df1967b673f3bd856bd52083901cd27b57befe600330a49c1c5"
+    "evals/measure_startup.py": "9e70ecd4063189d857421856970824f01b156f0fad43055da4a2a5cad1e7c79d"
   },
   "retention_check": "All eight explicit constraints, all required record IDs and every selected record dependency are present unchanged. This is a structural check, not a model-comprehension score.",
   "limitations": [
@@ -26,13 +26,13 @@
       "constraints_retained": 8,
       "full_tokens": 829,
       "selected_records_tokens": 829,
-      "routed_tokens": 3243,
-      "protocols_tokens": 2310,
+      "routed_tokens": 3240,
+      "protocols_tokens": 2307,
       "configuration_tokens": 104,
-      "reduction_percent": -291.19,
+      "reduction_percent": -290.83,
       "payload_sha256": {
         "full": "88853b18d0a116c4f33a6713db9f31d242109bc103c3c48775c024b808d63b29",
-        "routed": "3096bcf6ebcf74ca96787785256dee8b7f0a027ae96a6f912fc5e763b489b878"
+        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
       }
     },
     {
@@ -43,13 +43,13 @@
       "constraints_retained": 8,
       "full_tokens": 2519,
       "selected_records_tokens": 829,
-      "routed_tokens": 3243,
-      "protocols_tokens": 2310,
+      "routed_tokens": 3240,
+      "protocols_tokens": 2307,
       "configuration_tokens": 104,
-      "reduction_percent": -28.74,
+      "reduction_percent": -28.62,
       "payload_sha256": {
         "full": "f956ce73e0263b40cdc3f11b4ed84dfd198eba5e93c8d403f34db2e575030b0f",
-        "routed": "3096bcf6ebcf74ca96787785256dee8b7f0a027ae96a6f912fc5e763b489b878"
+        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
       }
     },
     {
@@ -60,13 +60,13 @@
       "constraints_retained": 8,
       "full_tokens": 9249,
       "selected_records_tokens": 829,
-      "routed_tokens": 3243,
-      "protocols_tokens": 2310,
+      "routed_tokens": 3240,
+      "protocols_tokens": 2307,
       "configuration_tokens": 104,
-      "reduction_percent": 64.94,
+      "reduction_percent": 64.97,
       "payload_sha256": {
         "full": "13afa51befdf10b0f51db03988e6b6dcc702a0602f46e78498b6e58b03eb0017",
-        "routed": "3096bcf6ebcf74ca96787785256dee8b7f0a027ae96a6f912fc5e763b489b878"
+        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
       }
     },
     {
@@ -77,13 +77,13 @@
       "constraints_retained": 8,
       "full_tokens": 830,
       "selected_records_tokens": 830,
-      "routed_tokens": 3257,
-      "protocols_tokens": 2323,
+      "routed_tokens": 3254,
+      "protocols_tokens": 2320,
       "configuration_tokens": 104,
-      "reduction_percent": -292.41,
+      "reduction_percent": -292.05,
       "payload_sha256": {
         "full": "88853b18d0a116c4f33a6713db9f31d242109bc103c3c48775c024b808d63b29",
-        "routed": "3096bcf6ebcf74ca96787785256dee8b7f0a027ae96a6f912fc5e763b489b878"
+        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
       }
     },
     {
@@ -94,13 +94,13 @@
       "constraints_retained": 8,
       "full_tokens": 2525,
       "selected_records_tokens": 830,
-      "routed_tokens": 3257,
-      "protocols_tokens": 2323,
+      "routed_tokens": 3254,
+      "protocols_tokens": 2320,
       "configuration_tokens": 104,
-      "reduction_percent": -28.99,
+      "reduction_percent": -28.87,
       "payload_sha256": {
         "full": "f956ce73e0263b40cdc3f11b4ed84dfd198eba5e93c8d403f34db2e575030b0f",
-        "routed": "3096bcf6ebcf74ca96787785256dee8b7f0a027ae96a6f912fc5e763b489b878"
+        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
       }
     },
     {
@@ -111,13 +111,13 @@
       "constraints_retained": 8,
       "full_tokens": 9275,
       "selected_records_tokens": 830,
-      "routed_tokens": 3257,
-      "protocols_tokens": 2323,
+      "routed_tokens": 3254,
+      "protocols_tokens": 2320,
       "configuration_tokens": 104,
-      "reduction_percent": 64.88,
+      "reduction_percent": 64.92,
       "payload_sha256": {
         "full": "13afa51befdf10b0f51db03988e6b6dcc702a0602f46e78498b6e58b03eb0017",
-        "routed": "3096bcf6ebcf74ca96787785256dee8b7f0a027ae96a6f912fc5e763b489b878"
+        "routed": "dd75051df103fda630e6fe536b0a6d95984c79a986907adaca977bdc3cb253e1"
       }
     }
   ]

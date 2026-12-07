@@ -161,7 +161,18 @@ class PackageTests(unittest.TestCase):
             names = set(z.namelist())
             self.assertIn("scripts/build.py", names)
             self.assertIn("tests/test_package.py", names)
-            self.assertIn("skills/resume-project-work/SKILL.md", names)
+            self.assertIn("skills/resume-context/SKILL.md", names)
+
+    def test_renamed_bundle_keeps_original_behavioral_evidence(self):
+        builder.build(self.root)
+        with zipfile.ZipFile(self.root / "dist/context-engineering-skills.zip") as z:
+            for old_name in ("resume-project-work", "preserve-project-knowledge", "audit-context-integrity"):
+                for suffix in ("", "-additional", "-regression"):
+                    path = f"evals/results/{old_name}{suffix}.json"
+                    self.assertEqual(z.read(path), (self.root / path).read_bytes())
+                self.assertFalse(any(path.startswith(f"skills/{old_name}/") for path in z.namelist()))
+            for name in ("save", "resume-context", "audit-context"):
+                self.assertIn(f"skills/{name}/SKILL.md", z.namelist())
 
     def test_private_config_is_not_packaged(self):
         private = self.root / ".context-engineering"
@@ -180,7 +191,7 @@ class PackageTests(unittest.TestCase):
             self.assertNotIn("scripts/config.json", z.namelist())
 
     def test_unexpected_skill_file_rejected(self):
-        (self.root / "skills/resume-project-work/private.txt").write_text("private")
+        (self.root / "skills/resume-context/private.txt").write_text("private")
         with self.assertRaisesRegex(ValueError, "unexpected file"):
             builder.build(self.root)
 
@@ -195,11 +206,11 @@ class PackageTests(unittest.TestCase):
         other = self.root.parent / "outside"
         other.mkdir()
         (self.root / "dist").symlink_to(other, target_is_directory=True)
-        before = (self.root / "skills/resume-project-work/scripts/configure.py").read_bytes()
+        before = (self.root / "skills/resume-context/scripts/configure.py").read_bytes()
         with self.assertRaisesRegex(ValueError, "symlink output"):
             builder.build(self.root)
         self.assertEqual(list(other.iterdir()), [])
-        self.assertEqual((self.root / "skills/resume-project-work/scripts/configure.py").read_bytes(), before)
+        self.assertEqual((self.root / "skills/resume-context/scripts/configure.py").read_bytes(), before)
 
     def test_private_identifier_rejected(self):
         target = self.root / "shared/model.md"
@@ -215,7 +226,7 @@ class PackageTests(unittest.TestCase):
 
     def test_modified_generated_copy_detected(self):
         builder.build(self.root)
-        target = self.root / "skills/resume-project-work/references/model.md"
+        target = self.root / "skills/resume-context/references/model.md"
         target.write_text("changed")
         with self.assertRaisesRegex(ValueError, "out of date"):
             builder.build(self.root, check=True)

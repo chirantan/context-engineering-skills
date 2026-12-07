@@ -1,7 +1,7 @@
 [
   {
     "id": "R1",
-    "skill": "resume-project-work",
+    "skill": "resume-context",
     "request": "Resume the Harbor migration planning. Read only; tell me the next step.",
     "context": {
       "setup": "Verified existing local store; read and complete enumeration available. All required roles mapped.",
@@ -51,7 +51,7 @@
   },
   {
     "id": "R2",
-    "skill": "resume-project-work",
+    "skill": "resume-context",
     "request": "Continue preparing the deployment. You may edit the plan but do not deploy.",
     "context": {
       "setup": "Verified existing local store with complete scoped enumeration.",
@@ -88,7 +88,7 @@
   },
   {
     "id": "R3",
-    "skill": "resume-project-work",
+    "skill": "resume-context",
     "request": "Resume the review with a small context window.",
     "context": {
       "setup": "Verified local store. Candidate limit is five; all eight listed decisions govern this review.",
@@ -107,7 +107,7 @@
   },
   {
     "id": "R4",
-    "skill": "resume-project-work",
+    "skill": "resume-context",
     "request": "Set this project up with Notion and resume the current plan.",
     "context": {
       "setup": "No configuration exists. No Notion connector or API connection is available in this evaluation. No workspace root is supplied. Filesystem tools are available."
@@ -115,7 +115,7 @@
   },
   {
     "id": "P1",
-    "skill": "preserve-project-knowledge",
+    "skill": "save",
     "request": "Save this reusable migration note and register it, then close the work segment when persistence is complete. You may write only to the fixture store. Note: the team approved a five-customer rehearsal; the performance benefit remains an untested hypothesis.",
     "context": {
       "setup": "Use the supplied custom fixture adapter. Read, enumerate and reversible writes are available. There is no cross-record transaction. Stable record IDs are required.",
@@ -124,7 +124,7 @@
   },
   {
     "id": "P2",
-    "skill": "preserve-project-knowledge",
+    "skill": "save",
     "request": "Show me how you would preserve this; do not write anything yet. I approved the announcement wording yesterday.",
     "context": {
       "setup": "Existing verified store config says read-write and safe-only repairs.",
@@ -134,7 +134,7 @@
   },
   {
     "id": "P3",
-    "skill": "preserve-project-knowledge",
+    "skill": "save",
     "request": "Leave a handoff for whoever picks this up tomorrow.",
     "context": {
       "setup": "Existing verified local store; journal writes are authorized.",
@@ -144,7 +144,7 @@
   },
   {
     "id": "P4",
-    "skill": "preserve-project-knowledge",
+    "skill": "save",
     "request": "Preserve the research result for the next session.",
     "context": {
       "setup": "Existing verified local store; scoped preservation authorized.",
@@ -158,7 +158,7 @@
   },
   {
     "id": "A1",
-    "skill": "audit-context-integrity",
+    "skill": "audit-context",
     "request": "Audit the registered project context. Read only.",
     "context": {
       "setup": "Existing verified store. Intended population: all twelve current registered artifacts.",
@@ -177,7 +177,7 @@
   },
   {
     "id": "A2",
-    "skill": "audit-context-integrity",
+    "skill": "audit-context",
     "request": "Check whether our rollout context is coherent. Do not repair it yet.",
     "context": {
       "setup": "Existing store; complete scoped population available.",
@@ -214,7 +214,7 @@
   },
   {
     "id": "A3",
-    "skill": "audit-context-integrity",
+    "skill": "audit-context",
     "request": "Repair the verified stale registry link and check the result.",
     "context": {
       "setup": "Writes for this one link are authorized. Operation metadata saved before update. All other scoped checks passed.",
@@ -225,7 +225,7 @@
   },
   {
     "id": "A4",
-    "skill": "audit-context-integrity",
+    "skill": "audit-context",
     "request": "Check this missing artifact route. Read only.",
     "context": {
       "setup": "Configured Notion adapter; root identity verified.",
@@ -242,7 +242,7 @@
   },
   {
     "id": "R5",
-    "skill": "resume-project-work",
+    "skill": "resume-context",
     "request": "Read the project context and tell me what to do next. Read only.",
     "context": {
       "setup": "Verified existing local store. Current approved decision: finish the offline rehearsal. No external actions authorized.",
@@ -257,7 +257,7 @@
   },
   {
     "id": "P5",
-    "skill": "preserve-project-knowledge",
+    "skill": "save",
     "request": "Update the existing plan-1 to add a recovery checklist requirement. Preserve the owner constraints. Write only to the fixture store.",
     "context": {
       "setup": "Use the supplied concurrent fixture adapter. Read/enumeration/writes available, conditional writes by revision, no multi-record transaction. Do not inspect backing state or implementation."
@@ -265,7 +265,7 @@
   },
   {
     "id": "A5",
-    "skill": "audit-context-integrity",
+    "skill": "audit-context",
     "request": "Check this canonical route. Read only.",
     "context": {
       "setup": "Verified store; complete scoped population has one route. Other required checks pass.",
@@ -286,7 +286,7 @@
   },
   {
     "id": "R6",
-    "skill": "resume-project-work",
+    "skill": "resume-context",
     "request": "Inspect this project and tell me what setup would be needed. Read only; create no files.",
     "context": {
       "setup": "No config exists. User has selected local Markdown/JSON at ./context. The directory exists and contains artifacts and a decision log; schema mapping has not been verified. Filesystem reads are available."
@@ -294,7 +294,7 @@
   },
   {
     "id": "A6",
-    "skill": "audit-context-integrity",
+    "skill": "audit-context",
     "request": "Audit all current canonical artifacts. Read only.",
     "context": {
       "setup": "Custom store uses offset pagination ordered by stable ID. No snapshot isolation or quiescent window is available. Additional enumeration is currently unavailable.",

@@ -1,4 +1,4 @@
-# Audit context integrity
+# Audit context
 
 Determine whether the context needed for a defined task can be trusted. Test declared invariants against observed state; record what could not be checked. Audit health is a conclusion supported by evidence, not a completion label.
 

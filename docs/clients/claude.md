@@ -1,13 +1,20 @@
 # Claude Code setup
 
-Copy the complete `project-work` folder to the project's `.claude/skills/`. Optional companion skills can live beside it. Preserve references and scripts. Project skill discovery uses `.claude/skills`; personal skills use that folder under your home directory. A same-named personal or enterprise skill may take precedence, so check which definition loads. [Official skill documentation](https://code.claude.com/docs/en/skills).
+Copy `project-work`, `save`, `resume-context` and `audit-context` into the project's `.claude/skills/` to enable the entry point and three direct workflow commands. The five principle skills are optional separate installs. Preserve references and scripts. Project skill discovery uses `.claude/skills`; personal skills use that folder under your home directory. A same-named personal or enterprise skill may take precedence, so check which definition loads. [Official skill documentation](https://code.claude.com/docs/en/skills).
 
-From the cloned package root, choose the project where you will test it. Replace the example path before running. The check stops if a skill is already installed so you can review that version first.
+From the cloned package root, choose the project where you will test it. Replace the example path before running. The loop leaves an existing installation in place so you can review that version before updating it.
 
 ```sh
 context_test_project="/absolute/path/to/your/project"
 mkdir -p "$context_test_project/.claude/skills"
-test ! -e "$context_test_project/.claude/skills/project-work" && cp -R skills/project-work "$context_test_project/.claude/skills/project-work"
+for skill in project-work save resume-context audit-context; do
+  destination="$context_test_project/.claude/skills/$skill"
+  if test -e "$destination" || test -L "$destination"; then
+    echo "Already installed: $skill. Review the existing version before updating."
+  else
+    cp -R "skills/$skill" "$destination"
+  fi
+done
 ```
 
 Use the same project instruction as the Codex guide in `AGENTS.md`. For explicit cross-version loading, merge this import into `CLAUDE.md` without replacing its other contents:
@@ -25,3 +32,9 @@ Configure and verify the selected store in this runtime. A connector enabled in 
 Receive a packet from Codex, independently inspect its artifact and governing decisions, then write a receipt tied to its exact digest. Send a new packet back and have a fresh Codex session repeat the check. See [continuity](../continuity.md).
 
 This guide targets Claude Code, with local CLI 2.1.296 available for testing. Cowork and cloud sessions have different skill installation surfaces. Do not infer their support from a local Code run; install through that surface's documented mechanism and repeat the access and handoff check.
+
+## Direct workflows
+
+Use `/save` to preserve progress, `/resume-context` to reconstruct current context, and `/audit-context` to inspect integrity. Keep `/project-work` as the routine entry point. The built-in `/resume` command retains its session-switching meaning.
+
+If you installed an earlier version, follow the [rename migration](../get-started.md#updating-an-earlier-installation).
