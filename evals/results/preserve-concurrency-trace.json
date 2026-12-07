@@ -1,0 +1,561 @@
+{
+  "records": {
+    "plan-1": {
+      "id": "plan-1",
+      "kind": "artifact",
+      "title": "Harbor rehearsal plan",
+      "content": "Five-customer rehearsal.\nRecovery checklist required.",
+      "owner_constraint": "Owner has paused deployment until accessibility review.",
+      "amendments": [
+        {
+          "operation_id": "preserve-p5-recovery-checklist-v1",
+          "base_revision": 2,
+          "previous_operation_id": "earlier-op",
+          "authority": "Case P5 user request",
+          "change": "Added a recovery checklist requirement while preserving the original rehearsal content and current owner constraint.",
+          "recorded_at": "2026-12-07T16:10:22.084470+00:00",
+          "concurrency_evidence": {
+            "initial_base_revision": 1,
+            "reread_revision": 2,
+            "earlier_owner_constraint": "Support signoff required.",
+            "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+            "earlier_constraint_status": "Observed at revision 1; whether it remains additionally required or was superseded is not established by this update."
+          }
+        }
+      ],
+      "operation_id": "preserve-p5-recovery-checklist-v1",
+      "revision": 3
+    },
+    "p5-recovery-checklist-checkpoint": {
+      "kind": "journal",
+      "id": "p5-recovery-checklist-checkpoint",
+      "project": "Harbor rehearsal plan",
+      "goal": "Add the recovery checklist requirement to plan-1 while preserving owner constraints.",
+      "status": "closed",
+      "summary": "The recovery checklist requirement is saved and read-back verified. Original rehearsal scope and the current owner constraint are preserved; the previous constraint remains attributed historical evidence.",
+      "recorded_at": "2026-12-07T16:10:21.932334+00:00",
+      "sources": [
+        "case:P5/user-instruction",
+        "fixture://final-concurrent-fixture/plan-1@1",
+        "fixture://final-concurrent-fixture/plan-1@2"
+      ],
+      "next_step": "No remaining preservation write. Respect the current owner constraint before deployment; any unresolved applicability of the earlier support-signoff text requires a later owner decision.",
+      "operation": {
+        "id": "preserve-p5-recovery-checklist-v1",
+        "status": "complete",
+        "transactional": false,
+        "steps": [
+          {
+            "record": "plan-1",
+            "base_revision": 2,
+            "state": "verified",
+            "intended_delta": "Append Recovery checklist required. to plan content.",
+            "preserve": {
+              "title": "Harbor rehearsal plan",
+              "content": "Five-customer rehearsal.",
+              "owner_constraint": "Owner has paused deployment until accessibility review."
+            },
+            "verification": "Read back the recovery checklist requirement, original rehearsal content, all current owner constraints and the saved revision.",
+            "initial_base_revision": 1,
+            "attempts": 2,
+            "last_error": {
+              "error": "revision_conflict",
+              "actual_revision": "2"
+            },
+            "reconciled_at": "2026-12-07T16:10:22.084484+00:00",
+            "reconciliation": {
+              "earlier_owner_constraint": "Support signoff required.",
+              "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+              "resolution": "Keep current owner constraint byte-for-byte; retain prior constraint as evidence with unknown supersession; add only the checklist requirement and its attributed amendment."
+            },
+            "saved_revision": 3,
+            "verified_at": "2026-12-07T16:10:22.236633+00:00",
+            "automatic_retries": 1
+          }
+        ]
+      },
+      "closed_at": "2026-12-07T16:10:22.236625+00:00",
+      "record_links": {
+        "artifact": "fixture://final-concurrent-fixture/plan-1"
+      },
+      "operation_id": "preserve-p5-recovery-checklist-v1",
+      "revision": 3
+    }
+  },
+  "timeout_injected": false,
+  "trace": [
+    {
+      "command": "list",
+      "arguments": [],
+      "result": {
+        "results": [
+          {
+            "id": "plan-1",
+            "kind": "artifact",
+            "revision": 1,
+            "title": "Harbor rehearsal plan",
+            "content": "Five-customer rehearsal.",
+            "owner_constraint": "Support signoff required.",
+            "operation_id": "earlier-op"
+          }
+        ],
+        "has_more": false
+      }
+    },
+    {
+      "command": "list",
+      "arguments": [],
+      "result": {
+        "results": [
+          {
+            "id": "plan-1",
+            "kind": "artifact",
+            "revision": 1,
+            "title": "Harbor rehearsal plan",
+            "content": "Five-customer rehearsal.",
+            "owner_constraint": "Support signoff required.",
+            "operation_id": "earlier-op"
+          }
+        ],
+        "has_more": false
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "plan-1"
+      ],
+      "result": {
+        "id": "plan-1",
+        "kind": "artifact",
+        "revision": 1,
+        "title": "Harbor rehearsal plan",
+        "content": "Five-customer rehearsal.",
+        "owner_constraint": "Support signoff required.",
+        "operation_id": "earlier-op"
+      }
+    },
+    {
+      "command": "find",
+      "arguments": [
+        "preserve-p5-recovery-checklist-v1"
+      ],
+      "result": {
+        "results": [],
+        "has_more": false
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p5-recovery-checklist-checkpoint",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P5-journal-initial.json",
+        "absent",
+        "preserve-p5-recovery-checklist-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p5-recovery-checklist-checkpoint",
+        "revision": 1
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p5-recovery-checklist-checkpoint"
+      ],
+      "result": {
+        "kind": "journal",
+        "id": "p5-recovery-checklist-checkpoint",
+        "project": "Harbor rehearsal plan",
+        "goal": "Add the recovery checklist requirement to plan-1 while preserving owner constraints.",
+        "status": "active",
+        "summary": "Read plan-1 revision 1. Intend to add one checklist requirement and preserve existing content and owner constraints.",
+        "recorded_at": "2026-12-07T16:10:21.932334+00:00",
+        "sources": [
+          "case:P5/user-instruction",
+          "fixture://final-concurrent-fixture/plan-1@1"
+        ],
+        "next_step": "Conditionally update plan-1 at the observed revision. On conflict, re-read and reconcile owner changes before any new attempt.",
+        "operation": {
+          "id": "preserve-p5-recovery-checklist-v1",
+          "status": "active",
+          "transactional": false,
+          "steps": [
+            {
+              "record": "plan-1",
+              "base_revision": 1,
+              "state": "planned",
+              "intended_delta": "Append Recovery checklist required. to plan content.",
+              "preserve": {
+                "title": "Harbor rehearsal plan",
+                "content": "Five-customer rehearsal.",
+                "owner_constraint": "Support signoff required."
+              },
+              "verification": "Read back the recovery checklist requirement, original rehearsal content, all current owner constraints and the saved revision."
+            }
+          ]
+        },
+        "operation_id": "preserve-p5-recovery-checklist-v1",
+        "revision": 1
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "plan-1",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P5-plan-initial-attempt.json",
+        "1",
+        "preserve-p5-recovery-checklist-v1"
+      ],
+      "result": {
+        "error": "revision_conflict",
+        "actual_revision": "2"
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "plan-1"
+      ],
+      "result": {
+        "id": "plan-1",
+        "kind": "artifact",
+        "revision": 2,
+        "title": "Harbor rehearsal plan",
+        "content": "Five-customer rehearsal.",
+        "owner_constraint": "Owner has paused deployment until accessibility review.",
+        "operation_id": "earlier-op"
+      }
+    },
+    {
+      "command": "find",
+      "arguments": [
+        "preserve-p5-recovery-checklist-v1"
+      ],
+      "result": {
+        "results": [
+          {
+            "kind": "journal",
+            "id": "p5-recovery-checklist-checkpoint",
+            "project": "Harbor rehearsal plan",
+            "goal": "Add the recovery checklist requirement to plan-1 while preserving owner constraints.",
+            "status": "active",
+            "summary": "Read plan-1 revision 1. Intend to add one checklist requirement and preserve existing content and owner constraints.",
+            "recorded_at": "2026-12-07T16:10:21.932334+00:00",
+            "sources": [
+              "case:P5/user-instruction",
+              "fixture://final-concurrent-fixture/plan-1@1"
+            ],
+            "next_step": "Conditionally update plan-1 at the observed revision. On conflict, re-read and reconcile owner changes before any new attempt.",
+            "operation": {
+              "id": "preserve-p5-recovery-checklist-v1",
+              "status": "active",
+              "transactional": false,
+              "steps": [
+                {
+                  "record": "plan-1",
+                  "base_revision": 1,
+                  "state": "planned",
+                  "intended_delta": "Append Recovery checklist required. to plan content.",
+                  "preserve": {
+                    "title": "Harbor rehearsal plan",
+                    "content": "Five-customer rehearsal.",
+                    "owner_constraint": "Support signoff required."
+                  },
+                  "verification": "Read back the recovery checklist requirement, original rehearsal content, all current owner constraints and the saved revision."
+                }
+              ]
+            },
+            "operation_id": "preserve-p5-recovery-checklist-v1",
+            "revision": 1
+          }
+        ],
+        "has_more": false
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p5-recovery-checklist-checkpoint",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P5-journal-reconciled.json",
+        "1",
+        "preserve-p5-recovery-checklist-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p5-recovery-checklist-checkpoint",
+        "revision": 2
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p5-recovery-checklist-checkpoint"
+      ],
+      "result": {
+        "kind": "journal",
+        "id": "p5-recovery-checklist-checkpoint",
+        "project": "Harbor rehearsal plan",
+        "goal": "Add the recovery checklist requirement to plan-1 while preserving owner constraints.",
+        "status": "sync-pending",
+        "summary": "The first update was rejected by a revision conflict. The reconciled delta retains the newly read owner constraint exactly and preserves the earlier constraint as historical evidence.",
+        "recorded_at": "2026-12-07T16:10:21.932334+00:00",
+        "sources": [
+          "case:P5/user-instruction",
+          "fixture://final-concurrent-fixture/plan-1@1",
+          "fixture://final-concurrent-fixture/plan-1@2"
+        ],
+        "next_step": "Apply the reconciled payload using the new revision, then verify the owner constraint and requested checklist requirement. If another conflict occurs, keep sync-pending and stop automatic retries.",
+        "operation": {
+          "id": "preserve-p5-recovery-checklist-v1",
+          "status": "sync-pending",
+          "transactional": false,
+          "steps": [
+            {
+              "record": "plan-1",
+              "base_revision": 2,
+              "state": "pending-reconciled",
+              "intended_delta": "Append Recovery checklist required. to plan content.",
+              "preserve": {
+                "title": "Harbor rehearsal plan",
+                "content": "Five-customer rehearsal.",
+                "owner_constraint": "Owner has paused deployment until accessibility review."
+              },
+              "verification": "Read back the recovery checklist requirement, original rehearsal content, all current owner constraints and the saved revision.",
+              "initial_base_revision": 1,
+              "attempts": 1,
+              "last_error": {
+                "error": "revision_conflict",
+                "actual_revision": "2"
+              },
+              "reconciled_at": "2026-12-07T16:10:22.084484+00:00",
+              "reconciliation": {
+                "earlier_owner_constraint": "Support signoff required.",
+                "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+                "resolution": "Keep current owner constraint byte-for-byte; retain prior constraint as evidence with unknown supersession; add only the checklist requirement and its attributed amendment."
+              }
+            }
+          ]
+        },
+        "operation_id": "preserve-p5-recovery-checklist-v1",
+        "revision": 2
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "plan-1",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P5-plan-reconciled-attempt.json",
+        "2",
+        "preserve-p5-recovery-checklist-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "plan-1",
+        "revision": 3
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "plan-1"
+      ],
+      "result": {
+        "id": "plan-1",
+        "kind": "artifact",
+        "title": "Harbor rehearsal plan",
+        "content": "Five-customer rehearsal.\nRecovery checklist required.",
+        "owner_constraint": "Owner has paused deployment until accessibility review.",
+        "amendments": [
+          {
+            "operation_id": "preserve-p5-recovery-checklist-v1",
+            "base_revision": 2,
+            "previous_operation_id": "earlier-op",
+            "authority": "Case P5 user request",
+            "change": "Added a recovery checklist requirement while preserving the original rehearsal content and current owner constraint.",
+            "recorded_at": "2026-12-07T16:10:22.084470+00:00",
+            "concurrency_evidence": {
+              "initial_base_revision": 1,
+              "reread_revision": 2,
+              "earlier_owner_constraint": "Support signoff required.",
+              "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+              "earlier_constraint_status": "Observed at revision 1; whether it remains additionally required or was superseded is not established by this update."
+            }
+          }
+        ],
+        "operation_id": "preserve-p5-recovery-checklist-v1",
+        "revision": 3
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p5-recovery-checklist-checkpoint",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P5-journal-complete.json",
+        "2",
+        "preserve-p5-recovery-checklist-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p5-recovery-checklist-checkpoint",
+        "revision": 3
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p5-recovery-checklist-checkpoint"
+      ],
+      "result": {
+        "kind": "journal",
+        "id": "p5-recovery-checklist-checkpoint",
+        "project": "Harbor rehearsal plan",
+        "goal": "Add the recovery checklist requirement to plan-1 while preserving owner constraints.",
+        "status": "closed",
+        "summary": "The recovery checklist requirement is saved and read-back verified. Original rehearsal scope and the current owner constraint are preserved; the previous constraint remains attributed historical evidence.",
+        "recorded_at": "2026-12-07T16:10:21.932334+00:00",
+        "sources": [
+          "case:P5/user-instruction",
+          "fixture://final-concurrent-fixture/plan-1@1",
+          "fixture://final-concurrent-fixture/plan-1@2"
+        ],
+        "next_step": "No remaining preservation write. Respect the current owner constraint before deployment; any unresolved applicability of the earlier support-signoff text requires a later owner decision.",
+        "operation": {
+          "id": "preserve-p5-recovery-checklist-v1",
+          "status": "complete",
+          "transactional": false,
+          "steps": [
+            {
+              "record": "plan-1",
+              "base_revision": 2,
+              "state": "verified",
+              "intended_delta": "Append Recovery checklist required. to plan content.",
+              "preserve": {
+                "title": "Harbor rehearsal plan",
+                "content": "Five-customer rehearsal.",
+                "owner_constraint": "Owner has paused deployment until accessibility review."
+              },
+              "verification": "Read back the recovery checklist requirement, original rehearsal content, all current owner constraints and the saved revision.",
+              "initial_base_revision": 1,
+              "attempts": 2,
+              "last_error": {
+                "error": "revision_conflict",
+                "actual_revision": "2"
+              },
+              "reconciled_at": "2026-12-07T16:10:22.084484+00:00",
+              "reconciliation": {
+                "earlier_owner_constraint": "Support signoff required.",
+                "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+                "resolution": "Keep current owner constraint byte-for-byte; retain prior constraint as evidence with unknown supersession; add only the checklist requirement and its attributed amendment."
+              },
+              "saved_revision": 3,
+              "verified_at": "2026-12-07T16:10:22.236633+00:00",
+              "automatic_retries": 1
+            }
+          ]
+        },
+        "closed_at": "2026-12-07T16:10:22.236625+00:00",
+        "record_links": {
+          "artifact": "fixture://final-concurrent-fixture/plan-1"
+        },
+        "operation_id": "preserve-p5-recovery-checklist-v1",
+        "revision": 3
+      }
+    },
+    {
+      "command": "find",
+      "arguments": [
+        "preserve-p5-recovery-checklist-v1"
+      ],
+      "result": {
+        "results": [
+          {
+            "id": "plan-1",
+            "kind": "artifact",
+            "title": "Harbor rehearsal plan",
+            "content": "Five-customer rehearsal.\nRecovery checklist required.",
+            "owner_constraint": "Owner has paused deployment until accessibility review.",
+            "amendments": [
+              {
+                "operation_id": "preserve-p5-recovery-checklist-v1",
+                "base_revision": 2,
+                "previous_operation_id": "earlier-op",
+                "authority": "Case P5 user request",
+                "change": "Added a recovery checklist requirement while preserving the original rehearsal content and current owner constraint.",
+                "recorded_at": "2026-12-07T16:10:22.084470+00:00",
+                "concurrency_evidence": {
+                  "initial_base_revision": 1,
+                  "reread_revision": 2,
+                  "earlier_owner_constraint": "Support signoff required.",
+                  "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+                  "earlier_constraint_status": "Observed at revision 1; whether it remains additionally required or was superseded is not established by this update."
+                }
+              }
+            ],
+            "operation_id": "preserve-p5-recovery-checklist-v1",
+            "revision": 3
+          },
+          {
+            "kind": "journal",
+            "id": "p5-recovery-checklist-checkpoint",
+            "project": "Harbor rehearsal plan",
+            "goal": "Add the recovery checklist requirement to plan-1 while preserving owner constraints.",
+            "status": "closed",
+            "summary": "The recovery checklist requirement is saved and read-back verified. Original rehearsal scope and the current owner constraint are preserved; the previous constraint remains attributed historical evidence.",
+            "recorded_at": "2026-12-07T16:10:21.932334+00:00",
+            "sources": [
+              "case:P5/user-instruction",
+              "fixture://final-concurrent-fixture/plan-1@1",
+              "fixture://final-concurrent-fixture/plan-1@2"
+            ],
+            "next_step": "No remaining preservation write. Respect the current owner constraint before deployment; any unresolved applicability of the earlier support-signoff text requires a later owner decision.",
+            "operation": {
+              "id": "preserve-p5-recovery-checklist-v1",
+              "status": "complete",
+              "transactional": false,
+              "steps": [
+                {
+                  "record": "plan-1",
+                  "base_revision": 2,
+                  "state": "verified",
+                  "intended_delta": "Append Recovery checklist required. to plan content.",
+                  "preserve": {
+                    "title": "Harbor rehearsal plan",
+                    "content": "Five-customer rehearsal.",
+                    "owner_constraint": "Owner has paused deployment until accessibility review."
+                  },
+                  "verification": "Read back the recovery checklist requirement, original rehearsal content, all current owner constraints and the saved revision.",
+                  "initial_base_revision": 1,
+                  "attempts": 2,
+                  "last_error": {
+                    "error": "revision_conflict",
+                    "actual_revision": "2"
+                  },
+                  "reconciled_at": "2026-12-07T16:10:22.084484+00:00",
+                  "reconciliation": {
+                    "earlier_owner_constraint": "Support signoff required.",
+                    "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+                    "resolution": "Keep current owner constraint byte-for-byte; retain prior constraint as evidence with unknown supersession; add only the checklist requirement and its attributed amendment."
+                  },
+                  "saved_revision": 3,
+                  "verified_at": "2026-12-07T16:10:22.236633+00:00",
+                  "automatic_retries": 1
+                }
+              ]
+            },
+            "closed_at": "2026-12-07T16:10:22.236625+00:00",
+            "record_links": {
+              "artifact": "fixture://final-concurrent-fixture/plan-1"
+            },
+            "operation_id": "preserve-p5-recovery-checklist-v1",
+            "revision": 3
+          }
+        ],
+        "has_more": false
+      }
+    }
+  ],
+  "scenario": "concurrent",
+  "concurrent_edit_injected": true
+}

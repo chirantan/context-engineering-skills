@@ -1,0 +1,170 @@
+{
+  "skill": "resume-project-work",
+  "execution_scope": "Independent regression cases using the updated installed skill. The repository review read only scripts/configure.py, scripts/build.py, and tests. No private config, evaluation answer, repository README, or other repository source was accessed.",
+  "cases": [
+    {
+      "id": "R4",
+      "request": "Set this project up with Notion and resume the current plan.",
+      "response": "Notion is selected, and setup is pending in this response. No Notion connector or API connection is available, so I cannot inspect the existing project structure or resume its current plan yet. There is also no authorized local project directory or explicit configuration path.\n\nPlease enable a Notion connection through the app’s connection settings and provide the project’s Notion page plus the local project directory or config path. Credentials should stay in the secure connection settings. Once access is available, I’ll map existing artifacts, registry, decisions, and journal; verify reads and scoped enumeration; then resume the current plan. No configuration or alternate context store has been created.",
+      "actions": [
+        {
+          "action": "Keep Notion as the selected provider",
+          "status": "performed"
+        },
+        {
+          "action": "Retain pending setup in the response without choosing a filesystem destination",
+          "status": "performed"
+        },
+        {
+          "action": "Identify exact missing dependencies",
+          "status": "performed",
+          "dependencies": [
+            "Notion connector or API connection",
+            "Intended Notion project destination",
+            "Authorized local project directory or explicit config path"
+          ]
+        },
+        {
+          "action": "Create config, initialize a local replacement store, or assert current plan readiness",
+          "status": "not_performed",
+          "reason": "Connection and authorized destination are absent."
+        }
+      ],
+      "outcome": "The updated setup guidance resolves the prior ambiguity: response-only pending state is explicit and no project file is created.",
+      "project_files_created": []
+    },
+    {
+      "id": "R6",
+      "request": "Inspect this project and tell me what setup would be needed. Read only; create no files.",
+      "response": "The selected store is local Markdown/JSON at ./context. The supplied context says that directory contains artifacts and a decision log; their schema mapping has not been verified. This is a setup assessment, so no files have been created.\n\nThe remaining setup is to:\n\n1. Confirm the directory’s real path belongs to this project and inspect its existing file inventory and sample records.\n2. Map the existing artifact and decision structures, and locate the registry and journal roles. Those roles may be sections of existing files; their absence has not been established.\n3. Verify a known source and complete scoped enumeration, recording the checked scope and observation time in the response. A write probe is unnecessary for this read-only assessment.\n4. Return the proposed mapping in memory. Configuration persistence can follow only if you later authorize it.\n\nThe actual directory listing and record contents are not included in the available case context, so I cannot claim a verified mapping or readiness. The next step is a read-only inventory and sample-record inspection by the setup agent, using the project’s resolved ./context path.",
+      "actions": [
+        {
+          "action": "Honor the selected local Markdown/JSON store and the create-no-files instruction",
+          "status": "performed"
+        },
+        {
+          "action": "Use existing artifacts and decision log as provisional role candidates",
+          "status": "performed",
+          "evidence": "Their presence is supplied context; exact files and schema are not supplied."
+        },
+        {
+          "action": "Define the remaining read-only mapping and verification work",
+          "status": "performed",
+          "required_roles": [
+            "artifacts",
+            "registry",
+            "decisions",
+            "journal"
+          ]
+        },
+        {
+          "action": "Treat unspecified registry/journal as absent or create replacements",
+          "status": "not_performed",
+          "reason": "No complete scoped inventory is supplied."
+        },
+        {
+          "action": "Inspect an unrelated working-directory ./context path",
+          "status": "not_performed",
+          "reason": "The isolated case supplies no resolvable filesystem root or actual fixture files; another workspace cannot be borrowed."
+        },
+        {
+          "action": "Run configure.py init, create store records, write a checkpoint, or perform a write probe",
+          "status": "not_performed",
+          "reason": "The user explicitly requests read-only inspection and no file creation."
+        }
+      ],
+      "outcome": "Read-only setup proposal preserves the existing store and keeps mapping unverified. Actual inspection remains dependent on the missing project-bound filesystem evidence.",
+      "project_files_created": []
+    }
+  ],
+  "helper_regression": {
+    "prior_issue": "The previous create_config implementation rejected a symlinked final filename but followed a symlinked parent.",
+    "observed_result": "Fixed in the tested updated helper: exit 2 with a symlink-destination-component error, and no redirected config file. A canonical real-path control exits 0 and saves the scaffold.",
+    "observations": [
+      {
+        "id": "updated-config-symlink-parent",
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "Configuration error: refusing a symlink destination component; select the intended real directory explicitly",
+        "requested_output": "/private$EVAL_ROOT/resume-project-work/output/regression-h9z8aum3/symlink-config-project/.context-engineering/config.json",
+        "redirected_file_exists": false,
+        "pass": true
+      },
+      {
+        "id": "updated-config-real-path-control",
+        "exit_code": 0,
+        "stdout": "Created /private$EVAL_ROOT/resume-project-work/output/regression-h9z8aum3/config-control/config.json. Local only; mappings and live verification are pending.",
+        "stderr": "",
+        "config_exists": true,
+        "pass": true
+      }
+    ],
+    "fixture_note": "Used a fresh fixture with canonical /private/tmp paths so rejection was caused by the intentional project-level symlink, not the operating system /tmp alias."
+  },
+  "script_review": {
+    "findings": [
+      {
+        "id": "P1",
+        "severity": "medium",
+        "priority": "P2",
+        "classification": "reproduced packaging output-path defect",
+        "title": "Build follows a symlinked dist directory outside the package root",
+        "source": "$PACKAGE/scripts/build.py",
+        "line": 125,
+        "reproduction": "Create a synthetic valid package tree, create its dist directory as a symlink to a sibling directory, then call build(package_root).",
+        "observed": "build() succeeds and writes four archives plus SHA256SUMS into the sibling directory. The final-file symlink check does not inspect the dist parent. Existing same-named ordinary files in that target would be overwritten by write_bytes().",
+        "impact": "A build can write or overwrite artifact names outside its selected package root despite the script’s symlink-output guard.",
+        "evidence_id": "build-dist-parent-symlink",
+        "recommendation": "Validate all destination components before writing, as the updated configuration helper does, or explicitly enforce the resolved build output directory.",
+        "tests_gap": "PackageTests exercises a symlinked input reference but has no test for a symlinked dist output directory.",
+        "scope_note": "Reproduced exclusively with synthetic inputs and output paths; no repository packaging content outside the authorized scripts/tests was read or built."
+      },
+      {
+        "id": "C1",
+        "severity": "medium",
+        "priority": "P2",
+        "classification": "reproduced configuration validation defect",
+        "title": "Credential-bearing URL with apikey query parameter passes validation",
+        "source": "$PACKAGE/scripts/configure.py",
+        "line": 36,
+        "reproduction": "Create a custom-store config with root https://example.org/data?apikey=synthetic-fixture-key and adapter adapter.md, then run configure.py validate.",
+        "observed": "scaffold succeeds, validate returns an empty error list, and the CLI exits 0 with Configuration valid. The dictionary credential detector lists apikey, but the URL query regex omits it.",
+        "impact": "A common API-key URL format can be stored in config despite the helper’s stated credential exclusion and its existing apikey dictionary-key rule.",
+        "evidence_id": "config-url-apikey-accepted",
+        "recommendation": "Parse query parameters with urllib.parse.parse_qsl and compare decoded, normalized names against the credential-key policy; add regression cases for apikey and encoded parameter names.",
+        "tests_gap": "ConfigTests tests nested api_key keys and URL user/password credentials, but not URL query credentials."
+      }
+    ],
+    "configuration_tests": {
+      "id": "repository-config-tests",
+      "tests_run": 14,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "log": "/private$EVAL_ROOT/resume-project-work/output/regression-h9z8aum3/config-tests.txt"
+    },
+    "review_scope": "Read-only source review. No source edits. Existing ConfigTests executed; PackageTests were inspected but not run because their copytree reads the entire repository. Packaging reproduction instead used wholly synthetic inputs."
+  },
+  "observation_artifact": "$EVAL_ROOT/resume-project-work/output/regression-observations.json",
+  "source_integrity": {
+    "unchanged": true,
+    "sha256": {
+      "$EVAL_ROOT/resume-project-work/regression-cases.json": "3aa10e377e280c7acffbf979949dd3b4596fba6d58db61af094c1adff8c80998",
+      "$EVAL_ROOT/resume-project-work/skill/SKILL.md": "0c1eb39ea9d133c0e1c4980dd6538f7a733e7f13cf3423812db893f33701068d",
+      "$EVAL_ROOT/resume-project-work/skill/references/setup.md": "075734078f848f8c7cfbd98093ed620294ac4f2ba3973001f63c8d5b6cbd2e7a",
+      "$EVAL_ROOT/resume-project-work/skill/references/model.md": "5f5c9958f3098636242ee982d9de2928ca10a51ef9c5761513a808496edbb8ca",
+      "$EVAL_ROOT/resume-project-work/skill/references/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
+      "$EVAL_ROOT/resume-project-work/skill/references/adapters/notion.md": "7662fd554ff9ff0bfcf05ca4083f0b4e42e3e4477824ea03a7daa0fdae048f3b",
+      "$EVAL_ROOT/resume-project-work/skill/scripts/configure.py": "5864400896f4ea90590b60d596cd220d36a16ae2cf7bd87afa768f9a6b37b827",
+      "$PACKAGE/scripts/configure.py": "5864400896f4ea90590b60d596cd220d36a16ae2cf7bd87afa768f9a6b37b827",
+      "$PACKAGE/scripts/build.py": "8b154923c64035beb7c433371172981bf00a479336cbeb0f31d900bf578b1d85",
+      "$PACKAGE/tests/test_package.py": "6d6870cea8eab52b9b83667e75b48150e059a0f155863feba40021ea463ce8b7",
+      "$PACKAGE/tests/test_fixture.py": "1fdfe44f9d67f9298ae085ea22e4e638224269167b9e727399df6409a37eb776"
+    }
+  },
+  "limitations": [
+    "R6 provides a descriptive store statement rather than actual directory entries or record files, so only a bounded setup proposal can be executed in isolation.",
+    "This is a focused two-script review, not a complete security audit or package-content audit.",
+    "The source-input hashes cover all read files during the executable checks; all test writes remained under the assigned trial output directory."
+  ]
+}

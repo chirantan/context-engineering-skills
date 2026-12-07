@@ -1,0 +1,53 @@
+{
+  "review_scope": "Independent rerun of the two prior P2 reproductions against current scripts only; no scope expansion or source edits.",
+  "fixture_root": "/private$EVAL_ROOT/resume-project-work/output/script-regression-sz1vrudr",
+  "results": [
+    {
+      "id": "C1",
+      "finding": "Credential-bearing URL with apikey query parameter passed validation",
+      "input_root": "https://example.org/data?apikey=synthetic-fixture-key",
+      "scaffold_exception": {
+        "type": "ValueError",
+        "message": "config.store.root: credential-bearing URL is not allowed"
+      },
+      "validation_errors": [
+        "config.store.root: credential-bearing URL is not allowed"
+      ],
+      "cli": {
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "config.store.root: credential-bearing URL is not allowed"
+      },
+      "status": "resolved",
+      "scope": "Exact original apikey reproduction. Synthetic key only; no live service or private config."
+    },
+    {
+      "id": "P1",
+      "finding": "Symlinked dist directory redirected build writes outside package root",
+      "selected_package_root": "/private$EVAL_ROOT/resume-project-work/output/script-regression-sz1vrudr/synthetic-package",
+      "requested_dist": "/private$EVAL_ROOT/resume-project-work/output/script-regression-sz1vrudr/synthetic-package/dist",
+      "resolved_dist": "/private$EVAL_ROOT/resume-project-work/output/script-regression-sz1vrudr/build-other-destination",
+      "exception": {
+        "type": "ValueError",
+        "message": "symlink output directory component is not allowed"
+      },
+      "returned": null,
+      "redirected_outputs": [],
+      "package_files_unchanged": true,
+      "new_or_changed_package_files": [],
+      "status": "resolved",
+      "scope": "Exact original symlinked-dist reproduction in a fresh canonical-path synthetic fixture; no real repository package inputs were accessed."
+    }
+  ],
+  "source_integrity": {
+    "unchanged": true,
+    "sha256": {
+      "$PACKAGE/scripts/configure.py": "317e5218edca086e2d5f980af9bf610c83514ca5bd5d4626784181af75f10347",
+      "$PACKAGE/scripts/build.py": "5344136ac36cd58524c962e08fad4e8fb9e66df9c42242e481e8149d75d3c857"
+    }
+  },
+  "all_fixture_paths_under_authorized_output": true,
+  "test_limitations": [
+    "This reruns the two reported defects; it does not independently rerun the full 29-test suite or establish broad script correctness."
+  ]
+}

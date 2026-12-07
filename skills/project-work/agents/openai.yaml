@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Work"
+  short_description: "Keep ongoing work coherent across agents and tools"
+  default_prompt: "Use $project-work for the current project work within the authorized scope."

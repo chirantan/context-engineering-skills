@@ -1,0 +1,17 @@
+.context-engineering/
+.private/
+__pycache__/
+*.pyc
+dist/
+
+.venv-measure/
+startup-payloads/
+
+# Local experiments and raw runtime evidence
+trial/
+trial-evidence/
+conflict-trial/
+unavailable-trial/
+.env
+.env.*
+.DS_Store

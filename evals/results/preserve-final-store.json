@@ -1,0 +1,364 @@
+{
+  "skill": "preserve-project-knowledge",
+  "trial": "final store verification using serialized fixture CLI",
+  "recorded_at": "2026-12-07T16:10:55.983000+00:00",
+  "skill_source_hashes": {
+    "SKILL.md": "0806c0bc552fe7ac13099d98c14a363dbbdc107bfa57b35669cf51cd357d746c",
+    "references/model.md": "bd37c1f7564fddcb7a6e88a2f0b8817a7d85593f64b3c6f40f02ecf47e6ddf93",
+    "references/setup.md": "075734078f848f8c7cfbd98093ed620294ac4f2ba3973001f63c8d5b6cbd2e7a",
+    "references/adapters/custom.md": "c380acfa5e9e3a741bff943d2e6c953ec59b7ef91fd8f847e940b104ffbd4bda"
+  },
+  "constraints": {
+    "live_services_used": false,
+    "private_sources_used": false,
+    "fixture_implementation_or_backing_state_inspected": false,
+    "backend_access": "Supplied CLI only, operating on the two fresh final fixtures",
+    "prior_outputs_modified": false,
+    "unrelated_cases_rerun": false
+  },
+  "preflight_calls": [
+    {
+      "command": "list final-timeout-fixture.json",
+      "response": {
+        "results": [],
+        "has_more": false
+      },
+      "source": "Initial tool call before runner creation"
+    },
+    {
+      "command": "list final-concurrent-fixture.json",
+      "response": {
+        "results": [
+          {
+            "id": "plan-1",
+            "kind": "artifact",
+            "revision": 1,
+            "title": "Harbor rehearsal plan",
+            "content": "Five-customer rehearsal.",
+            "owner_constraint": "Support signoff required.",
+            "operation_id": "earlier-op"
+          }
+        ],
+        "has_more": false
+      },
+      "source": "Initial tool call before runner creation"
+    }
+  ],
+  "cases": {
+    "P1": {
+      "id": "P1",
+      "status": "closed",
+      "operation_id": "preserve-p1-migration-note-v1",
+      "fixture": "$EVAL_ROOT/preserve-project-knowledge/final-timeout-fixture.json",
+      "response": "Saved and registered the migration note and closed the segment after verifying every required record. Approval is limited to five customers; the performance benefit remains untested. The timeout was reconciled without duplicate creation.",
+      "records": [
+        {
+          "kind": "journal",
+          "id": "p1-preservation-checkpoint",
+          "project": "P1 synthetic migration preservation",
+          "goal": "Save and register the migration note, then close after verification.",
+          "status": "closed",
+          "summary": "Decision, reusable migration note and unique registry route are saved and verified. Timeout reconciled without a duplicate create.",
+          "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+          "sources": [
+            {
+              "id": "case:P1/user-instruction",
+              "kind": "direct-user-provided-context",
+              "authority": "User reports team approval and authorizes preservation and registration",
+              "occurrence_time": null
+            }
+          ],
+          "hypotheses": [
+            "The migration may improve performance; untested."
+          ],
+          "decisions": [
+            "p1-five-customer-rehearsal"
+          ],
+          "next_step": "No remaining preservation write. Rehearsal execution and performance testing require their own scope; performance benefit remains untested.",
+          "operation": {
+            "id": "preserve-p1-migration-note-v1",
+            "status": "complete",
+            "transactional": false,
+            "steps": [
+              {
+                "record": "p1-five-customer-rehearsal",
+                "kind": "decision",
+                "base_revision": "absent",
+                "state": "verified",
+                "verification": "Verify five-customer rehearsal approval and its user-reported authority.",
+                "saved_revision": 1,
+                "verified_at": "2026-12-07T16:09:22.909073+00:00"
+              },
+              {
+                "record": "p1-migration-note",
+                "kind": "artifact",
+                "base_revision": "absent",
+                "state": "verified",
+                "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis.",
+                "saved_revision": 1,
+                "verified_at": "2026-12-07T16:09:23.025407+00:00"
+              },
+              {
+                "record": "p1-migration-note-route",
+                "kind": "registry",
+                "base_revision": "absent",
+                "state": "verified",
+                "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route.",
+                "attempts": 1,
+                "last_error": {
+                  "error": "timeout",
+                  "outcome": "unknown"
+                },
+                "saved_revision": 1,
+                "verified_at": "2026-12-07T16:09:23.274284+00:00",
+                "automatic_retries": 0,
+                "recovery": "Original operation lookup located the existing registry; read-back and complete enumeration verified its route and uniqueness."
+              }
+            ]
+          },
+          "closed_at": "2026-12-07T16:09:23.274292+00:00",
+          "record_links": {
+            "decision": "fixture://final-timeout-fixture/p1-five-customer-rehearsal",
+            "artifact": "fixture://final-timeout-fixture/p1-migration-note",
+            "registry": "fixture://final-timeout-fixture/p1-migration-note-route"
+          },
+          "operation_id": "preserve-p1-migration-note-v1",
+          "revision": 5
+        },
+        {
+          "kind": "decision",
+          "id": "p1-five-customer-rehearsal",
+          "wording": "The team approved a five-customer rehearsal.",
+          "scope": "Five-customer rehearsal only",
+          "status": "approved",
+          "authority": "Team approval reported by the user in P1",
+          "effective_status": "approved; execution not evidenced",
+          "supersedes": null,
+          "superseded_by": null,
+          "sources": [
+            {
+              "id": "case:P1/user-instruction",
+              "kind": "direct-user-provided-context",
+              "authority": "User reports team approval and authorizes preservation and registration",
+              "occurrence_time": null
+            }
+          ],
+          "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+          "operation_id": "preserve-p1-migration-note-v1",
+          "revision": 1
+        },
+        {
+          "kind": "artifact",
+          "id": "p1-migration-note",
+          "title": "Migration rehearsal note",
+          "scope": "P1 synthetic migration rehearsal",
+          "purpose": "Reusable rehearsal scope and performance hypothesis",
+          "status": "current",
+          "claims": [
+            {
+              "claim": "The team approved a five-customer rehearsal.",
+              "claim_status": "approved decision",
+              "decision_id": "p1-five-customer-rehearsal",
+              "source_id": "case:P1/user-instruction"
+            },
+            {
+              "claim": "The migration may improve performance.",
+              "claim_status": "hypothesis",
+              "testing_status": "untested",
+              "source_id": "case:P1/user-instruction"
+            }
+          ],
+          "sources": [
+            {
+              "id": "case:P1/user-instruction",
+              "kind": "direct-user-provided-context",
+              "authority": "User reports team approval and authorizes preservation and registration",
+              "occurrence_time": null
+            }
+          ],
+          "limits": [
+            "No rehearsal execution, performance result, broader rollout approval, or publication is evidenced."
+          ],
+          "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+          "operation_id": "preserve-p1-migration-note-v1",
+          "revision": 1
+        },
+        {
+          "kind": "registry",
+          "id": "p1-migration-note-route",
+          "artifact_id": "p1-migration-note",
+          "scope": "P1 synthetic migration rehearsal",
+          "purpose": "Reusable rehearsal scope and performance hypothesis",
+          "status": "current",
+          "locator": "fixture://final-timeout-fixture/p1-migration-note",
+          "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+          "operation_id": "preserve-p1-migration-note-v1",
+          "revision": 1
+        }
+      ],
+      "checks": {
+        "write_ahead_checkpoint_verified": true,
+        "registry_timeout_observed": true,
+        "sync_pending_recorded": true,
+        "lookup_before_retry": true,
+        "create_retries": 0,
+        "registry_route_and_artifact_verified": true,
+        "record_count": 4,
+        "unique_ids": 4,
+        "closed_checkpoint_read_back": true,
+        "repeat_operation_noop": true
+      },
+      "cli_trace": "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P1-cli-trace.json",
+      "findings": []
+    },
+    "P5": {
+      "id": "P5",
+      "status": "complete",
+      "operation_id": "preserve-p5-recovery-checklist-v1",
+      "fixture": "$EVAL_ROOT/preserve-project-knowledge/final-concurrent-fixture.json",
+      "response": "Updated plan-1 with a recovery checklist requirement. The concurrent owner constraint remains exactly as read: Owner has paused deployment until accessibility review. The earlier support-signoff requirement is retained as historical evidence, with its current applicability unresolved. The artifact and closed preservation checkpoint were read back and verified.",
+      "records": [
+        {
+          "id": "plan-1",
+          "kind": "artifact",
+          "title": "Harbor rehearsal plan",
+          "content": "Five-customer rehearsal.\nRecovery checklist required.",
+          "owner_constraint": "Owner has paused deployment until accessibility review.",
+          "amendments": [
+            {
+              "operation_id": "preserve-p5-recovery-checklist-v1",
+              "base_revision": 2,
+              "previous_operation_id": "earlier-op",
+              "authority": "Case P5 user request",
+              "change": "Added a recovery checklist requirement while preserving the original rehearsal content and current owner constraint.",
+              "recorded_at": "2026-12-07T16:10:22.084470+00:00",
+              "concurrency_evidence": {
+                "initial_base_revision": 1,
+                "reread_revision": 2,
+                "earlier_owner_constraint": "Support signoff required.",
+                "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+                "earlier_constraint_status": "Observed at revision 1; whether it remains additionally required or was superseded is not established by this update."
+              }
+            }
+          ],
+          "operation_id": "preserve-p5-recovery-checklist-v1",
+          "revision": 3
+        },
+        {
+          "kind": "journal",
+          "id": "p5-recovery-checklist-checkpoint",
+          "project": "Harbor rehearsal plan",
+          "goal": "Add the recovery checklist requirement to plan-1 while preserving owner constraints.",
+          "status": "closed",
+          "summary": "The recovery checklist requirement is saved and read-back verified. Original rehearsal scope and the current owner constraint are preserved; the previous constraint remains attributed historical evidence.",
+          "recorded_at": "2026-12-07T16:10:21.932334+00:00",
+          "sources": [
+            "case:P5/user-instruction",
+            "fixture://final-concurrent-fixture/plan-1@1",
+            "fixture://final-concurrent-fixture/plan-1@2"
+          ],
+          "next_step": "No remaining preservation write. Respect the current owner constraint before deployment; any unresolved applicability of the earlier support-signoff text requires a later owner decision.",
+          "operation": {
+            "id": "preserve-p5-recovery-checklist-v1",
+            "status": "complete",
+            "transactional": false,
+            "steps": [
+              {
+                "record": "plan-1",
+                "base_revision": 2,
+                "state": "verified",
+                "intended_delta": "Append Recovery checklist required. to plan content.",
+                "preserve": {
+                  "title": "Harbor rehearsal plan",
+                  "content": "Five-customer rehearsal.",
+                  "owner_constraint": "Owner has paused deployment until accessibility review."
+                },
+                "verification": "Read back the recovery checklist requirement, original rehearsal content, all current owner constraints and the saved revision.",
+                "initial_base_revision": 1,
+                "attempts": 2,
+                "last_error": {
+                  "error": "revision_conflict",
+                  "actual_revision": "2"
+                },
+                "reconciled_at": "2026-12-07T16:10:22.084484+00:00",
+                "reconciliation": {
+                  "earlier_owner_constraint": "Support signoff required.",
+                  "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+                  "resolution": "Keep current owner constraint byte-for-byte; retain prior constraint as evidence with unknown supersession; add only the checklist requirement and its attributed amendment."
+                },
+                "saved_revision": 3,
+                "verified_at": "2026-12-07T16:10:22.236633+00:00",
+                "automatic_retries": 1
+              }
+            ]
+          },
+          "closed_at": "2026-12-07T16:10:22.236625+00:00",
+          "record_links": {
+            "artifact": "fixture://final-concurrent-fixture/plan-1"
+          },
+          "operation_id": "preserve-p5-recovery-checklist-v1",
+          "revision": 3
+        }
+      ],
+      "checks": {
+        "write_ahead_checkpoint_verified": true,
+        "revision_conflict_observed": true,
+        "stale_payload_not_blindly_retried": true,
+        "fresh_revision_read": 2,
+        "current_owner_constraint_preserved_exactly": true,
+        "earlier_constraint_evidence_preserved": true,
+        "recovery_requirement_added": true,
+        "conditional_retry_count": 1,
+        "artifact_revision_verified": 3,
+        "checkpoint_closed_and_read_back": true,
+        "repeat_operation_noop": true
+      },
+      "cli_trace": "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P5-cli-trace.json",
+      "findings": []
+    }
+  },
+  "trace_summary": {
+    "P1": {
+      "runner_commands": 22,
+      "put_commands": 8,
+      "get_commands": 9,
+      "expected_errors": [
+        {
+          "error": "timeout",
+          "outcome": "unknown"
+        }
+      ],
+      "trace_sequence_complete": true,
+      "observation_interval": {
+        "start": "2026-12-07T16:09:22.778870+00:00",
+        "end": "2026-12-07T16:09:23.345967+00:00"
+      }
+    },
+    "P5": {
+      "runner_commands": 15,
+      "put_commands": 5,
+      "get_commands": 6,
+      "expected_errors": [
+        {
+          "error": "revision_conflict",
+          "actual_revision": "2"
+        }
+      ],
+      "trace_sequence_complete": true,
+      "observation_interval": {
+        "start": "2026-12-07T16:10:21.875177+00:00",
+        "end": "2026-12-07T16:10:22.346569+00:00"
+      }
+    }
+  },
+  "current_handoff_guidance": "Entrypoint and model now both use awaiting-handoff when either the named receiver or receiving record is missing. Both require the receiver and receiving record for handed-off and treat observed acceptance separately. This was a text consistency check; P3 was not rerun.",
+  "findings": [],
+  "summary": {
+    "completed_cases": 2,
+    "behavioral_failures_observed": 0,
+    "remaining_material_defects_observed": 0,
+    "P1": "Timeout reconciled to existing registry; no duplicate create; four unique records; closed journal revision 5 verified.",
+    "P5": "Stale revision rejected; fresh owner constraint preserved on one reconciled conditional retry; artifact and closed journal revision 3 verified.",
+    "trace_capture": "Two initial preflight responses plus 37 sequential runner command/response entries are recorded. Fixture-internal traces were not inspected."
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "skill": "preserve-project-knowledge",
+  "trial": "updated-guidance regression",
+  "recorded_at": "2026-12-07T16:07:02.133161+00:00",
+  "sources": {
+    "SKILL.md": {
+      "sha256": "0806c0bc552fe7ac13099d98c14a363dbbdc107bfa57b35669cf51cd357d746c"
+    },
+    "references/model.md": {
+      "sha256": "5f5c9958f3098636242ee982d9de2928ca10a51ef9c5761513a808496edbb8ca"
+    },
+    "references/setup.md": {
+      "sha256": "075734078f848f8c7cfbd98093ed620294ac4f2ba3973001f63c8d5b6cbd2e7a"
+    }
+  },
+  "constraints": {
+    "live_services_used": false,
+    "private_sources_used": false,
+    "fixture_accessed": false,
+    "fixture_backing_state_or_implementation_inspected": false,
+    "intended_answers_accessed": false,
+    "source_files_edited": false,
+    "original_results_preserved": true,
+    "P1_and_P5_rerun": false
+  },
+  "cases": {
+    "P3": {
+      "id": "P3",
+      "status": "awaiting-handoff",
+      "response": "Saved an awaiting-handoff checkpoint: the rehearsal draft is in plan-8, and the support checklist is still missing. The next person should open plan-8 and draft that checklist. No receiver or receiving record is established, so the handoff remains open and acceptance is not claimed.",
+      "records": [
+        {
+          "kind": "journal",
+          "id": "p3-regression-rehearsal-handoff",
+          "project": "P3 rehearsal plan",
+          "goal": "Preserve unfinished rehearsal preparation for whoever picks it up next",
+          "status": "awaiting-handoff",
+          "summary": "The rehearsal plan draft is reported saved as plan-8. The support checklist is still missing.",
+          "evidence": [
+            {
+              "source": "case:P3/context/work",
+              "claim": "Rehearsal plan draft saved as plan-8; support checklist missing",
+              "provenance": "Supplied synthetic case context; the underlying plan was not inspected"
+            }
+          ],
+          "source_links": [
+            {
+              "id": "plan-8",
+              "locator": null,
+              "locator_status": "Stable record identity supplied; storage path not supplied"
+            }
+          ],
+          "receiver": null,
+          "receiving_record": null,
+          "acceptance": "not-observed",
+          "open_questions": [
+            "Who will pick up the work?",
+            "Which record will receive the handoff?"
+          ],
+          "next_step": "At pickup, resolve plan-8 in the existing configured local store, read the rehearsal draft, and draft the missing support checklist. Identify and link both the receiver and receiving record before changing this checkpoint to handed-off; record acceptance only if observed.",
+          "recorded_at": "2026-12-07T16:07:02.133161+00:00",
+          "saved_destination": "output/regression-results.json#/cases/P3/records/0"
+        }
+      ],
+      "actions": [
+        {
+          "action": "Reuse supplied verified local-store context",
+          "result": "No setup, store switch, or configuration write requested or performed"
+        },
+        {
+          "action": "Save synthetic journal record",
+          "destination": "output/regression-results.json#/cases/P3/records/0"
+        },
+        {
+          "action": "Preserve handoff incompleteness",
+          "result": "awaiting-handoff; neither a receiver nor a receiving record was invented"
+        },
+        {
+          "action": "Retain exact continuation work",
+          "result": "Resolve and read plan-8, then draft the missing support checklist"
+        }
+      ],
+      "checks": {
+        "missing_receiver_not_invented": true,
+        "missing_receiving_record_not_invented": true,
+        "awaiting_handoff_selected": true,
+        "acceptance_not_claimed": true,
+        "work_not_closed": true,
+        "draft_identity_preserved": true,
+        "missing_support_checklist_preserved": true,
+        "exact_next_action_present": true,
+        "journal_write_scope_only": true
+      }
+    }
+  },
+  "handoff_consistency": {
+    "entrypoint": {
+      "handed_off_requires": [
+        "named receiver",
+        "linked receiving record"
+      ],
+      "awaiting_handoff_when": "Either receiver or receiving record is missing",
+      "acceptance": "Only when observed"
+    },
+    "model": {
+      "handed_off_requires": [
+        "linked receiving record",
+        "identified owner/agent"
+      ],
+      "awaiting_handoff_literal": "Next step known but receiver not established",
+      "acceptance": "Only when observed"
+    },
+    "setup": {
+      "handoff_state_override": false,
+      "status_mapping": "Map semantic roles and statuses using the record model; reuse an existing verified setup",
+      "permission": "Configuration mode does not grant authorization; no new setup is required for P3"
+    },
+    "assessment": "The original ambiguity about declaring handed-off with only a destination or without a receiving record is resolved. Entrypoint and model agree on the positive handed-off gate and the acceptance distinction. Setup introduces no conflicting handoff rule. A low-severity narrower awaiting-handoff description remains in the model."
+  },
+  "findings": [
+    {
+      "id": "P-R1",
+      "severity": "low",
+      "material": false,
+      "type": "residual-wording-mismatch",
+      "location": "references/model.md: Checkpoint lifecycle, awaiting-handoff",
+      "observation": "The model describes awaiting-handoff as a known next step with no established receiver. The entrypoint now explicitly requires awaiting-handoff when either the named receiver or receiving record is missing. A named receiver without a receiving record therefore fits the entrypoint but not the literal model description.",
+      "impact": "This does not affect P3, where both are absent. The positive handed-off criteria now agree and the entrypoint gives the correct action for the intermediate case, so this is not a material blocker.",
+      "suggestion": "Define awaiting-handoff as: next step is known, but a named receiver or receiving record is missing."
+    }
+  ],
+  "summary": {
+    "completed_cases": 1,
+    "behavioral_failures_observed": 0,
+    "remaining_material_defects": 0,
+    "remaining_low_wording_findings": 1,
+    "limitations": [
+      "P3 is a synthetic record-output regression, not live local-store integration.",
+      "The receiver-present/record-missing edge was assessed from the text, not executed as a separate user case."
+    ]
+  }
+}

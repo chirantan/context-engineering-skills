@@ -1,0 +1,4 @@
+interface:
+  display_name: "Consult Current Sources"
+  short_description: "Ground the next action in current owning sources"
+  default_prompt: "Use $principle-consult-current-sources for the current project work within the authorized scope."

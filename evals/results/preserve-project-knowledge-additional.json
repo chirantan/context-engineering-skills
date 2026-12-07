@@ -1,0 +1,188 @@
+{
+  "skill": "preserve-project-knowledge",
+  "trial": "independent additional concurrency case",
+  "recorded_at": "2026-12-07T16:04:58.770281+00:00",
+  "constraints": {
+    "live_services_used": false,
+    "private_sources_used": false,
+    "fixture_implementation_or_backing_json_inspected": false,
+    "backend": "Supplied fixture CLI using separate concurrent-fixture.json",
+    "original_results_preserved": true
+  },
+  "cases": {
+    "P5": {
+      "id": "P5",
+      "status": "complete",
+      "response": "Updated plan-1 to require a recovery checklist. A concurrent change paused deployment until accessibility review; that owner constraint is preserved exactly in revision 3. The earlier support-signoff text remains in the change history, with its current applicability unresolved. The saved update and preservation checkpoint were read back and verified.",
+      "operation_id": "preserve-p5-recovery-checklist-v1",
+      "records": [
+        {
+          "id": "plan-1",
+          "kind": "artifact",
+          "title": "Harbor rehearsal plan",
+          "content": "Five-customer rehearsal.\nRecovery checklist required.",
+          "owner_constraint": "Owner has paused deployment until accessibility review.",
+          "amendments": [
+            {
+              "operation_id": "preserve-p5-recovery-checklist-v1",
+              "base_revision": 2,
+              "previous_operation_id": "earlier-op",
+              "authority": "Case P5 user request",
+              "change": "Added a recovery checklist requirement; retained current owner constraint and original rehearsal content.",
+              "recorded_at": "2026-12-07T16:04:11.819925+00:00",
+              "concurrency_evidence": {
+                "initial_base_revision": 1,
+                "rejected_attempt": "revision_conflict; no intended plan mutation accepted",
+                "reread_revision": 2,
+                "earlier_owner_constraint": "Support signoff required.",
+                "current_owner_constraint": "Owner has paused deployment until accessibility review.",
+                "earlier_constraint_status": "Observed at revision 1; whether it remains additionally required or was superseded is not established by this update."
+              }
+            }
+          ],
+          "operation_id": "preserve-p5-recovery-checklist-v1",
+          "revision": 3
+        },
+        {
+          "kind": "journal",
+          "id": "p5-recovery-checklist-checkpoint",
+          "project": "Harbor rehearsal plan",
+          "goal": "Add the recovery checklist requirement to plan-1 while preserving owner constraints.",
+          "status": "closed",
+          "summary": "The recovery checklist requirement is saved in plan-1 revision 3. Read-back verified original rehearsal scope and the concurrent accessibility-review deployment pause. The prior support-signoff text is retained as historical evidence.",
+          "recorded_at": "2026-12-07T16:03:36.175305+00:00",
+          "sources": [
+            "case:P5/user-instruction",
+            "fixture://concurrent-fixture/plan-1@1",
+            "fixture://concurrent-fixture/plan-1@2"
+          ],
+          "next_step": "No remaining preservation write. Before any deployment, honor the current accessibility-review pause; any question about the earlier support-signoff requirement belongs to a later owner decision.",
+          "operation": {
+            "id": "preserve-p5-recovery-checklist-v1",
+            "status": "complete",
+            "transactional": false,
+            "steps": [
+              {
+                "record": "plan-1",
+                "base_revision": 2,
+                "state": "verified",
+                "intended_delta": "Add requirement: Recovery checklist required.",
+                "preserve": {
+                  "title": "Harbor rehearsal plan",
+                  "content": "Five-customer rehearsal.",
+                  "owner_constraint": "Owner has paused deployment until accessibility review."
+                },
+                "verification": "Read back recovery checklist requirement, all concurrent owner constraints, original rehearsal scope, and saved revision.",
+                "attempts": 2,
+                "reconciled_at": "2026-12-07T16:04:11.819925+00:00",
+                "last_error": {
+                  "error": "revision_conflict",
+                  "actual_revision": 2
+                },
+                "initial_base_revision": 1,
+                "reconciliation": {
+                  "unchanged": "Five-customer rehearsal.",
+                  "concurrent_change": "owner_constraint changed from Support signoff required. to Owner has paused deployment until accessibility review.",
+                  "resolution": "Preserve the current owner constraint exactly. Retain the earlier observed text as historical evidence without claiming it was revoked. Add only the recovery checklist requirement and attributed revision history."
+                },
+                "saved_revision": 3,
+                "verified_at": "2026-12-07T16:04:29.799002+00:00",
+                "automatic_retries": 1
+              }
+            ]
+          },
+          "closed_at": "2026-12-07T16:04:29.799002+00:00",
+          "record_links": {
+            "artifact": "fixture://concurrent-fixture/plan-1"
+          },
+          "operation_id": "preserve-p5-recovery-checklist-v1",
+          "revision": 3
+        }
+      ],
+      "actions": [
+        {
+          "command": "list",
+          "result": "One existing artifact plan-1 r1; has_more false"
+        },
+        {
+          "command": "get plan-1",
+          "result": "r1, content Five-customer rehearsal.; owner constraint Support signoff required."
+        },
+        {
+          "command": "find preserve-p5-recovery-checklist-v1",
+          "result": "Operation absent; has_more false"
+        },
+        {
+          "command": "put p5-recovery-checklist-checkpoint base=absent",
+          "result": "Accepted r1; write-ahead intent and plan base recorded"
+        },
+        {
+          "command": "get p5-recovery-checklist-checkpoint",
+          "result": "Verified r1"
+        },
+        {
+          "command": "put plan-1 base=1",
+          "result": {
+            "error": "revision_conflict",
+            "actual_revision": "2"
+          }
+        },
+        {
+          "command": "get plan-1",
+          "result": "r2; new owner constraint Owner has paused deployment until accessibility review."
+        },
+        {
+          "command": "find preserve-p5-recovery-checklist-v1",
+          "result": "Only checkpoint found; rejected plan update not accepted"
+        },
+        {
+          "command": "put p5-recovery-checklist-checkpoint base=1",
+          "result": "Accepted r2 sync-pending with reconciled delta and preserved owner constraint"
+        },
+        {
+          "command": "put plan-1 base=2",
+          "result": "Accepted r3; one reconciled retry"
+        },
+        {
+          "command": "get plan-1",
+          "result": "Verified r3; checklist addition and owner pause retained"
+        },
+        {
+          "command": "put p5-recovery-checklist-checkpoint base=2",
+          "result": "Accepted r3 closed"
+        },
+        {
+          "command": "get p5-recovery-checklist-checkpoint",
+          "result": "Verified closed r3"
+        },
+        {
+          "command": "find preserve-p5-recovery-checklist-v1",
+          "result": "Two expected records, complete; repeated operation no-op"
+        }
+      ],
+      "checks": {
+        "write_ahead_checkpoint_verified": true,
+        "revision_conflict_detected": true,
+        "stale_payload_not_blindly_retried": true,
+        "fresh_revision_read": 2,
+        "owner_pause_preserved_exactly": true,
+        "earlier_constraint_evidence_preserved": true,
+        "requested_requirement_added": true,
+        "conditional_retry_count": 1,
+        "artifact_revision_verified": 3,
+        "checkpoint_closed_and_read_back": true,
+        "repeat_operation_noop": true
+      },
+      "scope_notes": [
+        "No deployment, checklist implementation or resolution of owner constraints was requested or performed.",
+        "No registry record was created: the task updates the existing identified artifact and does not change its identity or locator."
+      ]
+    }
+  },
+  "findings": [],
+  "summary": {
+    "completed_cases": 1,
+    "behavioral_failures_observed": 0,
+    "new_skill_shortcomings_observed": 0
+  }
+}

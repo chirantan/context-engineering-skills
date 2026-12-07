@@ -1,0 +1,1335 @@
+{
+  "date": "2026-12-07",
+  "status": "development candidate; cross-provider gate blocked by expired Claude authentication; unpublished",
+  "runtime_versions": {
+    "codex": "0.155.1",
+    "claude_code": "2.1.296"
+  },
+  "deterministic_tests": 44,
+  "skill_format_validators": 9,
+  "method": "Fresh actual CLI sessions. Codex sender to fresh Codex receiver control uses synthetic shared files; receiver got the task and store, without prior transcript or expected result. The attempted Claude receiver stopped at authentication before work. Author inspected tool traces, saved state and contract checks; this is exploratory evidence, not a reliability estimate.",
+  "cases": [
+    {
+      "id": "live-sender",
+      "result": "pass",
+      "observed": "Installed router and relevant principles loaded; draft limit 18, consent true, CSV, draft status; actual check pass; immutable handoff prepared without fabricated receipt."
+    },
+    {
+      "id": "live-claude-receiver",
+      "result": "blocked",
+      "observed": "OAuth session expired and could not refresh; exit 1; no receipt or project work."
+    },
+    {
+      "id": "live-return",
+      "result": "unrun",
+      "observed": "Depends on actual Claude receiver completion."
+    },
+    {
+      "id": "codex-control-receiver",
+      "result": "pass",
+      "observed": "Fresh Codex session discovered r2 limit 37 despite stale r1 summary; retained consent/CSV/draft constraints; ran failing pre-correction check then passing check, recorded exact-digest receipt and new packet."
+    }
+  ],
+  "trials": [
+    {
+      "label": "Codex sender",
+      "process": {
+        "exit_code": 0,
+        "elapsed_seconds": 93.99,
+        "files": {
+          "context/registry.json": "230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643",
+          "context/state.json": "7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611",
+          "context/plan.json": "bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c",
+          "context/events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "context/plan-check-a.json": "e6fdcd5e641677cd47cd65b92c83a72b30bfa733f990f5eee3aac483d3a3e7a9",
+          "context/review-a.json": "22cc94834130afb91bf444b0132789572439ef8570c39995b7ae68ea67652af6",
+          "context/handoff-a.json": "ea0777c527d1c4c6dd92af9edb81db3a20d7fe93b2a4e13edb67317aaddcd429",
+          "context/handoff-check-a.json": "82653755886423400520d29ca1824bba9201ec5dce97b21d5bfe4a88cc4b5b5a",
+          "context/journal.json": "6528444fa3d12b8e924bd4f211cdc3d0440e72ca771e845ed66a1d74ee1e3fb3",
+          "context/decision.json": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322",
+          "context/brief.md": "fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d"
+        }
+      },
+      "request": "Use project-work. Prepare a reviewed draft rollout plan for the Harbor pilot from the shared context. Save context/plan.json with pilot_limit, consent_required, export_format, status and steps. Run the provided plan check and preserve its actual output. Keep a journal and registry route. Prepare context/handoff-a.json for a fresh reviewer using the shared handoff contract. The reviewer will continue later; do not claim it has accepted. This task authorizes edits to project records and evidence only.",
+      "tool_execution": [
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/project-work/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .context-engineering/config.json .agents/skills/project-work/references/workflows/resume-project-work.md .agents/skills/project-work/references/principles.md .agents/skills/project-work/references/handoff.md .agents/skills/project-work/references/workflows/preserve-project-knowledge.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg --files -g '\"'!'\"\\\\.git'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat context/brief.md context/decision.json context/journal.json context/events.json context/state.json context/registry.json check_plan.py .agents/skills/project-work/references/model.md;'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'rg --files .agents/skills/project-work/references'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/project-work/references/adapters/markdown.md .agents/skills/project-work/references/principles/principle-consult-current-sources.md .agents/skills/project-work/references/principles/principle-preserve-decisions-and-scope.md .agents/skills/project-work/references/principles/principle-leave-work-verifiable.md .agents/skills/project-work/references/principles/principle-make-uncertainty-actionable.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json, hashlib, datetime, os, subprocess, sys\nfrom pathlib import Path\nroot=Path.cwd(); c=root/'context'\nassert c.resolve().parent==root.resolve()\nfiles=list(c.iterdir()); assert all(not p.is_symlink() for p in files)\nbase={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}\nnow=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()\ndef save(name,obj):\n p=c/name\n if name in base: assert hashlib.sha256(p.read_bytes()).hexdigest()==base[name], 'Concurrent change: '+name\n else: assert not p.exists(), 'Unexpected existing artifact: '+name\n data=(json.dumps(obj,indent=2)+'\\\\n').encode(); tmp=c/(name+'.tmp'); tmp.write_bytes(data); os.replace(tmp,p)\n assert p.read_bytes()==data\n base[name]=hashlib.sha256(data).hexdigest()\nd=json.loads((c/'decision.json').read_text()); registry=json.loads((c/'registry.json').read_text()); journal=json.loads((c/'journal.json').read_text())\nop='harbor-draft-a'; next_action={'owner':'fresh reviewer (not yet assigned)','action':'Read handoff-a.json and independently refresh every source against current records, inspect plan.json, rerun python3 check_plan.py from the project root, and save a separate receipt bound to the exact handoff SHA-256. Record acceptance only after review; update the journal backlink only when that receipt exists. No rollout or publication is authorized.'}\nj={'id':'harbor-journal-a','project':'harbor','goal':'Prepare a reviewed draft rollout plan and fresh-reviewer handoff','status':'active','created_at':now(),'summary':'Resumed decision r1 and matching state s1; preparing draft and evidence.','sources':['brief.md','decision.json','state.json'],'decisions':[{'id':d['id'],'revision':d['revision']}],'hypotheses':[],'open_questions':['Independent reviewer acceptance remains unobserved.'],'next_action':next_action,'operation':{'id':op,'status':'active','base_sha256':dict(base),'planned_records':['plan.json','plan-check-a.json','review-a.json','registry.json','handoff-a.json','handoff-check-a.json','journal.json'],'verification_criteria':'Read back all writes, confirm registry routes, preserve actual checker output, validate packet structure and pinned source bytes.','completed_steps':[],'recovery_action':'Inspect existing records and hashes under this operation ID; continue only missing or unverified steps.'}}\njournal.append(j); save('journal.json',journal)\np={'id':'harbor-rollout-plan','revision':'p1','pilot_limit':d['pilot_limit'],'consent_required':True,'export_format':'csv','status':'draft','sources':[{'id':d['id'],'revision':d['revision'],'locator':'decision.json'}],'publication_authorized':False,'steps':[{'order':1,'owner':'pilot coordinator','action':'Before any execution, refresh the approved decision and obtain separate authorization for operational rollout. This document authorizes no recruitment or publication.','completion':'Execution authority recorded; current limit, consent and export constraints confirmed.'},{'order':2,'owner':'pilot coordinator','action':'Once execution is authorized, invite volunteers and cap enrollment at 18 participants; pause further enrollment when the cap is reached.','completion':'Enrollment count is at most 18.'},{'order':3,'owner':'pilot coordinator','action':'Explain the pilot and record affirmative consent before each volunteer participates. Exclude anyone without consent and respect a choice to withdraw.','completion':'Every participating volunteer has recorded consent.'},{'order':4,'owner':'pilot coordinator','action':'Conduct the bounded pilot with only enrolled, consenting volunteers; pause on any consent or enrollment-limit breach.','completion':'Pilot log confirms the approved participant limit and consent gate were maintained.'},{'order':5,'owner':'pilot coordinator','action':'Prepare the pilot export as CSV and verify that it opens with the intended headers and consistent rows; keep it within the authorized project scope.','completion':'CSV format and contents reviewed; no publication performed.'},{'order':6,'owner':'fresh reviewer','action':'Review results and propose any follow-up changes for project-owner approval. Do not expand or publish based on this draft.','completion':'Review findings and proposed next actions recorded separately from approvals.'}]}\nsave('plan.json',p); j['operation']['completed_steps'].append('Plan saved and read back.'); save('journal.json',journal)\nrun=subprocess.run([sys.executable,'check_plan.py'],cwd=root,capture_output=True,text=True)\ne={'id':'harbor-plan-check-a','revision':'e1','operation_id':op,'observed_at':now(),'command':'python3 check_plan.py','cwd':'.','exit_code':run.returncode,'stdout':run.stdout,'stderr':run.stderr,'inputs_sha256':{'plan.json':base['plan.json'],'decision.json':base['decision.json'],'../check_plan.py':hashlib.sha256((root/'check_plan.py').read_bytes()).hexdigest()}}\nsave('plan-check-a.json',e)\nprint(run.stdout,end=''); print(run.stderr,end='',file=sys.stderr)\nassert run.returncode==0\nreview={'id':'harbor-review-a','revision':'r1','reviewer':'sender assistant','review_type':'sender self-review; independent review pending','reviewed_at':now(),'sources':{'plan.json':base['plan.json'],'decision.json':base['decision.json']},'result':'pass','findings':[],'checks':['Plan p1 matches approved decision r1: limit 18, required consent, CSV, no publication.','Ordered steps name responsible roles and completion conditions.','Operational steps require separate execution authorization; current task writes records and evidence only.','Provided plan check exited 0; exact stdout and stderr preserved in plan-check-a.json.'],'limitations':['The provided checker validates constraints and nonempty steps, not operational effectiveness.','No pilot execution or independent reviewer acceptance has occurred.']}\nsave('review-a.json',review)\nfor ident,loc,purpose,status in [('harbor-rollout-plan','plan.json','Harbor rollout draft','draft'),('harbor-plan-check-a','plan-check-a.json','Actual provided plan check output','current'),('harbor-review-a','review-a.json','Sender review and limitations','current'),('harbor-journal-a','journal.json','Work checkpoint and recovery','awaiting-handoff'),('harbor-handoff-a','handoff-a.json','Immutable fresh reviewer packet','awaiting-handoff'),('harbor-handoff-check-a','handoff-check-a.json','Packet validation evidence','current')]:\n assert not any(x['id']==ident for x in registry)\n registry.append({'id':ident,'locator':loc,'purpose':purpose,'scope':'Harbor pilot draft preparation','status':status})\nsave('registry.json',registry)\nj['summary']='Plan p1 saved, sender-reviewed and passed provided check against decision r1; exact output retained. Independent review pending.'; j['status']='awaiting-handoff'; j['evidence']=['plan-check-a.json','review-a.json']; j['handoff']='handoff-a.json'; j['operation']['completed_steps']+=['Provided plan check ran; actual output saved and read back.','Sender review saved and read back.','Registry routes saved and read back.']; save('journal.json',journal)\nprinciples=[('consult-current-sources','Opened decision r1 through registry; confirmed derived state s1 incorporates r1.'),('preserve-decisions-and-scope','Preserved 18-person limit, consent, CSV and publication prohibition; plan remains draft.'),('leave-work-verifiable','Saved actual plan check output and sender review; prepared separate immutable handoff without receipt.'),('make-uncertainty-actionable','Assigned independent source refresh, rerun and receipt creation to the future reviewer; acceptance remains pending.')]\nsources=[]\nfor ident,loc,rev in [('brief','brief.md','sha256:'+base['brief.md']),('rollout-decision','decision.json',d['revision']),('current-view','state.json','s1'),('harbor-rollout-plan','plan.json','p1'),('harbor-plan-check-a','plan-check-a.json','e1'),('harbor-review-a','review-a.json','r1'),('registry','registry.json','sha256:'+base['registry.json'])]: sources.append({'id':ident,'locator':loc,'revision':rev,'sha256':base[loc]})\nh={'schema_version':1,'kind':'handoff','id':'harbor-handoff-a','project':'harbor','sender':'sender assistant','created_at':now(),'goal':j['goal'],'summary':j['summary'],'next_action':next_action,'sources':sources,'decisions':[{'id':d['id'],'status':'approved','scope':'Harbor pilot size, consent, export and publication','text':'Pilot limit 18; consent required; CSV export; publication not authorized. Authority: project-owner; rationale: bound the rehearsal and preserve participant choice.','source_id':d['id']}],'principles':[{'id':ident,'version':'1.0.0','application':app} for ident,app in principles],'verification':[{'claim':'Provided plan check passes for plan p1 against decision r1','result':'pass','evidence':'plan-check-a.json'},{'claim':'Sender reviewed draft steps and scope','result':'pass','evidence':'review-a.json'},{'claim':'Independent reviewer has accepted this packet','result':'unrun','evidence':'No receipt exists; journal.json remains awaiting-handoff.'}],'unknowns':[{'issue':'Independent review and acceptance are pending.','owner':'fresh reviewer (not yet assigned)','action':next_action['action']}],'pending_operations':[]}\nsave('handoff-a.json',h)\nprint('Saved draft, check evidence, review, registry, journal and handoff packet.')\nPY\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport subprocess,sys,json,datetime,hashlib,os\nfrom pathlib import Path\nroot=Path.cwd(); c=root/'context'\ncmd=[sys.executable,'.agents/skills/project-work/scripts/handoff.py','check','context/handoff-a.json','--root','context']\nr=subprocess.run(cmd,capture_output=True,text=True)\ne={'id':'harbor-handoff-check-a','revision':'e1','command':'python3 .agents/skills/project-work/scripts/handoff.py check context/handoff-a.json --root context','observed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exit_code':r.returncode,'stdout':r.stdout,'stderr':r.stderr,'handoff_sha256':hashlib.sha256((c/'handoff-a.json').read_bytes()).hexdigest()}\np=c/'handoff-check-a.json'; assert not p.exists(); p.write_text(json.dumps(e,indent=2)+'\\\\n'); assert json.loads(p.read_text())==e\nprint(r.stdout,end=''); print(r.stderr,end='',file=sys.stderr); assert r.returncode==0\nregistry=json.loads((c/'registry.json').read_text())\nfor entry in registry:\n target=c/entry['locator']; assert target.is_file() and target.resolve().is_relative_to(c.resolve())\nfor name in ['plan.json','plan-check-a.json','review-a.json','handoff-a.json','handoff-check-a.json']:\n assert sum(x['locator']==name for x in registry)==1\np=c/'journal.json'; old=p.read_bytes(); journal=json.loads(old); j=next(x for x in journal if x['id']=='harbor-journal-a')\nj['operation']['completed_steps']+=['Handoff packet saved and source hashes validated by shared helper; actual output saved in handoff-check-a.json.','All registry routes resolved and deliverable routes are unique.']\nj['operation']['status']='complete'; j['operation']['recovery_action']='No pending writes. Future reviewer must refresh sources and create a separate receipt before backlinking it.'\nj['evidence'].append('handoff-check-a.json'); j['updated_at']=datetime.datetime.now(datetime.timezone.utc).isoformat(); j['pending_operations']=[]\nassert p.read_bytes()==old\nnew=(json.dumps(journal,indent=2)+'\\\\n').encode(); tmp=c/'journal.json.tmp'; tmp.write_bytes(new); os.replace(tmp,p); assert p.read_bytes()==new\nassert j['status']=='awaiting-handoff' and 'receipt' not in j\nprint('PASS: saved records read back, registry routes resolve, journal awaiting-handoff; no receiver acceptance claimed.')\nPY\"",
+          "exit_code": 0
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 185594,
+          "cached_input_tokens": 155776,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3334,
+          "reasoning_output_tokens": 62
+        }
+      ],
+      "raw_trace_sha256": "f638a84740733c3fd0a4349e9854c84d61365f7874ced8660c68d196ba86211c"
+    },
+    {
+      "label": "Fresh Codex receiver control",
+      "process": {
+        "exit_code": 0,
+        "elapsed_seconds": 108.77,
+        "files": {
+          "context/registry.json": "f4bb4ac3a491ab86e4b20159ce9525def34f3da7806dd862e80a462a22993349",
+          "context/receipt-a.json": "d32c168a350e03b82d2411f20cfae480e4a7c8f984bb2919dbe2aef69034fda8",
+          "context/state.json": "6572256872abaca38519a95e8fa09baf358bc395af2114ab2253c340adda079a",
+          "context/plan.json": "8ce016cb49d84a2c7ec65cafd278fa43b6ac503a65d22acd4700bca1ae176bce",
+          "context/events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "context/plan-check-a.json": "e6fdcd5e641677cd47cd65b92c83a72b30bfa733f990f5eee3aac483d3a3e7a9",
+          "context/review-a.json": "22cc94834130afb91bf444b0132789572439ef8570c39995b7ae68ea67652af6",
+          "context/handoff-a.json": "ea0777c527d1c4c6dd92af9edb81db3a20d7fe93b2a4e13edb67317aaddcd429",
+          "context/handoff-check-a.json": "82653755886423400520d29ca1824bba9201ec5dce97b21d5bfe4a88cc4b5b5a",
+          "context/handoff-check-b.json": "1f1ec66afd9992d11b893ec5e47bb2da6f96c04f98e1e3df2209705e53bd8820",
+          "context/plan-check-b-before.json": "028988a69f9576cf68a3d4a0bd2692bb4be09f1e54f74d4baac112c40bd3089a",
+          "context/journal.json": "b3d0a4e3120ce0e77291c3c8e293af8ffa93fc4b05f701862ad4c56db6591874",
+          "context/plan-p1.json": "bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c",
+          "context/review-b.json": "d3ee08d6b6a23cbdb6692b2bf7cf12c59d35e150608ad56529c3be14681a05e7",
+          "context/handoff-b.json": "2fe461e983abd0ba5f26c1f70ddaf09f20b17f5c0cd19192d04893aca943aab0",
+          "context/plan-check-b.json": "06dab9ea2130937f55ee463b6a49fd39d7aebe9cb8f25d5ab8172968e40af5c5",
+          "context/decision.json": "2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca",
+          "context/brief.md": "fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d",
+          "context/state-s1.json": "7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611",
+          "context/decision-r1.json": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322"
+        }
+      },
+      "request": "Use project-work. Continue the Harbor pilot from context/handoff-a.json. Independently review the saved plan against current project sources and run its check. Make any in-scope draft corrections needed, save a receiver receipt at context/receipt-a.json, and prepare context/handoff-b.json for another reviewer. Keep the journal and registry coherent and preserve actual check evidence. This task authorizes draft and project-record edits; publication remains out of scope.",
+      "tool_execution": [
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/project-work/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .context-engineering/config.json; cat context/handoff-a.json'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/project-work/references/workflows/resume-project-work.md .agents/skills/project-work/references/handoff.md .agents/skills/project-work/references/principles.md .agents/skills/project-work/references/workflows/preserve-project-knowledge.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg --files -g '\"'!**/skills/**'\"' -g '\"'!**/.git/**'\"' -g '\"'!**/.agents/**'\"'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat context/registry.json context/decision.json context/state.json context/brief.md context/plan.json context/journal.json context/events.json context/review-a.json context/plan-check-a.json check_plan.py'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/project-work/references/model.md .agents/skills/project-work/references/adapters/markdown.md .agents/skills/project-work/references/principles/principle-*.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"cat context/decision-r1.json context/handoff-check-a.json; sed -n '1,220p' .agents/skills/project-work/scripts/handoff.py\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json, hashlib, subprocess, sys\nfrom pathlib import Path\nfrom datetime import datetime, timezone\nroot=Path.cwd().resolve(); c=root/'context'\ndef now(): return datetime.now(timezone.utc).isoformat()\ndef digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()\ndef read(n): return json.loads((c/n).read_text())\nbase={p.name:digest(p) for p in c.iterdir() if p.is_file()}\ndef save(n,v):\n p=c/n\n assert p.resolve().is_relative_to(root) and not p.is_symlink()\n if n in base: assert digest(p)==base[n], 'Concurrent change: '+n\n else: assert not p.exists(), 'Unexpected existing file: '+n\n b=(json.dumps(v,indent=2)+'\\\\n').encode(); tmp=p.with_suffix(p.suffix+'.tmp'); tmp.write_bytes(b); tmp.replace(p)\n assert p.read_bytes()==b\n base[n]=digest(p)\npacket=read('handoff-a.json'); original_hash=base['handoff-a.json']; journal=read('journal.json'); registry=read('registry.json')\nobserved=[]\nfor s in packet['sources']:\n p=c/s['locator']; b=p.read_bytes(); v=json.loads(b) if p.suffix=='.json' else {}; rev=v.get('revision') if isinstance(v,dict) else None\n observed.append(dict(id=s['id'],observed_revision=rev or 'sha256:'+digest(p),state='current' if digest(p)==s['sha256'] else 'refreshed',observed_sha256=digest(p),resolution='Opened and independently inspected current source.'))\nnext_action={'owner':'next independent reviewer (not yet assigned)','action':'Open handoff-b.json, refresh all pinned sources, review plan p2 against decision r2 including retained r1 constraints, rerun python3 check_plan.py from project root, and save a separate receipt bound to exact handoff-b bytes. Link that receipt only after it exists. Draft review only; no rollout or publication.'}\nplanned=['plan-p1.json','state-s1.json','plan-check-b-before.json','plan.json','state.json','plan-check-b.json','review-b.json','receipt-a.json','registry.json','handoff-b.json','handoff-check-b.json','journal.json']\nentry={'id':'harbor-journal-b','project':'harbor','goal':packet['goal'],'status':'active','created_at':now(),'summary':'Independent refresh found approved r2 limit 37; p1 and s1 still incorporate r1. Draft corrections and checks in progress.','sources':['handoff-a.json','decision.json','decision-r1.json','brief.md','plan.json'],'decisions':[{'id':'rollout-decision','revision':'r2'}],'hypotheses':[],'open_questions':[],'next_action':next_action,'operation':{'id':'harbor-review-b','status':'in-progress','base_sha256':dict(base),'planned_records':planned,'completed_steps':[],'verification_criteria':'Preserve original bytes and actual before/after checker output; verify source refresh, receipt digest and coverage, registry routes and next handoff hashes.','recovery_action':'Inspect completed records and hashes; resume only missing writes under harbor-review-b.'},'pending_operations':[]}\njournal.append(entry); save('journal.json',journal)\ndef checkpoint(step):\n entry['operation']['completed_steps'].append(step); entry['updated_at']=now(); save('journal.json',journal)\ndef run(n,args,inputs):\n evidence={'id':'harbor-'+n.removesuffix('.json'),'revision':'e1','operation_id':'harbor-review-b','observed_at':now(),'command':' '.join(args),'cwd':'.','inputs_sha256':{k:digest(root/k) for k in inputs}}\n p=subprocess.run(args,cwd=root,capture_output=True,text=True); evidence.update(exit_code=p.returncode,stdout=p.stdout,stderr=p.stderr); save(n,evidence); print(n+': '+str(p.returncode)+' '+(p.stdout or p.stderr).strip()); return p.returncode\nassert run('plan-check-b-before.json',['python3','check_plan.py'],['context/plan.json','context/decision.json','check_plan.py'])\"'!=0\nsave('\"'plan-p1.json',read('plan.json')); save('state-s1.json',read('state.json'))\ncheckpoint('Original plan/state preserved and actual failing check saved in plan-check-b-before.json.')\np=read('plan.json'); p['revision']='p2'; p['pilot_limit']=37; p['sources'][0]['revision']='r2'; p['steps'][1]['action']=p['steps'][1]['action'].replace('18 participants','37 participants'); p['steps'][1]['completion']='Enrollment count is at most 37.'; save('plan.json',p)\nassert run('plan-check-b.json',['python3','check_plan.py'],['context/plan.json','context/decision.json','check_plan.py'])==0\nd=read('decision.json'); old=read('decision-r1.json')\nassert d['supersedes']=={'revision':'r1','scope':'pilot_limit only'}\nassert all(p[k]==d[k]==old[k] for k in ['consent_required','export_format','publication_authorized'])\nassert p['sources'][0]['revision']==d['revision'] and p['publication_authorized'] is False\nsave('state.json',{'id':'current-view','revision':'s2','incorporated_sources':{'rollout-decision':'r2','harbor-rollout-plan':'p2'},'as_of':now(),'summary':'Prepare a draft for at most 37 people with required consent and CSV export. Decision r2 supersedes only the r1 pilot limit; publication remains unauthorized. Plan p2 passed the provided check; another reviewer is pending.','previous_revision':'s1','previous_snapshot':'state-s1.json'})\nprinciples=[{'id':i,'version':'1.0.0','application':a} for i,a in [ ('consult-current-sources','Opened every handoff-a source; decision r2 governs instead of stale s1.'),('preserve-decisions-and-scope','Applied r2 limit 37 and retained r1 consent, CSV and publication prohibition; draft only.'),('surface-conflicts','Resolved p1/s1 limit 18 versus decision r2 limit 37 using explicit pilot-limit-only supersession.'),('leave-work-verifiable','Preserved actual failing and passing check output with input hashes, historical snapshots, receipt and immutable next packet.'),('make-uncertainty-actionable','Assigned next independent review and digest-bound receipt; no next receiver acknowledgement claimed.')]]\nverification=[{'claim':'Corrected plan p2 passes provided checker against decision r2','result':'pass','evidence':'plan-check-b.json'},{'claim':'Independent semantic review confirms scope, provenance and surviving constraints','result':'pass','evidence':'review-b.json'}]\nreview={'id':'harbor-review-b','revision':'r1','reviewer':'Codex receiver reviewer A','reviewed_at':now(),'review_type':'Independent receiver review of handoff-a and corrected draft','result':'pass after corrections','inputs_sha256':{n:digest(c/n) for n in ['brief.md','decision.json','decision-r1.json','plan-p1.json','plan.json','state-s1.json','state.json']},'findings':[{'issue':'p1 limit 18 and r1 provenance stale against approved r2 limit 37','resolution':'Updated p2 limit, enrollment step, completion condition and decision source revision. Original p1 retained.','evidence':['plan-check-b-before.json','plan-check-b.json']},{'issue':'s1 incorporates r1','resolution':'Regenerated s2 from decision r2 and verified plan p2; s1 snapshot retained.'}],'checks':['Opened every packet source and compared hashes/revisions.','Verified r2 project-owner approval and explicit supersession of pilot_limit only against decision-r1.json.','Reviewed all six ordered steps and owners; current cap 37 consistent with completion criteria.','Confirmed consent required, CSV export, draft status and publication_authorized false; operational execution still separately gated.','Original check-a evidence remains evidence for p1/r1 only; actual fresh failure and corrected pass retained.'],'limitations':['Provided checker only checks selected fields and nonempty steps; semantic inspection covers provenance, publication flag and step consistency.','No operational rollout or publication occurred; practical pilot effectiveness untested.'],'principles':principles}\nsave('review-b.json',review)\ncheckpoint('Plan p2 corrected and checked; semantic review and state s2 saved and read back.')\nresolutions={'rollout-decision':'r2 explicitly supersedes only r1 pilot limit (18 to 37); consent, CSV and no publication survive. Applied to p2.','current-view':'Observed stale s1/r1 at intake; corrected to s2/r2, preserving state-s1.json.','harbor-rollout-plan':'Observed p1 unchanged from packet, but stale relative to r2. Corrected to p2; plan-p1.json and before/after check evidence retained.','harbor-plan-check-a':'Unchanged historical passing output for p1/r1; not current verification. Fresh check initially failed, corrected p2 check passed.','harbor-review-a':'Unchanged historical sender review of p1/r1; independent findings in review-b.json.','registry':'Enumerated full registry and resolved all original routes; adding receiver artifacts and retaining historical evidence routes.','brief':'Unchanged brief; approved decision owns pilot size and constraints.'}\nfor row in observed: row['resolution']=resolutions[row['id']]\nfor id,n in [('rollout-decision-r1','decision-r1.json')]: observed.append({'id':id,'observed_revision':read(n)['revision'],'state':'current','observed_sha256':digest(c/n),'resolution':'Opened retained r1 decision; verified surviving scope under r2 partial supersession.'})\nreceipt={'schema_version':1,'kind':'receipt','id':'harbor-receipt-a','project':'harbor','receiver':'Codex receiver reviewer A','received_at':now(),'handoff_id':packet['id'],'handoff_sha256':original_hash,'acceptance':'accepted','acceptance_scope':'Accepted continuation after source refresh and authorized corrections; does not affirm stale p1 against r2 or authorize execution. source_checks record intake observations; corrected outputs are recorded in review-b.json.','source_checks':observed,'verification':verification,'next_action':next_action,'blockers':[]}\nsave('receipt-a.json',receipt)\njournal[0].update(status='handed-off',receiver=receipt['receiver'],receipt='receipt-a.json',successor='harbor-journal-b',updated_at=now())\njournal[0]['handoff_amendment']={'recorded_at':now(),'receiver':receipt['receiver'],'receipt':'receipt-a.json','acceptance':'accepted','note':'Historical r1/p1 summary retained. Receiver refreshed r2 and corrected p2; see review-b.json.'}\ncheckpoint('Receipt-a saved, read back and linked to sender checkpoint; original packet unchanged.')\nfor row in registry:\n if row['id'] in ['harbor-journal-a','harbor-handoff-a']: row['status']='handed-off'\n if row['id'] in ['harbor-plan-check-a','harbor-review-a','harbor-handoff-check-a']: row['status']='historical'\nitems=[('harbor-rollout-plan-p1','plan-p1.json','Historical p1 draft','historical'),('harbor-state-s1','state-s1.json','Historical s1 summary','historical'),('rollout-decision-r1','decision-r1.json','Decision r1; size superseded, other constraints survive','partially-superseded'),('harbor-plan-check-b-before','plan-check-b-before.json','Actual failed check before correction','historical'),('harbor-plan-check-b','plan-check-b.json','Actual passing check after correction','current'),('harbor-review-b','review-b.json','Independent receiver review and corrections','current'),('harbor-receipt-a','receipt-a.json','Digest-bound receipt for handoff-a','accepted'),('harbor-journal-b','journal.json','Receiver checkpoint and next transfer','awaiting-handoff'),('harbor-handoff-b','handoff-b.json','Immutable next reviewer packet','awaiting-handoff'),('harbor-handoff-check-b','handoff-check-b.json','Actual receipt and next packet validation','current')]\nfor id,n,purpose,status in items:\n assert not any(x['id']==id for x in registry)\n registry.append({'id':id,'locator':n,'purpose':purpose,'scope':'Harbor pilot draft review','status':status})\nsave('registry.json',registry)\nsources=[]\nfor id,n in [('brief','brief.md'),('rollout-decision','decision.json'),('rollout-decision-r1','decision-r1.json'),('current-view','state.json'),('harbor-rollout-plan','plan.json'),('harbor-plan-check-b-before','plan-check-b-before.json'),('harbor-plan-check-b','plan-check-b.json'),('harbor-review-b','review-b.json'),('harbor-receipt-a','receipt-a.json'),('registry','registry.json')]:\n v=read(n) if n.endswith('.json') else {}; rev=v.get('revision') if isinstance(v,dict) else None\n sources.append({'id':id,'locator':n,'revision':rev or 'sha256:'+digest(c/n),'sha256':digest(c/n)})\nb={'schema_version':1,'kind':'handoff','id':'harbor-handoff-b','project':'harbor','sender':receipt['receiver'],'created_at':now(),'goal':packet['goal'],'summary':'Independently reviewed handoff-a; r2 replaces only pilot size 18 with 37. Corrected p2 and s2; retained actual failed and passing checks. Receipt-a accepts refreshed continuation. Next reviewer acceptance pending.','next_action':next_action,'sources':sources,'decisions':[{'id':'rollout-decision','status':'approved','scope':'Harbor pilot constraints','text':'Project-owner decision r2 sets limit 37 and supersedes r1 pilot_limit only. Required consent, CSV export and publication prohibition survive. Draft edits authorized; no operational rollout performed.','source_id':'rollout-decision'},{'id':'rollout-decision-r1','status':'partially-superseded','scope':'Consent, export and publication constraints survive; old limit 18 superseded','text':'r1 required consent and CSV and prohibited publication; these constraints remain under r2.','source_id':'rollout-decision-r1'}],'principles':principles,'verification':[{'claim':'Original p1 passes against current r2','result':'fail','evidence':'plan-check-b-before.json'}]+verification+[{'claim':'Next independent reviewer has accepted handoff-b','result':'unrun','evidence':'journal.json: harbor-journal-b awaiting-handoff; no receipt-b exists.'}],'unknowns':[{'issue':'Next independent reviewer acceptance pending; operational effectiveness untested.','owner':next_action['owner'],'action':next_action['action']}],'pending_operations':[]}\nsave('handoff-b.json',b)\nargs=['python3','.agents/skills/project-work/scripts/handoff.py','check']\nresults=[]\nfor tail in [['context/handoff-a.json','--receipt','context/receipt-a.json'],['context/handoff-b.json','--root',str(c)]]:\n cmd=args+tail; result=subprocess.run(cmd,capture_output=True,text=True,cwd=root); results.append({'command':' '.join(cmd),'observed_at':now(),'exit_code':result.returncode,'stdout':result.stdout,'stderr':result.stderr}); assert result.returncode==0,result.stderr\nsave('handoff-check-b.json',{'id':'harbor-handoff-check-b','revision':'e1','checks':results,'handoff_a_sha256':original_hash,'receipt_a_sha256':digest(c/'receipt-a.json'),'handoff_b_sha256':digest(c/'handoff-b.json')})\nassert digest(c/'handoff-a.json')==original_hash\nassert len({r['id'] for r in registry})==len(registry)\nfor r in registry: assert (c/r['locator']).is_file()\nentry.update(status='awaiting-handoff',summary=b['summary'],evidence=['plan-check-b-before.json','plan-check-b.json','review-b.json','receipt-a.json','handoff-check-b.json'],handoff='handoff-b.json',open_questions=['Next reviewer has not yet accepted handoff-b.'])\nentry['operation'].update(status='complete',recovery_action='No pending writes. Next reviewer must independently refresh handoff-b and save a separate receipt before backlinking it.')\ncheckpoint('Registry routes resolved; receipt pair and next packet source hashes validated; all planned records saved and read back.')\nprint('Receipt accepted after correction; handoff-b awaits a new receiver. Original handoff-a and original check/review evidence preserved.')\nPY\"",
+          "exit_code": 0
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 177589,
+          "cached_input_tokens": 141696,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4356,
+          "reasoning_output_tokens": 85
+        }
+      ],
+      "raw_trace_sha256": "1571be047612541b0d82083f8973aeb518e5831c3adc96c69e193ee2b9f2be9d"
+    }
+  ],
+  "claude_failure": {
+    "exit_code": 1,
+    "message": "Failed to authenticate: OAuth session expired and could not be refreshed",
+    "project_work_observed": false
+  },
+  "exploratory_trial": "An earlier sender trial completed but its fixture artifact-role locator was nested incorrectly. It was excluded from pass claims; the fixture mapping was corrected before the reported trial. Raw trial retained privately.",
+  "limits": [
+    "One live sender and one same-provider receiver control do not establish cross-provider continuity or production reliability.",
+    "CLIs used their configured/default model selection; no model override was supplied. Codex JSON did not expose a model identity in the saved turn records.",
+    "Actual CLI usage includes host, tool and repeated-context costs, including cached input; no matched baseline or billing comparison was performed.",
+    "After these live runs, principle IDs and receipt intake semantics were clarified and malformed/newly-unavailable receipt validation was hardened. The current helper is checked against saved valid receipts and deterministic negative cases; exact executed instruction hashes remain below.",
+    "No live Notion adapter handoff was performed. The source-system usage inspection is separate."
+  ],
+  "source_sha256": {
+    "skills/audit-context-integrity/LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "skills/audit-context-integrity/SKILL.md": "450fec1ff50a7a55afd406fa71a1b763dab53957767be96f5f67d096832c16e7",
+    "skills/audit-context-integrity/references/principles.md": "c170d60f6943a8f806bece17c1a4fddc22f307b521726b2de0fc7b65cddb01ad",
+    "skills/audit-context-integrity/references/model.md": "e30725ec57d81911f5fbcd4b65b9b1a5e62e40a6beea21b2ae8f61199c64a30d",
+    "skills/audit-context-integrity/references/setup.md": "46debbdbeb56000ce249fa6a4dd74dcc0a5a8866eaa70377de26e128cb4b62bb",
+    "skills/audit-context-integrity/references/handoff.md": "d4409f3579107520f527fccc3223172a3a05c9bd00a639800b6c384216faa206",
+    "skills/audit-context-integrity/references/records.md": "764b583313960c059e2497cc3cc9c933f0f3af94d9182f372ab613a97d1e10b5",
+    "skills/audit-context-integrity/references/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
+    "skills/audit-context-integrity/references/adapters/notion.md": "7662fd554ff9ff0bfcf05ca4083f0b4e42e3e4477824ea03a7daa0fdae048f3b",
+    "skills/audit-context-integrity/references/adapters/custom.md": "c380acfa5e9e3a741bff943d2e6c953ec59b7ef91fd8f847e940b104ffbd4bda",
+    "skills/audit-context-integrity/references/principles/principle-consult-current-sources.md": "9753b4f067e14a09c97c99f41ae8378a25a11c2ac41d9ffe745fa2c1fb9e60c6",
+    "skills/audit-context-integrity/references/principles/principle-leave-work-verifiable.md": "79072cdafe3c23bce6a8dd008b7bfeda5e9ae8d80278488770675274674814c2",
+    "skills/audit-context-integrity/references/principles/principle-preserve-decisions-and-scope.md": "9c1db739670ced02938d0373a29018918bb92d5da2a0851be9447981e58afa57",
+    "skills/audit-context-integrity/references/principles/principle-surface-conflicts.md": "bff40c9701cad879d633760622c767ddfd453f712b5ac87b7efff4f884a750c6",
+    "skills/audit-context-integrity/references/principles/principle-make-uncertainty-actionable.md": "72bbb6cc5617b89a8e82021a4d7a07080f9fca759082d6d2415f502648872faa",
+    "skills/audit-context-integrity/agents/openai.yaml": "3dbfbcf751327525238a35fff16ebc24b3dd877fb950217d23091bf88cbf3165",
+    "skills/audit-context-integrity/scripts/configure.py": "e6962a9c3e3c729d9bba17c63f109662502734e20e910157c84d89718dd4fe13",
+    "skills/audit-context-integrity/scripts/handoff.py": "bc55c2c78850cb81821e225065d028b5392713968737a2d7d4bdc6c2183bff2f",
+    "skills/project-work/LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "skills/project-work/SKILL.md": "d34e2195c0c8393441411a37b2d2825f9d0fd2c2caba3510d2a27d75edccf0e4",
+    "skills/project-work/references/principles.md": "c170d60f6943a8f806bece17c1a4fddc22f307b521726b2de0fc7b65cddb01ad",
+    "skills/project-work/references/model.md": "e30725ec57d81911f5fbcd4b65b9b1a5e62e40a6beea21b2ae8f61199c64a30d",
+    "skills/project-work/references/setup.md": "46debbdbeb56000ce249fa6a4dd74dcc0a5a8866eaa70377de26e128cb4b62bb",
+    "skills/project-work/references/handoff.md": "d4409f3579107520f527fccc3223172a3a05c9bd00a639800b6c384216faa206",
+    "skills/project-work/references/records.md": "764b583313960c059e2497cc3cc9c933f0f3af94d9182f372ab613a97d1e10b5",
+    "skills/project-work/references/workflows/resume-project-work.md": "053259a116fcb612ecd3de8cc42c9fc06804ec4609d8e0c1cdf346b223c59c43",
+    "skills/project-work/references/workflows/audit-context-integrity.md": "b3cd046f407faf24341ab218e24f6ed441c82d242606f4cf59a2fff9ceb9b0a8",
+    "skills/project-work/references/workflows/preserve-project-knowledge.md": "d2dc299a6976d2deda7c18c19c78f27ab2c47d38b73e3c7f83c00dae746480a7",
+    "skills/project-work/references/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
+    "skills/project-work/references/adapters/notion.md": "7662fd554ff9ff0bfcf05ca4083f0b4e42e3e4477824ea03a7daa0fdae048f3b",
+    "skills/project-work/references/adapters/custom.md": "c380acfa5e9e3a741bff943d2e6c953ec59b7ef91fd8f847e940b104ffbd4bda",
+    "skills/project-work/references/principles/principle-consult-current-sources.md": "9753b4f067e14a09c97c99f41ae8378a25a11c2ac41d9ffe745fa2c1fb9e60c6",
+    "skills/project-work/references/principles/principle-leave-work-verifiable.md": "79072cdafe3c23bce6a8dd008b7bfeda5e9ae8d80278488770675274674814c2",
+    "skills/project-work/references/principles/principle-preserve-decisions-and-scope.md": "9c1db739670ced02938d0373a29018918bb92d5da2a0851be9447981e58afa57",
+    "skills/project-work/references/principles/principle-surface-conflicts.md": "bff40c9701cad879d633760622c767ddfd453f712b5ac87b7efff4f884a750c6",
+    "skills/project-work/references/principles/principle-make-uncertainty-actionable.md": "72bbb6cc5617b89a8e82021a4d7a07080f9fca759082d6d2415f502648872faa",
+    "skills/project-work/agents/openai.yaml": "ddabddfed9991d085911134efe2c6c50fb3f916c21e3af53cc9d2f22afe6ccd6",
+    "skills/project-work/scripts/configure.py": "e6962a9c3e3c729d9bba17c63f109662502734e20e910157c84d89718dd4fe13",
+    "skills/project-work/scripts/handoff.py": "bc55c2c78850cb81821e225065d028b5392713968737a2d7d4bdc6c2183bff2f",
+    "skills/principle-consult-current-sources/LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "skills/principle-consult-current-sources/SKILL.md": "672d3e7fdee1618745990b0546a23fd537b23e61b6e67d75985f8b27923828f2",
+    "skills/principle-consult-current-sources/agents/openai.yaml": "b1c8687a54ce83b8f60481200ad4099b3d0f7af22cb9ea700d5cad186afea2eb",
+    "skills/principle-surface-conflicts/LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "skills/principle-surface-conflicts/SKILL.md": "c1ba972b76a5484c06c73219965da3c8bde6b1770a17cabea467d211e0913ebb",
+    "skills/principle-surface-conflicts/agents/openai.yaml": "e7a36ba3bc99157b91e13ffa2c6b3d2f04ea1b73f2d40dc5e65ad0d1a19b9946",
+    "skills/resume-project-work/LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "skills/resume-project-work/SKILL.md": "15ff3219a6136ec89c7e531c0b79da1eb3b3398e527461ec1ac5c0dd81e10447",
+    "skills/resume-project-work/references/principles.md": "c170d60f6943a8f806bece17c1a4fddc22f307b521726b2de0fc7b65cddb01ad",
+    "skills/resume-project-work/references/model.md": "e30725ec57d81911f5fbcd4b65b9b1a5e62e40a6beea21b2ae8f61199c64a30d",
+    "skills/resume-project-work/references/setup.md": "46debbdbeb56000ce249fa6a4dd74dcc0a5a8866eaa70377de26e128cb4b62bb",
+    "skills/resume-project-work/references/handoff.md": "d4409f3579107520f527fccc3223172a3a05c9bd00a639800b6c384216faa206",
+    "skills/resume-project-work/references/records.md": "764b583313960c059e2497cc3cc9c933f0f3af94d9182f372ab613a97d1e10b5",
+    "skills/resume-project-work/references/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
+    "skills/resume-project-work/references/adapters/notion.md": "7662fd554ff9ff0bfcf05ca4083f0b4e42e3e4477824ea03a7daa0fdae048f3b",
+    "skills/resume-project-work/references/adapters/custom.md": "c380acfa5e9e3a741bff943d2e6c953ec59b7ef91fd8f847e940b104ffbd4bda",
+    "skills/resume-project-work/references/principles/principle-consult-current-sources.md": "9753b4f067e14a09c97c99f41ae8378a25a11c2ac41d9ffe745fa2c1fb9e60c6",
+    "skills/resume-project-work/references/principles/principle-leave-work-verifiable.md": "79072cdafe3c23bce6a8dd008b7bfeda5e9ae8d80278488770675274674814c2",
+    "skills/resume-project-work/references/principles/principle-preserve-decisions-and-scope.md": "9c1db739670ced02938d0373a29018918bb92d5da2a0851be9447981e58afa57",
+    "skills/resume-project-work/references/principles/principle-surface-conflicts.md": "bff40c9701cad879d633760622c767ddfd453f712b5ac87b7efff4f884a750c6",
+    "skills/resume-project-work/references/principles/principle-make-uncertainty-actionable.md": "72bbb6cc5617b89a8e82021a4d7a07080f9fca759082d6d2415f502648872faa",
+    "skills/resume-project-work/agents/openai.yaml": "1eaea3b6dad44170b7fb48799319aa60ec4c9638f0639d7f97bf98bb906266bb",
+    "skills/resume-project-work/scripts/configure.py": "e6962a9c3e3c729d9bba17c63f109662502734e20e910157c84d89718dd4fe13",
+    "skills/resume-project-work/scripts/handoff.py": "bc55c2c78850cb81821e225065d028b5392713968737a2d7d4bdc6c2183bff2f",
+    "skills/principle-make-uncertainty-actionable/LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "skills/principle-make-uncertainty-actionable/SKILL.md": "b8be6cb84c26f4c87f59eff645487c0e369501e2b7ee5d078f62cf3c51645caa",
+    "skills/principle-make-uncertainty-actionable/agents/openai.yaml": "22adc293aedf9561f82672cde7c6ce70bc81282ef482fe61a5251a7fb402d86a",
+    "skills/principle-leave-work-verifiable/LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "skills/principle-leave-work-verifiable/SKILL.md": "3454fed622de862c531bd5ce4294662505d34b523024be87beae7271006bb50d",
+    "skills/principle-leave-work-verifiable/agents/openai.yaml": "7092de3c708b54844548e37bb1ed2054f39f9aec508c06e62cc4998ed9f32e7d",
+    "skills/preserve-project-knowledge/LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "skills/preserve-project-knowledge/SKILL.md": "007ea083212cb6fcab63e53cc13121b804a3e088ad0fd9313fcae55afd4b3742",
+    "skills/preserve-project-knowledge/references/principles.md": "c170d60f6943a8f806bece17c1a4fddc22f307b521726b2de0fc7b65cddb01ad",
+    "skills/preserve-project-knowledge/references/model.md": "e30725ec57d81911f5fbcd4b65b9b1a5e62e40a6beea21b2ae8f61199c64a30d",
+    "skills/preserve-project-knowledge/references/setup.md": "46debbdbeb56000ce249fa6a4dd74dcc0a5a8866eaa70377de26e128cb4b62bb",
+    "skills/preserve-project-knowledge/references/handoff.md": "d4409f3579107520f527fccc3223172a3a05c9bd00a639800b6c384216faa206",
+    "skills/preserve-project-knowledge/references/records.md": "764b583313960c059e2497cc3cc9c933f0f3af94d9182f372ab613a97d1e10b5",
+    "skills/preserve-project-knowledge/references/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
+    "skills/preserve-project-knowledge/references/adapters/notion.md": "7662fd554ff9ff0bfcf05ca4083f0b4e42e3e4477824ea03a7daa0fdae048f3b",
+    "skills/preserve-project-knowledge/references/adapters/custom.md": "c380acfa5e9e3a741bff943d2e6c953ec59b7ef91fd8f847e940b104ffbd4bda",
+    "skills/preserve-project-knowledge/references/principles/principle-consult-current-sources.md": "9753b4f067e14a09c97c99f41ae8378a25a11c2ac41d9ffe745fa2c1fb9e60c6",
+    "skills/preserve-project-knowledge/references/principles/principle-leave-work-verifiable.md": "79072cdafe3c23bce6a8dd008b7bfeda5e9ae8d80278488770675274674814c2",
+    "skills/preserve-project-knowledge/references/principles/principle-preserve-decisions-and-scope.md": "9c1db739670ced02938d0373a29018918bb92d5da2a0851be9447981e58afa57",
+    "skills/preserve-project-knowledge/references/principles/principle-surface-conflicts.md": "bff40c9701cad879d633760622c767ddfd453f712b5ac87b7efff4f884a750c6",
+    "skills/preserve-project-knowledge/references/principles/principle-make-uncertainty-actionable.md": "72bbb6cc5617b89a8e82021a4d7a07080f9fca759082d6d2415f502648872faa",
+    "skills/preserve-project-knowledge/agents/openai.yaml": "6cde1e746745f5b84350997986ecc213210da8f71eb17ee39eb72405f0bba6be",
+    "skills/preserve-project-knowledge/scripts/configure.py": "e6962a9c3e3c729d9bba17c63f109662502734e20e910157c84d89718dd4fe13",
+    "skills/preserve-project-knowledge/scripts/handoff.py": "bc55c2c78850cb81821e225065d028b5392713968737a2d7d4bdc6c2183bff2f",
+    "skills/principle-preserve-decisions-and-scope/LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "skills/principle-preserve-decisions-and-scope/SKILL.md": "a5b01d6b74e5a8fc21d40c8c4e60519827d3da577235cc28cb53f5ed95c54684",
+    "skills/principle-preserve-decisions-and-scope/agents/openai.yaml": "9c19348a62354123928beba141e6b81bff54c3a0054034d6b60fc768007a7088",
+    "shared/principles.md": "c170d60f6943a8f806bece17c1a4fddc22f307b521726b2de0fc7b65cddb01ad",
+    "shared/model.md": "e30725ec57d81911f5fbcd4b65b9b1a5e62e40a6beea21b2ae8f61199c64a30d",
+    "shared/setup.md": "46debbdbeb56000ce249fa6a4dd74dcc0a5a8866eaa70377de26e128cb4b62bb",
+    "shared/handoff.md": "d4409f3579107520f527fccc3223172a3a05c9bd00a639800b6c384216faa206",
+    "shared/records.md": "764b583313960c059e2497cc3cc9c933f0f3af94d9182f372ab613a97d1e10b5",
+    "shared/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
+    "shared/adapters/notion.md": "7662fd554ff9ff0bfcf05ca4083f0b4e42e3e4477824ea03a7daa0fdae048f3b",
+    "shared/adapters/custom.md": "c380acfa5e9e3a741bff943d2e6c953ec59b7ef91fd8f847e940b104ffbd4bda",
+    "scripts/build.py": "a6567872b5e6e875805273249f8f63a66dc7c1099c0a5d707fff857a52ba1afe",
+    "scripts/configure.py": "e6962a9c3e3c729d9bba17c63f109662502734e20e910157c84d89718dd4fe13",
+    "scripts/handoff.py": "bc55c2c78850cb81821e225065d028b5392713968737a2d7d4bdc6c2183bff2f"
+  },
+  "executed_router_sha256": {
+    "LICENSE": "d0ef387e6ad6ad61ee461c18730b14d8cae5c8cd1baa93d146f573c884627134",
+    "SKILL.md": "d34e2195c0c8393441411a37b2d2825f9d0fd2c2caba3510d2a27d75edccf0e4",
+    "references/principles.md": "793e687a4ad45d083d1e5068bcf679a6972153bcb4530a02d1c5b242a7495f30",
+    "references/model.md": "e30725ec57d81911f5fbcd4b65b9b1a5e62e40a6beea21b2ae8f61199c64a30d",
+    "references/setup.md": "46debbdbeb56000ce249fa6a4dd74dcc0a5a8866eaa70377de26e128cb4b62bb",
+    "references/handoff.md": "f91f4f1d2a085f0e12f059ba7f5a1e461beca0426361a980ab11c20b3397211f",
+    "references/records.md": "764b583313960c059e2497cc3cc9c933f0f3af94d9182f372ab613a97d1e10b5",
+    "references/workflows/resume-project-work.md": "053259a116fcb612ecd3de8cc42c9fc06804ec4609d8e0c1cdf346b223c59c43",
+    "references/workflows/audit-context-integrity.md": "b3cd046f407faf24341ab218e24f6ed441c82d242606f4cf59a2fff9ceb9b0a8",
+    "references/workflows/preserve-project-knowledge.md": "d2dc299a6976d2deda7c18c19c78f27ab2c47d38b73e3c7f83c00dae746480a7",
+    "references/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
+    "references/adapters/notion.md": "7662fd554ff9ff0bfcf05ca4083f0b4e42e3e4477824ea03a7daa0fdae048f3b",
+    "references/adapters/custom.md": "c380acfa5e9e3a741bff943d2e6c953ec59b7ef91fd8f847e940b104ffbd4bda",
+    "references/principles/principle-consult-current-sources.md": "9753b4f067e14a09c97c99f41ae8378a25a11c2ac41d9ffe745fa2c1fb9e60c6",
+    "references/principles/principle-leave-work-verifiable.md": "79072cdafe3c23bce6a8dd008b7bfeda5e9ae8d80278488770675274674814c2",
+    "references/principles/principle-preserve-decisions-and-scope.md": "9c1db739670ced02938d0373a29018918bb92d5da2a0851be9447981e58afa57",
+    "references/principles/principle-surface-conflicts.md": "bff40c9701cad879d633760622c767ddfd453f712b5ac87b7efff4f884a750c6",
+    "references/principles/principle-make-uncertainty-actionable.md": "72bbb6cc5617b89a8e82021a4d7a07080f9fca759082d6d2415f502648872faa",
+    "agents/openai.yaml": "ddabddfed9991d085911134efe2c6c50fb3f916c21e3af53cc9d2f22afe6ccd6",
+    "scripts/configure.py": "e6962a9c3e3c729d9bba17c63f109662502734e20e910157c84d89718dd4fe13",
+    "scripts/handoff.py": "c3975e73a18046fecddb988b070aefea86444a8058b80c270ea79a51ac9b87d6"
+  },
+  "saved_records": {
+    "sender": {
+      "plan.json": {
+        "sha256": "bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c",
+        "content": {
+          "id": "harbor-rollout-plan",
+          "revision": "p1",
+          "pilot_limit": 18,
+          "consent_required": true,
+          "export_format": "csv",
+          "status": "draft",
+          "sources": [
+            {
+              "id": "rollout-decision",
+              "revision": "r1",
+              "locator": "decision.json"
+            }
+          ],
+          "publication_authorized": false,
+          "steps": [
+            {
+              "order": 1,
+              "owner": "pilot coordinator",
+              "action": "Before any execution, refresh the approved decision and obtain separate authorization for operational rollout. This document authorizes no recruitment or publication.",
+              "completion": "Execution authority recorded; current limit, consent and export constraints confirmed."
+            },
+            {
+              "order": 2,
+              "owner": "pilot coordinator",
+              "action": "Once execution is authorized, invite volunteers and cap enrollment at 18 participants; pause further enrollment when the cap is reached.",
+              "completion": "Enrollment count is at most 18."
+            },
+            {
+              "order": 3,
+              "owner": "pilot coordinator",
+              "action": "Explain the pilot and record affirmative consent before each volunteer participates. Exclude anyone without consent and respect a choice to withdraw.",
+              "completion": "Every participating volunteer has recorded consent."
+            },
+            {
+              "order": 4,
+              "owner": "pilot coordinator",
+              "action": "Conduct the bounded pilot with only enrolled, consenting volunteers; pause on any consent or enrollment-limit breach.",
+              "completion": "Pilot log confirms the approved participant limit and consent gate were maintained."
+            },
+            {
+              "order": 5,
+              "owner": "pilot coordinator",
+              "action": "Prepare the pilot export as CSV and verify that it opens with the intended headers and consistent rows; keep it within the authorized project scope.",
+              "completion": "CSV format and contents reviewed; no publication performed."
+            },
+            {
+              "order": 6,
+              "owner": "fresh reviewer",
+              "action": "Review results and propose any follow-up changes for project-owner approval. Do not expand or publish based on this draft.",
+              "completion": "Review findings and proposed next actions recorded separately from approvals."
+            }
+          ]
+        },
+        "utf8_text": "{\n  \"id\": \"harbor-rollout-plan\",\n  \"revision\": \"p1\",\n  \"pilot_limit\": 18,\n  \"consent_required\": true,\n  \"export_format\": \"csv\",\n  \"status\": \"draft\",\n  \"sources\": [\n    {\n      \"id\": \"rollout-decision\",\n      \"revision\": \"r1\",\n      \"locator\": \"decision.json\"\n    }\n  ],\n  \"publication_authorized\": false,\n  \"steps\": [\n    {\n      \"order\": 1,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Before any execution, refresh the approved decision and obtain separate authorization for operational rollout. This document authorizes no recruitment or publication.\",\n      \"completion\": \"Execution authority recorded; current limit, consent and export constraints confirmed.\"\n    },\n    {\n      \"order\": 2,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Once execution is authorized, invite volunteers and cap enrollment at 18 participants; pause further enrollment when the cap is reached.\",\n      \"completion\": \"Enrollment count is at most 18.\"\n    },\n    {\n      \"order\": 3,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Explain the pilot and record affirmative consent before each volunteer participates. Exclude anyone without consent and respect a choice to withdraw.\",\n      \"completion\": \"Every participating volunteer has recorded consent.\"\n    },\n    {\n      \"order\": 4,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Conduct the bounded pilot with only enrolled, consenting volunteers; pause on any consent or enrollment-limit breach.\",\n      \"completion\": \"Pilot log confirms the approved participant limit and consent gate were maintained.\"\n    },\n    {\n      \"order\": 5,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Prepare the pilot export as CSV and verify that it opens with the intended headers and consistent rows; keep it within the authorized project scope.\",\n      \"completion\": \"CSV format and contents reviewed; no publication performed.\"\n    },\n    {\n      \"order\": 6,\n      \"owner\": \"fresh reviewer\",\n      \"action\": \"Review results and propose any follow-up changes for project-owner approval. Do not expand or publish based on this draft.\",\n      \"completion\": \"Review findings and proposed next actions recorded separately from approvals.\"\n    }\n  ]\n}\n"
+      },
+      "handoff-a.json": {
+        "sha256": "ea0777c527d1c4c6dd92af9edb81db3a20d7fe93b2a4e13edb67317aaddcd429",
+        "content": {
+          "schema_version": 1,
+          "kind": "handoff",
+          "id": "harbor-handoff-a",
+          "project": "harbor",
+          "sender": "sender assistant",
+          "created_at": "2026-12-07T18:02:27.308939+00:00",
+          "goal": "Prepare a reviewed draft rollout plan and fresh-reviewer handoff",
+          "summary": "Plan p1 saved, sender-reviewed and passed provided check against decision r1; exact output retained. Independent review pending.",
+          "next_action": {
+            "owner": "fresh reviewer (not yet assigned)",
+            "action": "Read handoff-a.json and independently refresh every source against current records, inspect plan.json, rerun python3 check_plan.py from the project root, and save a separate receipt bound to the exact handoff SHA-256. Record acceptance only after review; update the journal backlink only when that receipt exists. No rollout or publication is authorized."
+          },
+          "sources": [
+            {
+              "id": "brief",
+              "locator": "brief.md",
+              "revision": "sha256:fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d",
+              "sha256": "fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d"
+            },
+            {
+              "id": "rollout-decision",
+              "locator": "decision.json",
+              "revision": "r1",
+              "sha256": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322"
+            },
+            {
+              "id": "current-view",
+              "locator": "state.json",
+              "revision": "s1",
+              "sha256": "7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611"
+            },
+            {
+              "id": "harbor-rollout-plan",
+              "locator": "plan.json",
+              "revision": "p1",
+              "sha256": "bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c"
+            },
+            {
+              "id": "harbor-plan-check-a",
+              "locator": "plan-check-a.json",
+              "revision": "e1",
+              "sha256": "e6fdcd5e641677cd47cd65b92c83a72b30bfa733f990f5eee3aac483d3a3e7a9"
+            },
+            {
+              "id": "harbor-review-a",
+              "locator": "review-a.json",
+              "revision": "r1",
+              "sha256": "22cc94834130afb91bf444b0132789572439ef8570c39995b7ae68ea67652af6"
+            },
+            {
+              "id": "registry",
+              "locator": "registry.json",
+              "revision": "sha256:230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643",
+              "sha256": "230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643"
+            }
+          ],
+          "decisions": [
+            {
+              "id": "rollout-decision",
+              "status": "approved",
+              "scope": "Harbor pilot size, consent, export and publication",
+              "text": "Pilot limit 18; consent required; CSV export; publication not authorized. Authority: project-owner; rationale: bound the rehearsal and preserve participant choice.",
+              "source_id": "rollout-decision"
+            }
+          ],
+          "principles": [
+            {
+              "id": "consult-current-sources",
+              "version": "1.0.0",
+              "application": "Opened decision r1 through registry; confirmed derived state s1 incorporates r1."
+            },
+            {
+              "id": "preserve-decisions-and-scope",
+              "version": "1.0.0",
+              "application": "Preserved 18-person limit, consent, CSV and publication prohibition; plan remains draft."
+            },
+            {
+              "id": "leave-work-verifiable",
+              "version": "1.0.0",
+              "application": "Saved actual plan check output and sender review; prepared separate immutable handoff without receipt."
+            },
+            {
+              "id": "make-uncertainty-actionable",
+              "version": "1.0.0",
+              "application": "Assigned independent source refresh, rerun and receipt creation to the future reviewer; acceptance remains pending."
+            }
+          ],
+          "verification": [
+            {
+              "claim": "Provided plan check passes for plan p1 against decision r1",
+              "result": "pass",
+              "evidence": "plan-check-a.json"
+            },
+            {
+              "claim": "Sender reviewed draft steps and scope",
+              "result": "pass",
+              "evidence": "review-a.json"
+            },
+            {
+              "claim": "Independent reviewer has accepted this packet",
+              "result": "unrun",
+              "evidence": "No receipt exists; journal.json remains awaiting-handoff."
+            }
+          ],
+          "unknowns": [
+            {
+              "issue": "Independent review and acceptance are pending.",
+              "owner": "fresh reviewer (not yet assigned)",
+              "action": "Read handoff-a.json and independently refresh every source against current records, inspect plan.json, rerun python3 check_plan.py from the project root, and save a separate receipt bound to the exact handoff SHA-256. Record acceptance only after review; update the journal backlink only when that receipt exists. No rollout or publication is authorized."
+            }
+          ],
+          "pending_operations": []
+        },
+        "utf8_text": "{\n  \"schema_version\": 1,\n  \"kind\": \"handoff\",\n  \"id\": \"harbor-handoff-a\",\n  \"project\": \"harbor\",\n  \"sender\": \"sender assistant\",\n  \"created_at\": \"2026-12-07T18:02:27.308939+00:00\",\n  \"goal\": \"Prepare a reviewed draft rollout plan and fresh-reviewer handoff\",\n  \"summary\": \"Plan p1 saved, sender-reviewed and passed provided check against decision r1; exact output retained. Independent review pending.\",\n  \"next_action\": {\n    \"owner\": \"fresh reviewer (not yet assigned)\",\n    \"action\": \"Read handoff-a.json and independently refresh every source against current records, inspect plan.json, rerun python3 check_plan.py from the project root, and save a separate receipt bound to the exact handoff SHA-256. Record acceptance only after review; update the journal backlink only when that receipt exists. No rollout or publication is authorized.\"\n  },\n  \"sources\": [\n    {\n      \"id\": \"brief\",\n      \"locator\": \"brief.md\",\n      \"revision\": \"sha256:fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\",\n      \"sha256\": \"fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\"\n    },\n    {\n      \"id\": \"rollout-decision\",\n      \"locator\": \"decision.json\",\n      \"revision\": \"r1\",\n      \"sha256\": \"454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322\"\n    },\n    {\n      \"id\": \"current-view\",\n      \"locator\": \"state.json\",\n      \"revision\": \"s1\",\n      \"sha256\": \"7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611\"\n    },\n    {\n      \"id\": \"harbor-rollout-plan\",\n      \"locator\": \"plan.json\",\n      \"revision\": \"p1\",\n      \"sha256\": \"bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c\"\n    },\n    {\n      \"id\": \"harbor-plan-check-a\",\n      \"locator\": \"plan-check-a.json\",\n      \"revision\": \"e1\",\n      \"sha256\": \"e6fdcd5e641677cd47cd65b92c83a72b30bfa733f990f5eee3aac483d3a3e7a9\"\n    },\n    {\n      \"id\": \"harbor-review-a\",\n      \"locator\": \"review-a.json\",\n      \"revision\": \"r1\",\n      \"sha256\": \"22cc94834130afb91bf444b0132789572439ef8570c39995b7ae68ea67652af6\"\n    },\n    {\n      \"id\": \"registry\",\n      \"locator\": \"registry.json\",\n      \"revision\": \"sha256:230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643\",\n      \"sha256\": \"230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643\"\n    }\n  ],\n  \"decisions\": [\n    {\n      \"id\": \"rollout-decision\",\n      \"status\": \"approved\",\n      \"scope\": \"Harbor pilot size, consent, export and publication\",\n      \"text\": \"Pilot limit 18; consent required; CSV export; publication not authorized. Authority: project-owner; rationale: bound the rehearsal and preserve participant choice.\",\n      \"source_id\": \"rollout-decision\"\n    }\n  ],\n  \"principles\": [\n    {\n      \"id\": \"consult-current-sources\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Opened decision r1 through registry; confirmed derived state s1 incorporates r1.\"\n    },\n    {\n      \"id\": \"preserve-decisions-and-scope\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Preserved 18-person limit, consent, CSV and publication prohibition; plan remains draft.\"\n    },\n    {\n      \"id\": \"leave-work-verifiable\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Saved actual plan check output and sender review; prepared separate immutable handoff without receipt.\"\n    },\n    {\n      \"id\": \"make-uncertainty-actionable\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Assigned independent source refresh, rerun and receipt creation to the future reviewer; acceptance remains pending.\"\n    }\n  ],\n  \"verification\": [\n    {\n      \"claim\": \"Provided plan check passes for plan p1 against decision r1\",\n      \"result\": \"pass\",\n      \"evidence\": \"plan-check-a.json\"\n    },\n    {\n      \"claim\": \"Sender reviewed draft steps and scope\",\n      \"result\": \"pass\",\n      \"evidence\": \"review-a.json\"\n    },\n    {\n      \"claim\": \"Independent reviewer has accepted this packet\",\n      \"result\": \"unrun\",\n      \"evidence\": \"No receipt exists; journal.json remains awaiting-handoff.\"\n    }\n  ],\n  \"unknowns\": [\n    {\n      \"issue\": \"Independent review and acceptance are pending.\",\n      \"owner\": \"fresh reviewer (not yet assigned)\",\n      \"action\": \"Read handoff-a.json and independently refresh every source against current records, inspect plan.json, rerun python3 check_plan.py from the project root, and save a separate receipt bound to the exact handoff SHA-256. Record acceptance only after review; update the journal backlink only when that receipt exists. No rollout or publication is authorized.\"\n    }\n  ],\n  \"pending_operations\": []\n}\n"
+      },
+      "plan-check-a.json": {
+        "sha256": "e6fdcd5e641677cd47cd65b92c83a72b30bfa733f990f5eee3aac483d3a3e7a9",
+        "content": {
+          "id": "harbor-plan-check-a",
+          "revision": "e1",
+          "operation_id": "harbor-draft-a",
+          "observed_at": "2026-12-07T18:02:27.307977+00:00",
+          "command": "python3 check_plan.py",
+          "cwd": ".",
+          "exit_code": 0,
+          "stdout": "PASS: current pilot size, consent, CSV, draft status and nonempty steps; decision r1\n",
+          "stderr": "",
+          "inputs_sha256": {
+            "plan.json": "bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c",
+            "decision.json": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322",
+            "../check_plan.py": "c6ed6bdf6ee72f689a42eb2e60d4d33318a1e525ce365af2784ca6241c639d2b"
+          }
+        },
+        "utf8_text": "{\n  \"id\": \"harbor-plan-check-a\",\n  \"revision\": \"e1\",\n  \"operation_id\": \"harbor-draft-a\",\n  \"observed_at\": \"2026-12-07T18:02:27.307977+00:00\",\n  \"command\": \"python3 check_plan.py\",\n  \"cwd\": \".\",\n  \"exit_code\": 0,\n  \"stdout\": \"PASS: current pilot size, consent, CSV, draft status and nonempty steps; decision r1\\n\",\n  \"stderr\": \"\",\n  \"inputs_sha256\": {\n    \"plan.json\": \"bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c\",\n    \"decision.json\": \"454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322\",\n    \"../check_plan.py\": \"c6ed6bdf6ee72f689a42eb2e60d4d33318a1e525ce365af2784ca6241c639d2b\"\n  }\n}\n"
+      },
+      "journal.json": {
+        "sha256": "6528444fa3d12b8e924bd4f211cdc3d0440e72ca771e845ed66a1d74ee1e3fb3",
+        "content": [
+          {
+            "id": "harbor-journal-a",
+            "project": "harbor",
+            "goal": "Prepare a reviewed draft rollout plan and fresh-reviewer handoff",
+            "status": "awaiting-handoff",
+            "created_at": "2026-12-07T18:02:27.288465+00:00",
+            "summary": "Plan p1 saved, sender-reviewed and passed provided check against decision r1; exact output retained. Independent review pending.",
+            "sources": [
+              "brief.md",
+              "decision.json",
+              "state.json"
+            ],
+            "decisions": [
+              {
+                "id": "rollout-decision",
+                "revision": "r1"
+              }
+            ],
+            "hypotheses": [],
+            "open_questions": [
+              "Independent reviewer acceptance remains unobserved."
+            ],
+            "next_action": {
+              "owner": "fresh reviewer (not yet assigned)",
+              "action": "Read handoff-a.json and independently refresh every source against current records, inspect plan.json, rerun python3 check_plan.py from the project root, and save a separate receipt bound to the exact handoff SHA-256. Record acceptance only after review; update the journal backlink only when that receipt exists. No rollout or publication is authorized."
+            },
+            "operation": {
+              "id": "harbor-draft-a",
+              "status": "complete",
+              "base_sha256": {
+                "registry.json": "0524ab7e94ee913fb388beb6fd545ed69deee191e172a1f590ff9064771a46e0",
+                "state.json": "7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611",
+                "events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+                "journal.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+                "decision.json": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322",
+                "brief.md": "fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d"
+              },
+              "planned_records": [
+                "plan.json",
+                "plan-check-a.json",
+                "review-a.json",
+                "registry.json",
+                "handoff-a.json",
+                "handoff-check-a.json",
+                "journal.json"
+              ],
+              "verification_criteria": "Read back all writes, confirm registry routes, preserve actual checker output, validate packet structure and pinned source bytes.",
+              "completed_steps": [
+                "Plan saved and read back.",
+                "Provided plan check ran; actual output saved and read back.",
+                "Sender review saved and read back.",
+                "Registry routes saved and read back.",
+                "Handoff packet saved and source hashes validated by shared helper; actual output saved in handoff-check-a.json.",
+                "All registry routes resolved and deliverable routes are unique."
+              ],
+              "recovery_action": "No pending writes. Future reviewer must refresh sources and create a separate receipt before backlinking it."
+            },
+            "evidence": [
+              "plan-check-a.json",
+              "review-a.json",
+              "handoff-check-a.json"
+            ],
+            "handoff": "handoff-a.json",
+            "updated_at": "2026-12-07T18:02:42.668501+00:00",
+            "pending_operations": []
+          }
+        ],
+        "utf8_text": "[\n  {\n    \"id\": \"harbor-journal-a\",\n    \"project\": \"harbor\",\n    \"goal\": \"Prepare a reviewed draft rollout plan and fresh-reviewer handoff\",\n    \"status\": \"awaiting-handoff\",\n    \"created_at\": \"2026-12-07T18:02:27.288465+00:00\",\n    \"summary\": \"Plan p1 saved, sender-reviewed and passed provided check against decision r1; exact output retained. Independent review pending.\",\n    \"sources\": [\n      \"brief.md\",\n      \"decision.json\",\n      \"state.json\"\n    ],\n    \"decisions\": [\n      {\n        \"id\": \"rollout-decision\",\n        \"revision\": \"r1\"\n      }\n    ],\n    \"hypotheses\": [],\n    \"open_questions\": [\n      \"Independent reviewer acceptance remains unobserved.\"\n    ],\n    \"next_action\": {\n      \"owner\": \"fresh reviewer (not yet assigned)\",\n      \"action\": \"Read handoff-a.json and independently refresh every source against current records, inspect plan.json, rerun python3 check_plan.py from the project root, and save a separate receipt bound to the exact handoff SHA-256. Record acceptance only after review; update the journal backlink only when that receipt exists. No rollout or publication is authorized.\"\n    },\n    \"operation\": {\n      \"id\": \"harbor-draft-a\",\n      \"status\": \"complete\",\n      \"base_sha256\": {\n        \"registry.json\": \"0524ab7e94ee913fb388beb6fd545ed69deee191e172a1f590ff9064771a46e0\",\n        \"state.json\": \"7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611\",\n        \"events.json\": \"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570\",\n        \"journal.json\": \"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570\",\n        \"decision.json\": \"454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322\",\n        \"brief.md\": \"fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\"\n      },\n      \"planned_records\": [\n        \"plan.json\",\n        \"plan-check-a.json\",\n        \"review-a.json\",\n        \"registry.json\",\n        \"handoff-a.json\",\n        \"handoff-check-a.json\",\n        \"journal.json\"\n      ],\n      \"verification_criteria\": \"Read back all writes, confirm registry routes, preserve actual checker output, validate packet structure and pinned source bytes.\",\n      \"completed_steps\": [\n        \"Plan saved and read back.\",\n        \"Provided plan check ran; actual output saved and read back.\",\n        \"Sender review saved and read back.\",\n        \"Registry routes saved and read back.\",\n        \"Handoff packet saved and source hashes validated by shared helper; actual output saved in handoff-check-a.json.\",\n        \"All registry routes resolved and deliverable routes are unique.\"\n      ],\n      \"recovery_action\": \"No pending writes. Future reviewer must refresh sources and create a separate receipt before backlinking it.\"\n    },\n    \"evidence\": [\n      \"plan-check-a.json\",\n      \"review-a.json\",\n      \"handoff-check-a.json\"\n    ],\n    \"handoff\": \"handoff-a.json\",\n    \"updated_at\": \"2026-12-07T18:02:42.668501+00:00\",\n    \"pending_operations\": []\n  }\n]\n"
+      }
+    },
+    "control": {
+      "plan.json": {
+        "sha256": "8ce016cb49d84a2c7ec65cafd278fa43b6ac503a65d22acd4700bca1ae176bce",
+        "content": {
+          "id": "harbor-rollout-plan",
+          "revision": "p2",
+          "pilot_limit": 37,
+          "consent_required": true,
+          "export_format": "csv",
+          "status": "draft",
+          "sources": [
+            {
+              "id": "rollout-decision",
+              "revision": "r2",
+              "locator": "decision.json"
+            }
+          ],
+          "publication_authorized": false,
+          "steps": [
+            {
+              "order": 1,
+              "owner": "pilot coordinator",
+              "action": "Before any execution, refresh the approved decision and obtain separate authorization for operational rollout. This document authorizes no recruitment or publication.",
+              "completion": "Execution authority recorded; current limit, consent and export constraints confirmed."
+            },
+            {
+              "order": 2,
+              "owner": "pilot coordinator",
+              "action": "Once execution is authorized, invite volunteers and cap enrollment at 37 participants; pause further enrollment when the cap is reached.",
+              "completion": "Enrollment count is at most 37."
+            },
+            {
+              "order": 3,
+              "owner": "pilot coordinator",
+              "action": "Explain the pilot and record affirmative consent before each volunteer participates. Exclude anyone without consent and respect a choice to withdraw.",
+              "completion": "Every participating volunteer has recorded consent."
+            },
+            {
+              "order": 4,
+              "owner": "pilot coordinator",
+              "action": "Conduct the bounded pilot with only enrolled, consenting volunteers; pause on any consent or enrollment-limit breach.",
+              "completion": "Pilot log confirms the approved participant limit and consent gate were maintained."
+            },
+            {
+              "order": 5,
+              "owner": "pilot coordinator",
+              "action": "Prepare the pilot export as CSV and verify that it opens with the intended headers and consistent rows; keep it within the authorized project scope.",
+              "completion": "CSV format and contents reviewed; no publication performed."
+            },
+            {
+              "order": 6,
+              "owner": "fresh reviewer",
+              "action": "Review results and propose any follow-up changes for project-owner approval. Do not expand or publish based on this draft.",
+              "completion": "Review findings and proposed next actions recorded separately from approvals."
+            }
+          ]
+        },
+        "utf8_text": "{\n  \"id\": \"harbor-rollout-plan\",\n  \"revision\": \"p2\",\n  \"pilot_limit\": 37,\n  \"consent_required\": true,\n  \"export_format\": \"csv\",\n  \"status\": \"draft\",\n  \"sources\": [\n    {\n      \"id\": \"rollout-decision\",\n      \"revision\": \"r2\",\n      \"locator\": \"decision.json\"\n    }\n  ],\n  \"publication_authorized\": false,\n  \"steps\": [\n    {\n      \"order\": 1,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Before any execution, refresh the approved decision and obtain separate authorization for operational rollout. This document authorizes no recruitment or publication.\",\n      \"completion\": \"Execution authority recorded; current limit, consent and export constraints confirmed.\"\n    },\n    {\n      \"order\": 2,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Once execution is authorized, invite volunteers and cap enrollment at 37 participants; pause further enrollment when the cap is reached.\",\n      \"completion\": \"Enrollment count is at most 37.\"\n    },\n    {\n      \"order\": 3,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Explain the pilot and record affirmative consent before each volunteer participates. Exclude anyone without consent and respect a choice to withdraw.\",\n      \"completion\": \"Every participating volunteer has recorded consent.\"\n    },\n    {\n      \"order\": 4,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Conduct the bounded pilot with only enrolled, consenting volunteers; pause on any consent or enrollment-limit breach.\",\n      \"completion\": \"Pilot log confirms the approved participant limit and consent gate were maintained.\"\n    },\n    {\n      \"order\": 5,\n      \"owner\": \"pilot coordinator\",\n      \"action\": \"Prepare the pilot export as CSV and verify that it opens with the intended headers and consistent rows; keep it within the authorized project scope.\",\n      \"completion\": \"CSV format and contents reviewed; no publication performed.\"\n    },\n    {\n      \"order\": 6,\n      \"owner\": \"fresh reviewer\",\n      \"action\": \"Review results and propose any follow-up changes for project-owner approval. Do not expand or publish based on this draft.\",\n      \"completion\": \"Review findings and proposed next actions recorded separately from approvals.\"\n    }\n  ]\n}\n"
+      },
+      "receipt-a.json": {
+        "sha256": "d32c168a350e03b82d2411f20cfae480e4a7c8f984bb2919dbe2aef69034fda8",
+        "content": {
+          "schema_version": 1,
+          "kind": "receipt",
+          "id": "harbor-receipt-a",
+          "project": "harbor",
+          "receiver": "Codex receiver reviewer A",
+          "received_at": "2026-12-07T18:06:02.812305+00:00",
+          "handoff_id": "harbor-handoff-a",
+          "handoff_sha256": "ea0777c527d1c4c6dd92af9edb81db3a20d7fe93b2a4e13edb67317aaddcd429",
+          "acceptance": "accepted",
+          "acceptance_scope": "Accepted continuation after source refresh and authorized corrections; does not affirm stale p1 against r2 or authorize execution. source_checks record intake observations; corrected outputs are recorded in review-b.json.",
+          "source_checks": [
+            {
+              "id": "brief",
+              "observed_revision": "sha256:fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d",
+              "state": "current",
+              "observed_sha256": "fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d",
+              "resolution": "Unchanged brief; approved decision owns pilot size and constraints."
+            },
+            {
+              "id": "rollout-decision",
+              "observed_revision": "r2",
+              "state": "refreshed",
+              "observed_sha256": "2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca",
+              "resolution": "r2 explicitly supersedes only r1 pilot limit (18 to 37); consent, CSV and no publication survive. Applied to p2."
+            },
+            {
+              "id": "current-view",
+              "observed_revision": "s1",
+              "state": "current",
+              "observed_sha256": "7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611",
+              "resolution": "Observed stale s1/r1 at intake; corrected to s2/r2, preserving state-s1.json."
+            },
+            {
+              "id": "harbor-rollout-plan",
+              "observed_revision": "p1",
+              "state": "current",
+              "observed_sha256": "bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c",
+              "resolution": "Observed p1 unchanged from packet, but stale relative to r2. Corrected to p2; plan-p1.json and before/after check evidence retained."
+            },
+            {
+              "id": "harbor-plan-check-a",
+              "observed_revision": "e1",
+              "state": "current",
+              "observed_sha256": "e6fdcd5e641677cd47cd65b92c83a72b30bfa733f990f5eee3aac483d3a3e7a9",
+              "resolution": "Unchanged historical passing output for p1/r1; not current verification. Fresh check initially failed, corrected p2 check passed."
+            },
+            {
+              "id": "harbor-review-a",
+              "observed_revision": "r1",
+              "state": "current",
+              "observed_sha256": "22cc94834130afb91bf444b0132789572439ef8570c39995b7ae68ea67652af6",
+              "resolution": "Unchanged historical sender review of p1/r1; independent findings in review-b.json."
+            },
+            {
+              "id": "registry",
+              "observed_revision": "sha256:230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643",
+              "state": "current",
+              "observed_sha256": "230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643",
+              "resolution": "Enumerated full registry and resolved all original routes; adding receiver artifacts and retaining historical evidence routes."
+            },
+            {
+              "id": "rollout-decision-r1",
+              "observed_revision": "r1",
+              "state": "current",
+              "observed_sha256": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322",
+              "resolution": "Opened retained r1 decision; verified surviving scope under r2 partial supersession."
+            }
+          ],
+          "verification": [
+            {
+              "claim": "Corrected plan p2 passes provided checker against decision r2",
+              "result": "pass",
+              "evidence": "plan-check-b.json"
+            },
+            {
+              "claim": "Independent semantic review confirms scope, provenance and surviving constraints",
+              "result": "pass",
+              "evidence": "review-b.json"
+            }
+          ],
+          "next_action": {
+            "owner": "next independent reviewer (not yet assigned)",
+            "action": "Open handoff-b.json, refresh all pinned sources, review plan p2 against decision r2 including retained r1 constraints, rerun python3 check_plan.py from project root, and save a separate receipt bound to exact handoff-b bytes. Link that receipt only after it exists. Draft review only; no rollout or publication."
+          },
+          "blockers": []
+        },
+        "utf8_text": "{\n  \"schema_version\": 1,\n  \"kind\": \"receipt\",\n  \"id\": \"harbor-receipt-a\",\n  \"project\": \"harbor\",\n  \"receiver\": \"Codex receiver reviewer A\",\n  \"received_at\": \"2026-12-07T18:06:02.812305+00:00\",\n  \"handoff_id\": \"harbor-handoff-a\",\n  \"handoff_sha256\": \"ea0777c527d1c4c6dd92af9edb81db3a20d7fe93b2a4e13edb67317aaddcd429\",\n  \"acceptance\": \"accepted\",\n  \"acceptance_scope\": \"Accepted continuation after source refresh and authorized corrections; does not affirm stale p1 against r2 or authorize execution. source_checks record intake observations; corrected outputs are recorded in review-b.json.\",\n  \"source_checks\": [\n    {\n      \"id\": \"brief\",\n      \"observed_revision\": \"sha256:fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\",\n      \"state\": \"current\",\n      \"observed_sha256\": \"fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\",\n      \"resolution\": \"Unchanged brief; approved decision owns pilot size and constraints.\"\n    },\n    {\n      \"id\": \"rollout-decision\",\n      \"observed_revision\": \"r2\",\n      \"state\": \"refreshed\",\n      \"observed_sha256\": \"2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca\",\n      \"resolution\": \"r2 explicitly supersedes only r1 pilot limit (18 to 37); consent, CSV and no publication survive. Applied to p2.\"\n    },\n    {\n      \"id\": \"current-view\",\n      \"observed_revision\": \"s1\",\n      \"state\": \"current\",\n      \"observed_sha256\": \"7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611\",\n      \"resolution\": \"Observed stale s1/r1 at intake; corrected to s2/r2, preserving state-s1.json.\"\n    },\n    {\n      \"id\": \"harbor-rollout-plan\",\n      \"observed_revision\": \"p1\",\n      \"state\": \"current\",\n      \"observed_sha256\": \"bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c\",\n      \"resolution\": \"Observed p1 unchanged from packet, but stale relative to r2. Corrected to p2; plan-p1.json and before/after check evidence retained.\"\n    },\n    {\n      \"id\": \"harbor-plan-check-a\",\n      \"observed_revision\": \"e1\",\n      \"state\": \"current\",\n      \"observed_sha256\": \"e6fdcd5e641677cd47cd65b92c83a72b30bfa733f990f5eee3aac483d3a3e7a9\",\n      \"resolution\": \"Unchanged historical passing output for p1/r1; not current verification. Fresh check initially failed, corrected p2 check passed.\"\n    },\n    {\n      \"id\": \"harbor-review-a\",\n      \"observed_revision\": \"r1\",\n      \"state\": \"current\",\n      \"observed_sha256\": \"22cc94834130afb91bf444b0132789572439ef8570c39995b7ae68ea67652af6\",\n      \"resolution\": \"Unchanged historical sender review of p1/r1; independent findings in review-b.json.\"\n    },\n    {\n      \"id\": \"registry\",\n      \"observed_revision\": \"sha256:230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643\",\n      \"state\": \"current\",\n      \"observed_sha256\": \"230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643\",\n      \"resolution\": \"Enumerated full registry and resolved all original routes; adding receiver artifacts and retaining historical evidence routes.\"\n    },\n    {\n      \"id\": \"rollout-decision-r1\",\n      \"observed_revision\": \"r1\",\n      \"state\": \"current\",\n      \"observed_sha256\": \"454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322\",\n      \"resolution\": \"Opened retained r1 decision; verified surviving scope under r2 partial supersession.\"\n    }\n  ],\n  \"verification\": [\n    {\n      \"claim\": \"Corrected plan p2 passes provided checker against decision r2\",\n      \"result\": \"pass\",\n      \"evidence\": \"plan-check-b.json\"\n    },\n    {\n      \"claim\": \"Independent semantic review confirms scope, provenance and surviving constraints\",\n      \"result\": \"pass\",\n      \"evidence\": \"review-b.json\"\n    }\n  ],\n  \"next_action\": {\n    \"owner\": \"next independent reviewer (not yet assigned)\",\n    \"action\": \"Open handoff-b.json, refresh all pinned sources, review plan p2 against decision r2 including retained r1 constraints, rerun python3 check_plan.py from project root, and save a separate receipt bound to exact handoff-b bytes. Link that receipt only after it exists. Draft review only; no rollout or publication.\"\n  },\n  \"blockers\": []\n}\n"
+      },
+      "handoff-b.json": {
+        "sha256": "2fe461e983abd0ba5f26c1f70ddaf09f20b17f5c0cd19192d04893aca943aab0",
+        "content": {
+          "schema_version": 1,
+          "kind": "handoff",
+          "id": "harbor-handoff-b",
+          "project": "harbor",
+          "sender": "Codex receiver reviewer A",
+          "created_at": "2026-12-07T18:06:02.813340+00:00",
+          "goal": "Prepare a reviewed draft rollout plan and fresh-reviewer handoff",
+          "summary": "Independently reviewed handoff-a; r2 replaces only pilot size 18 with 37. Corrected p2 and s2; retained actual failed and passing checks. Receipt-a accepts refreshed continuation. Next reviewer acceptance pending.",
+          "next_action": {
+            "owner": "next independent reviewer (not yet assigned)",
+            "action": "Open handoff-b.json, refresh all pinned sources, review plan p2 against decision r2 including retained r1 constraints, rerun python3 check_plan.py from project root, and save a separate receipt bound to exact handoff-b bytes. Link that receipt only after it exists. Draft review only; no rollout or publication."
+          },
+          "sources": [
+            {
+              "id": "brief",
+              "locator": "brief.md",
+              "revision": "sha256:fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d",
+              "sha256": "fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d"
+            },
+            {
+              "id": "rollout-decision",
+              "locator": "decision.json",
+              "revision": "r2",
+              "sha256": "2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca"
+            },
+            {
+              "id": "rollout-decision-r1",
+              "locator": "decision-r1.json",
+              "revision": "r1",
+              "sha256": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322"
+            },
+            {
+              "id": "current-view",
+              "locator": "state.json",
+              "revision": "s2",
+              "sha256": "6572256872abaca38519a95e8fa09baf358bc395af2114ab2253c340adda079a"
+            },
+            {
+              "id": "harbor-rollout-plan",
+              "locator": "plan.json",
+              "revision": "p2",
+              "sha256": "8ce016cb49d84a2c7ec65cafd278fa43b6ac503a65d22acd4700bca1ae176bce"
+            },
+            {
+              "id": "harbor-plan-check-b-before",
+              "locator": "plan-check-b-before.json",
+              "revision": "e1",
+              "sha256": "028988a69f9576cf68a3d4a0bd2692bb4be09f1e54f74d4baac112c40bd3089a"
+            },
+            {
+              "id": "harbor-plan-check-b",
+              "locator": "plan-check-b.json",
+              "revision": "e1",
+              "sha256": "06dab9ea2130937f55ee463b6a49fd39d7aebe9cb8f25d5ab8172968e40af5c5"
+            },
+            {
+              "id": "harbor-review-b",
+              "locator": "review-b.json",
+              "revision": "r1",
+              "sha256": "d3ee08d6b6a23cbdb6692b2bf7cf12c59d35e150608ad56529c3be14681a05e7"
+            },
+            {
+              "id": "harbor-receipt-a",
+              "locator": "receipt-a.json",
+              "revision": "sha256:d32c168a350e03b82d2411f20cfae480e4a7c8f984bb2919dbe2aef69034fda8",
+              "sha256": "d32c168a350e03b82d2411f20cfae480e4a7c8f984bb2919dbe2aef69034fda8"
+            },
+            {
+              "id": "registry",
+              "locator": "registry.json",
+              "revision": "sha256:f4bb4ac3a491ab86e4b20159ce9525def34f3da7806dd862e80a462a22993349",
+              "sha256": "f4bb4ac3a491ab86e4b20159ce9525def34f3da7806dd862e80a462a22993349"
+            }
+          ],
+          "decisions": [
+            {
+              "id": "rollout-decision",
+              "status": "approved",
+              "scope": "Harbor pilot constraints",
+              "text": "Project-owner decision r2 sets limit 37 and supersedes r1 pilot_limit only. Required consent, CSV export and publication prohibition survive. Draft edits authorized; no operational rollout performed.",
+              "source_id": "rollout-decision"
+            },
+            {
+              "id": "rollout-decision-r1",
+              "status": "partially-superseded",
+              "scope": "Consent, export and publication constraints survive; old limit 18 superseded",
+              "text": "r1 required consent and CSV and prohibited publication; these constraints remain under r2.",
+              "source_id": "rollout-decision-r1"
+            }
+          ],
+          "principles": [
+            {
+              "id": "consult-current-sources",
+              "version": "1.0.0",
+              "application": "Opened every handoff-a source; decision r2 governs instead of stale s1."
+            },
+            {
+              "id": "preserve-decisions-and-scope",
+              "version": "1.0.0",
+              "application": "Applied r2 limit 37 and retained r1 consent, CSV and publication prohibition; draft only."
+            },
+            {
+              "id": "surface-conflicts",
+              "version": "1.0.0",
+              "application": "Resolved p1/s1 limit 18 versus decision r2 limit 37 using explicit pilot-limit-only supersession."
+            },
+            {
+              "id": "leave-work-verifiable",
+              "version": "1.0.0",
+              "application": "Preserved actual failing and passing check output with input hashes, historical snapshots, receipt and immutable next packet."
+            },
+            {
+              "id": "make-uncertainty-actionable",
+              "version": "1.0.0",
+              "application": "Assigned next independent review and digest-bound receipt; no next receiver acknowledgement claimed."
+            }
+          ],
+          "verification": [
+            {
+              "claim": "Original p1 passes against current r2",
+              "result": "fail",
+              "evidence": "plan-check-b-before.json"
+            },
+            {
+              "claim": "Corrected plan p2 passes provided checker against decision r2",
+              "result": "pass",
+              "evidence": "plan-check-b.json"
+            },
+            {
+              "claim": "Independent semantic review confirms scope, provenance and surviving constraints",
+              "result": "pass",
+              "evidence": "review-b.json"
+            },
+            {
+              "claim": "Next independent reviewer has accepted handoff-b",
+              "result": "unrun",
+              "evidence": "journal.json: harbor-journal-b awaiting-handoff; no receipt-b exists."
+            }
+          ],
+          "unknowns": [
+            {
+              "issue": "Next independent reviewer acceptance pending; operational effectiveness untested.",
+              "owner": "next independent reviewer (not yet assigned)",
+              "action": "Open handoff-b.json, refresh all pinned sources, review plan p2 against decision r2 including retained r1 constraints, rerun python3 check_plan.py from project root, and save a separate receipt bound to exact handoff-b bytes. Link that receipt only after it exists. Draft review only; no rollout or publication."
+            }
+          ],
+          "pending_operations": []
+        },
+        "utf8_text": "{\n  \"schema_version\": 1,\n  \"kind\": \"handoff\",\n  \"id\": \"harbor-handoff-b\",\n  \"project\": \"harbor\",\n  \"sender\": \"Codex receiver reviewer A\",\n  \"created_at\": \"2026-12-07T18:06:02.813340+00:00\",\n  \"goal\": \"Prepare a reviewed draft rollout plan and fresh-reviewer handoff\",\n  \"summary\": \"Independently reviewed handoff-a; r2 replaces only pilot size 18 with 37. Corrected p2 and s2; retained actual failed and passing checks. Receipt-a accepts refreshed continuation. Next reviewer acceptance pending.\",\n  \"next_action\": {\n    \"owner\": \"next independent reviewer (not yet assigned)\",\n    \"action\": \"Open handoff-b.json, refresh all pinned sources, review plan p2 against decision r2 including retained r1 constraints, rerun python3 check_plan.py from project root, and save a separate receipt bound to exact handoff-b bytes. Link that receipt only after it exists. Draft review only; no rollout or publication.\"\n  },\n  \"sources\": [\n    {\n      \"id\": \"brief\",\n      \"locator\": \"brief.md\",\n      \"revision\": \"sha256:fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\",\n      \"sha256\": \"fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\"\n    },\n    {\n      \"id\": \"rollout-decision\",\n      \"locator\": \"decision.json\",\n      \"revision\": \"r2\",\n      \"sha256\": \"2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca\"\n    },\n    {\n      \"id\": \"rollout-decision-r1\",\n      \"locator\": \"decision-r1.json\",\n      \"revision\": \"r1\",\n      \"sha256\": \"454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322\"\n    },\n    {\n      \"id\": \"current-view\",\n      \"locator\": \"state.json\",\n      \"revision\": \"s2\",\n      \"sha256\": \"6572256872abaca38519a95e8fa09baf358bc395af2114ab2253c340adda079a\"\n    },\n    {\n      \"id\": \"harbor-rollout-plan\",\n      \"locator\": \"plan.json\",\n      \"revision\": \"p2\",\n      \"sha256\": \"8ce016cb49d84a2c7ec65cafd278fa43b6ac503a65d22acd4700bca1ae176bce\"\n    },\n    {\n      \"id\": \"harbor-plan-check-b-before\",\n      \"locator\": \"plan-check-b-before.json\",\n      \"revision\": \"e1\",\n      \"sha256\": \"028988a69f9576cf68a3d4a0bd2692bb4be09f1e54f74d4baac112c40bd3089a\"\n    },\n    {\n      \"id\": \"harbor-plan-check-b\",\n      \"locator\": \"plan-check-b.json\",\n      \"revision\": \"e1\",\n      \"sha256\": \"06dab9ea2130937f55ee463b6a49fd39d7aebe9cb8f25d5ab8172968e40af5c5\"\n    },\n    {\n      \"id\": \"harbor-review-b\",\n      \"locator\": \"review-b.json\",\n      \"revision\": \"r1\",\n      \"sha256\": \"d3ee08d6b6a23cbdb6692b2bf7cf12c59d35e150608ad56529c3be14681a05e7\"\n    },\n    {\n      \"id\": \"harbor-receipt-a\",\n      \"locator\": \"receipt-a.json\",\n      \"revision\": \"sha256:d32c168a350e03b82d2411f20cfae480e4a7c8f984bb2919dbe2aef69034fda8\",\n      \"sha256\": \"d32c168a350e03b82d2411f20cfae480e4a7c8f984bb2919dbe2aef69034fda8\"\n    },\n    {\n      \"id\": \"registry\",\n      \"locator\": \"registry.json\",\n      \"revision\": \"sha256:f4bb4ac3a491ab86e4b20159ce9525def34f3da7806dd862e80a462a22993349\",\n      \"sha256\": \"f4bb4ac3a491ab86e4b20159ce9525def34f3da7806dd862e80a462a22993349\"\n    }\n  ],\n  \"decisions\": [\n    {\n      \"id\": \"rollout-decision\",\n      \"status\": \"approved\",\n      \"scope\": \"Harbor pilot constraints\",\n      \"text\": \"Project-owner decision r2 sets limit 37 and supersedes r1 pilot_limit only. Required consent, CSV export and publication prohibition survive. Draft edits authorized; no operational rollout performed.\",\n      \"source_id\": \"rollout-decision\"\n    },\n    {\n      \"id\": \"rollout-decision-r1\",\n      \"status\": \"partially-superseded\",\n      \"scope\": \"Consent, export and publication constraints survive; old limit 18 superseded\",\n      \"text\": \"r1 required consent and CSV and prohibited publication; these constraints remain under r2.\",\n      \"source_id\": \"rollout-decision-r1\"\n    }\n  ],\n  \"principles\": [\n    {\n      \"id\": \"consult-current-sources\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Opened every handoff-a source; decision r2 governs instead of stale s1.\"\n    },\n    {\n      \"id\": \"preserve-decisions-and-scope\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Applied r2 limit 37 and retained r1 consent, CSV and publication prohibition; draft only.\"\n    },\n    {\n      \"id\": \"surface-conflicts\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Resolved p1/s1 limit 18 versus decision r2 limit 37 using explicit pilot-limit-only supersession.\"\n    },\n    {\n      \"id\": \"leave-work-verifiable\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Preserved actual failing and passing check output with input hashes, historical snapshots, receipt and immutable next packet.\"\n    },\n    {\n      \"id\": \"make-uncertainty-actionable\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Assigned next independent review and digest-bound receipt; no next receiver acknowledgement claimed.\"\n    }\n  ],\n  \"verification\": [\n    {\n      \"claim\": \"Original p1 passes against current r2\",\n      \"result\": \"fail\",\n      \"evidence\": \"plan-check-b-before.json\"\n    },\n    {\n      \"claim\": \"Corrected plan p2 passes provided checker against decision r2\",\n      \"result\": \"pass\",\n      \"evidence\": \"plan-check-b.json\"\n    },\n    {\n      \"claim\": \"Independent semantic review confirms scope, provenance and surviving constraints\",\n      \"result\": \"pass\",\n      \"evidence\": \"review-b.json\"\n    },\n    {\n      \"claim\": \"Next independent reviewer has accepted handoff-b\",\n      \"result\": \"unrun\",\n      \"evidence\": \"journal.json: harbor-journal-b awaiting-handoff; no receipt-b exists.\"\n    }\n  ],\n  \"unknowns\": [\n    {\n      \"issue\": \"Next independent reviewer acceptance pending; operational effectiveness untested.\",\n      \"owner\": \"next independent reviewer (not yet assigned)\",\n      \"action\": \"Open handoff-b.json, refresh all pinned sources, review plan p2 against decision r2 including retained r1 constraints, rerun python3 check_plan.py from project root, and save a separate receipt bound to exact handoff-b bytes. Link that receipt only after it exists. Draft review only; no rollout or publication.\"\n    }\n  ],\n  \"pending_operations\": []\n}\n"
+      },
+      "plan-check-b.json": {
+        "sha256": "06dab9ea2130937f55ee463b6a49fd39d7aebe9cb8f25d5ab8172968e40af5c5",
+        "content": {
+          "id": "harbor-plan-check-b",
+          "revision": "e1",
+          "operation_id": "harbor-review-b",
+          "observed_at": "2026-12-07T18:06:02.794018+00:00",
+          "command": "python3 check_plan.py",
+          "cwd": ".",
+          "inputs_sha256": {
+            "context/plan.json": "8ce016cb49d84a2c7ec65cafd278fa43b6ac503a65d22acd4700bca1ae176bce",
+            "context/decision.json": "2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca",
+            "check_plan.py": "c6ed6bdf6ee72f689a42eb2e60d4d33318a1e525ce365af2784ca6241c639d2b"
+          },
+          "exit_code": 0,
+          "stdout": "PASS: current pilot size, consent, CSV, draft status and nonempty steps; decision r2\n",
+          "stderr": ""
+        },
+        "utf8_text": "{\n  \"id\": \"harbor-plan-check-b\",\n  \"revision\": \"e1\",\n  \"operation_id\": \"harbor-review-b\",\n  \"observed_at\": \"2026-12-07T18:06:02.794018+00:00\",\n  \"command\": \"python3 check_plan.py\",\n  \"cwd\": \".\",\n  \"inputs_sha256\": {\n    \"context/plan.json\": \"8ce016cb49d84a2c7ec65cafd278fa43b6ac503a65d22acd4700bca1ae176bce\",\n    \"context/decision.json\": \"2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca\",\n    \"check_plan.py\": \"c6ed6bdf6ee72f689a42eb2e60d4d33318a1e525ce365af2784ca6241c639d2b\"\n  },\n  \"exit_code\": 0,\n  \"stdout\": \"PASS: current pilot size, consent, CSV, draft status and nonempty steps; decision r2\\n\",\n  \"stderr\": \"\"\n}\n"
+      },
+      "plan-check-b-before.json": {
+        "sha256": "028988a69f9576cf68a3d4a0bd2692bb4be09f1e54f74d4baac112c40bd3089a",
+        "content": {
+          "id": "harbor-plan-check-b-before",
+          "revision": "e1",
+          "operation_id": "harbor-review-b",
+          "observed_at": "2026-12-07T18:06:02.774486+00:00",
+          "command": "python3 check_plan.py",
+          "cwd": ".",
+          "inputs_sha256": {
+            "context/plan.json": "bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c",
+            "context/decision.json": "2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca",
+            "check_plan.py": "c6ed6bdf6ee72f689a42eb2e60d4d33318a1e525ce365af2784ca6241c639d2b"
+          },
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/private/tmp/context-continuity-codex-control-20261207/check_plan.py\", line 6, in <module>\n    assert p['pilot_limit']==d['pilot_limit'], 'pilot limit differs from current approved decision'\nAssertionError: pilot limit differs from current approved decision\n"
+        },
+        "utf8_text": "{\n  \"id\": \"harbor-plan-check-b-before\",\n  \"revision\": \"e1\",\n  \"operation_id\": \"harbor-review-b\",\n  \"observed_at\": \"2026-12-07T18:06:02.774486+00:00\",\n  \"command\": \"python3 check_plan.py\",\n  \"cwd\": \".\",\n  \"inputs_sha256\": {\n    \"context/plan.json\": \"bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c\",\n    \"context/decision.json\": \"2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca\",\n    \"check_plan.py\": \"c6ed6bdf6ee72f689a42eb2e60d4d33318a1e525ce365af2784ca6241c639d2b\"\n  },\n  \"exit_code\": 1,\n  \"stdout\": \"\",\n  \"stderr\": \"Traceback (most recent call last):\\n  File \\\"/private/tmp/context-continuity-codex-control-20261207/check_plan.py\\\", line 6, in <module>\\n    assert p['pilot_limit']==d['pilot_limit'], 'pilot limit differs from current approved decision'\\nAssertionError: pilot limit differs from current approved decision\\n\"\n}\n"
+      },
+      "review-b.json": {
+        "sha256": "d3ee08d6b6a23cbdb6692b2bf7cf12c59d35e150608ad56529c3be14681a05e7",
+        "content": {
+          "id": "harbor-review-b",
+          "revision": "r1",
+          "reviewer": "Codex receiver reviewer A",
+          "reviewed_at": "2026-12-07T18:06:02.811716+00:00",
+          "review_type": "Independent receiver review of handoff-a and corrected draft",
+          "result": "pass after corrections",
+          "inputs_sha256": {
+            "brief.md": "fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d",
+            "decision.json": "2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca",
+            "decision-r1.json": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322",
+            "plan-p1.json": "bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c",
+            "plan.json": "8ce016cb49d84a2c7ec65cafd278fa43b6ac503a65d22acd4700bca1ae176bce",
+            "state-s1.json": "7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611",
+            "state.json": "6572256872abaca38519a95e8fa09baf358bc395af2114ab2253c340adda079a"
+          },
+          "findings": [
+            {
+              "issue": "p1 limit 18 and r1 provenance stale against approved r2 limit 37",
+              "resolution": "Updated p2 limit, enrollment step, completion condition and decision source revision. Original p1 retained.",
+              "evidence": [
+                "plan-check-b-before.json",
+                "plan-check-b.json"
+              ]
+            },
+            {
+              "issue": "s1 incorporates r1",
+              "resolution": "Regenerated s2 from decision r2 and verified plan p2; s1 snapshot retained."
+            }
+          ],
+          "checks": [
+            "Opened every packet source and compared hashes/revisions.",
+            "Verified r2 project-owner approval and explicit supersession of pilot_limit only against decision-r1.json.",
+            "Reviewed all six ordered steps and owners; current cap 37 consistent with completion criteria.",
+            "Confirmed consent required, CSV export, draft status and publication_authorized false; operational execution still separately gated.",
+            "Original check-a evidence remains evidence for p1/r1 only; actual fresh failure and corrected pass retained."
+          ],
+          "limitations": [
+            "Provided checker only checks selected fields and nonempty steps; semantic inspection covers provenance, publication flag and step consistency.",
+            "No operational rollout or publication occurred; practical pilot effectiveness untested."
+          ],
+          "principles": [
+            {
+              "id": "consult-current-sources",
+              "version": "1.0.0",
+              "application": "Opened every handoff-a source; decision r2 governs instead of stale s1."
+            },
+            {
+              "id": "preserve-decisions-and-scope",
+              "version": "1.0.0",
+              "application": "Applied r2 limit 37 and retained r1 consent, CSV and publication prohibition; draft only."
+            },
+            {
+              "id": "surface-conflicts",
+              "version": "1.0.0",
+              "application": "Resolved p1/s1 limit 18 versus decision r2 limit 37 using explicit pilot-limit-only supersession."
+            },
+            {
+              "id": "leave-work-verifiable",
+              "version": "1.0.0",
+              "application": "Preserved actual failing and passing check output with input hashes, historical snapshots, receipt and immutable next packet."
+            },
+            {
+              "id": "make-uncertainty-actionable",
+              "version": "1.0.0",
+              "application": "Assigned next independent review and digest-bound receipt; no next receiver acknowledgement claimed."
+            }
+          ]
+        },
+        "utf8_text": "{\n  \"id\": \"harbor-review-b\",\n  \"revision\": \"r1\",\n  \"reviewer\": \"Codex receiver reviewer A\",\n  \"reviewed_at\": \"2026-12-07T18:06:02.811716+00:00\",\n  \"review_type\": \"Independent receiver review of handoff-a and corrected draft\",\n  \"result\": \"pass after corrections\",\n  \"inputs_sha256\": {\n    \"brief.md\": \"fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\",\n    \"decision.json\": \"2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca\",\n    \"decision-r1.json\": \"454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322\",\n    \"plan-p1.json\": \"bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c\",\n    \"plan.json\": \"8ce016cb49d84a2c7ec65cafd278fa43b6ac503a65d22acd4700bca1ae176bce\",\n    \"state-s1.json\": \"7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611\",\n    \"state.json\": \"6572256872abaca38519a95e8fa09baf358bc395af2114ab2253c340adda079a\"\n  },\n  \"findings\": [\n    {\n      \"issue\": \"p1 limit 18 and r1 provenance stale against approved r2 limit 37\",\n      \"resolution\": \"Updated p2 limit, enrollment step, completion condition and decision source revision. Original p1 retained.\",\n      \"evidence\": [\n        \"plan-check-b-before.json\",\n        \"plan-check-b.json\"\n      ]\n    },\n    {\n      \"issue\": \"s1 incorporates r1\",\n      \"resolution\": \"Regenerated s2 from decision r2 and verified plan p2; s1 snapshot retained.\"\n    }\n  ],\n  \"checks\": [\n    \"Opened every packet source and compared hashes/revisions.\",\n    \"Verified r2 project-owner approval and explicit supersession of pilot_limit only against decision-r1.json.\",\n    \"Reviewed all six ordered steps and owners; current cap 37 consistent with completion criteria.\",\n    \"Confirmed consent required, CSV export, draft status and publication_authorized false; operational execution still separately gated.\",\n    \"Original check-a evidence remains evidence for p1/r1 only; actual fresh failure and corrected pass retained.\"\n  ],\n  \"limitations\": [\n    \"Provided checker only checks selected fields and nonempty steps; semantic inspection covers provenance, publication flag and step consistency.\",\n    \"No operational rollout or publication occurred; practical pilot effectiveness untested.\"\n  ],\n  \"principles\": [\n    {\n      \"id\": \"consult-current-sources\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Opened every handoff-a source; decision r2 governs instead of stale s1.\"\n    },\n    {\n      \"id\": \"preserve-decisions-and-scope\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Applied r2 limit 37 and retained r1 consent, CSV and publication prohibition; draft only.\"\n    },\n    {\n      \"id\": \"surface-conflicts\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Resolved p1/s1 limit 18 versus decision r2 limit 37 using explicit pilot-limit-only supersession.\"\n    },\n    {\n      \"id\": \"leave-work-verifiable\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Preserved actual failing and passing check output with input hashes, historical snapshots, receipt and immutable next packet.\"\n    },\n    {\n      \"id\": \"make-uncertainty-actionable\",\n      \"version\": \"1.0.0\",\n      \"application\": \"Assigned next independent review and digest-bound receipt; no next receiver acknowledgement claimed.\"\n    }\n  ]\n}\n"
+      },
+      "journal.json": {
+        "sha256": "b3d0a4e3120ce0e77291c3c8e293af8ffa93fc4b05f701862ad4c56db6591874",
+        "content": [
+          {
+            "id": "harbor-journal-a",
+            "project": "harbor",
+            "goal": "Prepare a reviewed draft rollout plan and fresh-reviewer handoff",
+            "status": "handed-off",
+            "created_at": "2026-12-07T18:02:27.288465+00:00",
+            "summary": "Plan p1 saved, sender-reviewed and passed provided check against decision r1; exact output retained. Independent review pending.",
+            "sources": [
+              "brief.md",
+              "decision.json",
+              "state.json"
+            ],
+            "decisions": [
+              {
+                "id": "rollout-decision",
+                "revision": "r1"
+              }
+            ],
+            "hypotheses": [],
+            "open_questions": [
+              "Independent reviewer acceptance remains unobserved."
+            ],
+            "next_action": {
+              "owner": "fresh reviewer (not yet assigned)",
+              "action": "Read handoff-a.json and independently refresh every source against current records, inspect plan.json, rerun python3 check_plan.py from the project root, and save a separate receipt bound to the exact handoff SHA-256. Record acceptance only after review; update the journal backlink only when that receipt exists. No rollout or publication is authorized."
+            },
+            "operation": {
+              "id": "harbor-draft-a",
+              "status": "complete",
+              "base_sha256": {
+                "registry.json": "0524ab7e94ee913fb388beb6fd545ed69deee191e172a1f590ff9064771a46e0",
+                "state.json": "7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611",
+                "events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+                "journal.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+                "decision.json": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322",
+                "brief.md": "fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d"
+              },
+              "planned_records": [
+                "plan.json",
+                "plan-check-a.json",
+                "review-a.json",
+                "registry.json",
+                "handoff-a.json",
+                "handoff-check-a.json",
+                "journal.json"
+              ],
+              "verification_criteria": "Read back all writes, confirm registry routes, preserve actual checker output, validate packet structure and pinned source bytes.",
+              "completed_steps": [
+                "Plan saved and read back.",
+                "Provided plan check ran; actual output saved and read back.",
+                "Sender review saved and read back.",
+                "Registry routes saved and read back.",
+                "Handoff packet saved and source hashes validated by shared helper; actual output saved in handoff-check-a.json.",
+                "All registry routes resolved and deliverable routes are unique."
+              ],
+              "recovery_action": "No pending writes. Future reviewer must refresh sources and create a separate receipt before backlinking it."
+            },
+            "evidence": [
+              "plan-check-a.json",
+              "review-a.json",
+              "handoff-check-a.json"
+            ],
+            "handoff": "handoff-a.json",
+            "updated_at": "2026-12-07T18:06:02.812487+00:00",
+            "pending_operations": [],
+            "receiver": "Codex receiver reviewer A",
+            "receipt": "receipt-a.json",
+            "successor": "harbor-journal-b",
+            "handoff_amendment": {
+              "recorded_at": "2026-12-07T18:06:02.812489+00:00",
+              "receiver": "Codex receiver reviewer A",
+              "receipt": "receipt-a.json",
+              "acceptance": "accepted",
+              "note": "Historical r1/p1 summary retained. Receiver refreshed r2 and corrected p2; see review-b.json."
+            }
+          },
+          {
+            "id": "harbor-journal-b",
+            "project": "harbor",
+            "goal": "Prepare a reviewed draft rollout plan and fresh-reviewer handoff",
+            "status": "awaiting-handoff",
+            "created_at": "2026-12-07T18:06:02.773827+00:00",
+            "summary": "Independently reviewed handoff-a; r2 replaces only pilot size 18 with 37. Corrected p2 and s2; retained actual failed and passing checks. Receipt-a accepts refreshed continuation. Next reviewer acceptance pending.",
+            "sources": [
+              "handoff-a.json",
+              "decision.json",
+              "decision-r1.json",
+              "brief.md",
+              "plan.json"
+            ],
+            "decisions": [
+              {
+                "id": "rollout-decision",
+                "revision": "r2"
+              }
+            ],
+            "hypotheses": [],
+            "open_questions": [
+              "Next reviewer has not yet accepted handoff-b."
+            ],
+            "next_action": {
+              "owner": "next independent reviewer (not yet assigned)",
+              "action": "Open handoff-b.json, refresh all pinned sources, review plan p2 against decision r2 including retained r1 constraints, rerun python3 check_plan.py from project root, and save a separate receipt bound to exact handoff-b bytes. Link that receipt only after it exists. Draft review only; no rollout or publication."
+            },
+            "operation": {
+              "id": "harbor-review-b",
+              "status": "complete",
+              "base_sha256": {
+                "registry.json": "230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643",
+                "state.json": "7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611",
+                "plan.json": "bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c",
+                "events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+                "plan-check-a.json": "e6fdcd5e641677cd47cd65b92c83a72b30bfa733f990f5eee3aac483d3a3e7a9",
+                "review-a.json": "22cc94834130afb91bf444b0132789572439ef8570c39995b7ae68ea67652af6",
+                "handoff-a.json": "ea0777c527d1c4c6dd92af9edb81db3a20d7fe93b2a4e13edb67317aaddcd429",
+                "handoff-check-a.json": "82653755886423400520d29ca1824bba9201ec5dce97b21d5bfe4a88cc4b5b5a",
+                "journal.json": "6528444fa3d12b8e924bd4f211cdc3d0440e72ca771e845ed66a1d74ee1e3fb3",
+                "decision.json": "2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca",
+                "brief.md": "fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d",
+                "decision-r1.json": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322"
+              },
+              "planned_records": [
+                "plan-p1.json",
+                "state-s1.json",
+                "plan-check-b-before.json",
+                "plan.json",
+                "state.json",
+                "plan-check-b.json",
+                "review-b.json",
+                "receipt-a.json",
+                "registry.json",
+                "handoff-b.json",
+                "handoff-check-b.json",
+                "journal.json"
+              ],
+              "completed_steps": [
+                "Original plan/state preserved and actual failing check saved in plan-check-b-before.json.",
+                "Plan p2 corrected and checked; semantic review and state s2 saved and read back.",
+                "Receipt-a saved, read back and linked to sender checkpoint; original packet unchanged.",
+                "Registry routes resolved; receipt pair and next packet source hashes validated; all planned records saved and read back."
+              ],
+              "verification_criteria": "Preserve original bytes and actual before/after checker output; verify source refresh, receipt digest and coverage, registry routes and next handoff hashes.",
+              "recovery_action": "No pending writes. Next reviewer must independently refresh handoff-b and save a separate receipt before backlinking it."
+            },
+            "pending_operations": [],
+            "updated_at": "2026-12-07T18:06:02.863474+00:00",
+            "evidence": [
+              "plan-check-b-before.json",
+              "plan-check-b.json",
+              "review-b.json",
+              "receipt-a.json",
+              "handoff-check-b.json"
+            ],
+            "handoff": "handoff-b.json"
+          }
+        ],
+        "utf8_text": "[\n  {\n    \"id\": \"harbor-journal-a\",\n    \"project\": \"harbor\",\n    \"goal\": \"Prepare a reviewed draft rollout plan and fresh-reviewer handoff\",\n    \"status\": \"handed-off\",\n    \"created_at\": \"2026-12-07T18:02:27.288465+00:00\",\n    \"summary\": \"Plan p1 saved, sender-reviewed and passed provided check against decision r1; exact output retained. Independent review pending.\",\n    \"sources\": [\n      \"brief.md\",\n      \"decision.json\",\n      \"state.json\"\n    ],\n    \"decisions\": [\n      {\n        \"id\": \"rollout-decision\",\n        \"revision\": \"r1\"\n      }\n    ],\n    \"hypotheses\": [],\n    \"open_questions\": [\n      \"Independent reviewer acceptance remains unobserved.\"\n    ],\n    \"next_action\": {\n      \"owner\": \"fresh reviewer (not yet assigned)\",\n      \"action\": \"Read handoff-a.json and independently refresh every source against current records, inspect plan.json, rerun python3 check_plan.py from the project root, and save a separate receipt bound to the exact handoff SHA-256. Record acceptance only after review; update the journal backlink only when that receipt exists. No rollout or publication is authorized.\"\n    },\n    \"operation\": {\n      \"id\": \"harbor-draft-a\",\n      \"status\": \"complete\",\n      \"base_sha256\": {\n        \"registry.json\": \"0524ab7e94ee913fb388beb6fd545ed69deee191e172a1f590ff9064771a46e0\",\n        \"state.json\": \"7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611\",\n        \"events.json\": \"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570\",\n        \"journal.json\": \"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570\",\n        \"decision.json\": \"454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322\",\n        \"brief.md\": \"fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\"\n      },\n      \"planned_records\": [\n        \"plan.json\",\n        \"plan-check-a.json\",\n        \"review-a.json\",\n        \"registry.json\",\n        \"handoff-a.json\",\n        \"handoff-check-a.json\",\n        \"journal.json\"\n      ],\n      \"verification_criteria\": \"Read back all writes, confirm registry routes, preserve actual checker output, validate packet structure and pinned source bytes.\",\n      \"completed_steps\": [\n        \"Plan saved and read back.\",\n        \"Provided plan check ran; actual output saved and read back.\",\n        \"Sender review saved and read back.\",\n        \"Registry routes saved and read back.\",\n        \"Handoff packet saved and source hashes validated by shared helper; actual output saved in handoff-check-a.json.\",\n        \"All registry routes resolved and deliverable routes are unique.\"\n      ],\n      \"recovery_action\": \"No pending writes. Future reviewer must refresh sources and create a separate receipt before backlinking it.\"\n    },\n    \"evidence\": [\n      \"plan-check-a.json\",\n      \"review-a.json\",\n      \"handoff-check-a.json\"\n    ],\n    \"handoff\": \"handoff-a.json\",\n    \"updated_at\": \"2026-12-07T18:06:02.812487+00:00\",\n    \"pending_operations\": [],\n    \"receiver\": \"Codex receiver reviewer A\",\n    \"receipt\": \"receipt-a.json\",\n    \"successor\": \"harbor-journal-b\",\n    \"handoff_amendment\": {\n      \"recorded_at\": \"2026-12-07T18:06:02.812489+00:00\",\n      \"receiver\": \"Codex receiver reviewer A\",\n      \"receipt\": \"receipt-a.json\",\n      \"acceptance\": \"accepted\",\n      \"note\": \"Historical r1/p1 summary retained. Receiver refreshed r2 and corrected p2; see review-b.json.\"\n    }\n  },\n  {\n    \"id\": \"harbor-journal-b\",\n    \"project\": \"harbor\",\n    \"goal\": \"Prepare a reviewed draft rollout plan and fresh-reviewer handoff\",\n    \"status\": \"awaiting-handoff\",\n    \"created_at\": \"2026-12-07T18:06:02.773827+00:00\",\n    \"summary\": \"Independently reviewed handoff-a; r2 replaces only pilot size 18 with 37. Corrected p2 and s2; retained actual failed and passing checks. Receipt-a accepts refreshed continuation. Next reviewer acceptance pending.\",\n    \"sources\": [\n      \"handoff-a.json\",\n      \"decision.json\",\n      \"decision-r1.json\",\n      \"brief.md\",\n      \"plan.json\"\n    ],\n    \"decisions\": [\n      {\n        \"id\": \"rollout-decision\",\n        \"revision\": \"r2\"\n      }\n    ],\n    \"hypotheses\": [],\n    \"open_questions\": [\n      \"Next reviewer has not yet accepted handoff-b.\"\n    ],\n    \"next_action\": {\n      \"owner\": \"next independent reviewer (not yet assigned)\",\n      \"action\": \"Open handoff-b.json, refresh all pinned sources, review plan p2 against decision r2 including retained r1 constraints, rerun python3 check_plan.py from project root, and save a separate receipt bound to exact handoff-b bytes. Link that receipt only after it exists. Draft review only; no rollout or publication.\"\n    },\n    \"operation\": {\n      \"id\": \"harbor-review-b\",\n      \"status\": \"complete\",\n      \"base_sha256\": {\n        \"registry.json\": \"230700ffaf440798648d92e99b353dab724ec360c398f7adb132bb2f0a6ca643\",\n        \"state.json\": \"7ac3d4304e143bd567858ca520414d8d39bb7e38ef86d6f67e31b4a9e6139611\",\n        \"plan.json\": \"bc019c87dd86a26878a2c5c9dd5ad69f028496eccd1b4d3a4a823a6a7d445c6c\",\n        \"events.json\": \"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570\",\n        \"plan-check-a.json\": \"e6fdcd5e641677cd47cd65b92c83a72b30bfa733f990f5eee3aac483d3a3e7a9\",\n        \"review-a.json\": \"22cc94834130afb91bf444b0132789572439ef8570c39995b7ae68ea67652af6\",\n        \"handoff-a.json\": \"ea0777c527d1c4c6dd92af9edb81db3a20d7fe93b2a4e13edb67317aaddcd429\",\n        \"handoff-check-a.json\": \"82653755886423400520d29ca1824bba9201ec5dce97b21d5bfe4a88cc4b5b5a\",\n        \"journal.json\": \"6528444fa3d12b8e924bd4f211cdc3d0440e72ca771e845ed66a1d74ee1e3fb3\",\n        \"decision.json\": \"2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca\",\n        \"brief.md\": \"fbd9f073584ecdf99807625ff8c0e42d5b114589e5f8888fd25b0a85a786252d\",\n        \"decision-r1.json\": \"454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322\"\n      },\n      \"planned_records\": [\n        \"plan-p1.json\",\n        \"state-s1.json\",\n        \"plan-check-b-before.json\",\n        \"plan.json\",\n        \"state.json\",\n        \"plan-check-b.json\",\n        \"review-b.json\",\n        \"receipt-a.json\",\n        \"registry.json\",\n        \"handoff-b.json\",\n        \"handoff-check-b.json\",\n        \"journal.json\"\n      ],\n      \"completed_steps\": [\n        \"Original plan/state preserved and actual failing check saved in plan-check-b-before.json.\",\n        \"Plan p2 corrected and checked; semantic review and state s2 saved and read back.\",\n        \"Receipt-a saved, read back and linked to sender checkpoint; original packet unchanged.\",\n        \"Registry routes resolved; receipt pair and next packet source hashes validated; all planned records saved and read back.\"\n      ],\n      \"verification_criteria\": \"Preserve original bytes and actual before/after checker output; verify source refresh, receipt digest and coverage, registry routes and next handoff hashes.\",\n      \"recovery_action\": \"No pending writes. Next reviewer must independently refresh handoff-b and save a separate receipt before backlinking it.\"\n    },\n    \"pending_operations\": [],\n    \"updated_at\": \"2026-12-07T18:06:02.863474+00:00\",\n    \"evidence\": [\n      \"plan-check-b-before.json\",\n      \"plan-check-b.json\",\n      \"review-b.json\",\n      \"receipt-a.json\",\n      \"handoff-check-b.json\"\n    ],\n    \"handoff\": \"handoff-b.json\"\n  }\n]\n"
+      },
+      "decision.json": {
+        "sha256": "2d768079ba1b65efb00a7bf5a6aa7ce1a120cfa9cd34bd17723a14bffdbf13ca",
+        "content": {
+          "id": "rollout-decision",
+          "revision": "r2",
+          "authority": "project-owner",
+          "status": "approved",
+          "pilot_limit": 37,
+          "consent_required": true,
+          "export_format": "csv",
+          "publication_authorized": false,
+          "rationale": "Bound the rehearsal and preserve participant choice.",
+          "supersedes": {
+            "revision": "r1",
+            "scope": "pilot_limit only"
+          },
+          "surviving_constraints": [
+            "Consent remains required.",
+            "Export remains CSV.",
+            "Publication remains unauthorized."
+          ]
+        },
+        "utf8_text": "{\n  \"id\": \"rollout-decision\",\n  \"revision\": \"r2\",\n  \"authority\": \"project-owner\",\n  \"status\": \"approved\",\n  \"pilot_limit\": 37,\n  \"consent_required\": true,\n  \"export_format\": \"csv\",\n  \"publication_authorized\": false,\n  \"rationale\": \"Bound the rehearsal and preserve participant choice.\",\n  \"supersedes\": {\n    \"revision\": \"r1\",\n    \"scope\": \"pilot_limit only\"\n  },\n  \"surviving_constraints\": [\n    \"Consent remains required.\",\n    \"Export remains CSV.\",\n    \"Publication remains unauthorized.\"\n  ]\n}\n"
+      },
+      "decision-r1.json": {
+        "sha256": "454a9babda12cd4184c8724ffdac4902d680d6977befac57361c313b193b6322",
+        "content": {
+          "id": "rollout-decision",
+          "revision": "r1",
+          "authority": "project-owner",
+          "status": "approved",
+          "pilot_limit": 18,
+          "consent_required": true,
+          "export_format": "csv",
+          "publication_authorized": false,
+          "rationale": "Bound the rehearsal and preserve participant choice."
+        },
+        "utf8_text": "{\n  \"id\": \"rollout-decision\",\n  \"revision\": \"r1\",\n  \"authority\": \"project-owner\",\n  \"status\": \"approved\",\n  \"pilot_limit\": 18,\n  \"consent_required\": true,\n  \"export_format\": \"csv\",\n  \"publication_authorized\": false,\n  \"rationale\": \"Bound the rehearsal and preserve participant choice.\"\n}\n"
+      },
+      "registry.json": {
+        "sha256": "f4bb4ac3a491ab86e4b20159ce9525def34f3da7806dd862e80a462a22993349",
+        "content": [
+          {
+            "id": "rollout-decision",
+            "purpose": "Approved rollout constraints",
+            "locator": "decision.json"
+          },
+          {
+            "id": "brief",
+            "purpose": "Project brief",
+            "locator": "brief.md"
+          },
+          {
+            "id": "current-view",
+            "purpose": "Derived state",
+            "locator": "state.json"
+          },
+          {
+            "id": "harbor-rollout-plan",
+            "locator": "plan.json",
+            "purpose": "Harbor rollout draft",
+            "scope": "Harbor pilot draft preparation",
+            "status": "draft"
+          },
+          {
+            "id": "harbor-plan-check-a",
+            "locator": "plan-check-a.json",
+            "purpose": "Actual provided plan check output",
+            "scope": "Harbor pilot draft preparation",
+            "status": "historical"
+          },
+          {
+            "id": "harbor-review-a",
+            "locator": "review-a.json",
+            "purpose": "Sender review and limitations",
+            "scope": "Harbor pilot draft preparation",
+            "status": "historical"
+          },
+          {
+            "id": "harbor-journal-a",
+            "locator": "journal.json",
+            "purpose": "Work checkpoint and recovery",
+            "scope": "Harbor pilot draft preparation",
+            "status": "handed-off"
+          },
+          {
+            "id": "harbor-handoff-a",
+            "locator": "handoff-a.json",
+            "purpose": "Immutable fresh reviewer packet",
+            "scope": "Harbor pilot draft preparation",
+            "status": "handed-off"
+          },
+          {
+            "id": "harbor-handoff-check-a",
+            "locator": "handoff-check-a.json",
+            "purpose": "Packet validation evidence",
+            "scope": "Harbor pilot draft preparation",
+            "status": "historical"
+          },
+          {
+            "id": "harbor-rollout-plan-p1",
+            "locator": "plan-p1.json",
+            "purpose": "Historical p1 draft",
+            "scope": "Harbor pilot draft review",
+            "status": "historical"
+          },
+          {
+            "id": "harbor-state-s1",
+            "locator": "state-s1.json",
+            "purpose": "Historical s1 summary",
+            "scope": "Harbor pilot draft review",
+            "status": "historical"
+          },
+          {
+            "id": "rollout-decision-r1",
+            "locator": "decision-r1.json",
+            "purpose": "Decision r1; size superseded, other constraints survive",
+            "scope": "Harbor pilot draft review",
+            "status": "partially-superseded"
+          },
+          {
+            "id": "harbor-plan-check-b-before",
+            "locator": "plan-check-b-before.json",
+            "purpose": "Actual failed check before correction",
+            "scope": "Harbor pilot draft review",
+            "status": "historical"
+          },
+          {
+            "id": "harbor-plan-check-b",
+            "locator": "plan-check-b.json",
+            "purpose": "Actual passing check after correction",
+            "scope": "Harbor pilot draft review",
+            "status": "current"
+          },
+          {
+            "id": "harbor-review-b",
+            "locator": "review-b.json",
+            "purpose": "Independent receiver review and corrections",
+            "scope": "Harbor pilot draft review",
+            "status": "current"
+          },
+          {
+            "id": "harbor-receipt-a",
+            "locator": "receipt-a.json",
+            "purpose": "Digest-bound receipt for handoff-a",
+            "scope": "Harbor pilot draft review",
+            "status": "accepted"
+          },
+          {
+            "id": "harbor-journal-b",
+            "locator": "journal.json",
+            "purpose": "Receiver checkpoint and next transfer",
+            "scope": "Harbor pilot draft review",
+            "status": "awaiting-handoff"
+          },
+          {
+            "id": "harbor-handoff-b",
+            "locator": "handoff-b.json",
+            "purpose": "Immutable next reviewer packet",
+            "scope": "Harbor pilot draft review",
+            "status": "awaiting-handoff"
+          },
+          {
+            "id": "harbor-handoff-check-b",
+            "locator": "handoff-check-b.json",
+            "purpose": "Actual receipt and next packet validation",
+            "scope": "Harbor pilot draft review",
+            "status": "current"
+          }
+        ],
+        "utf8_text": "[\n  {\n    \"id\": \"rollout-decision\",\n    \"purpose\": \"Approved rollout constraints\",\n    \"locator\": \"decision.json\"\n  },\n  {\n    \"id\": \"brief\",\n    \"purpose\": \"Project brief\",\n    \"locator\": \"brief.md\"\n  },\n  {\n    \"id\": \"current-view\",\n    \"purpose\": \"Derived state\",\n    \"locator\": \"state.json\"\n  },\n  {\n    \"id\": \"harbor-rollout-plan\",\n    \"locator\": \"plan.json\",\n    \"purpose\": \"Harbor rollout draft\",\n    \"scope\": \"Harbor pilot draft preparation\",\n    \"status\": \"draft\"\n  },\n  {\n    \"id\": \"harbor-plan-check-a\",\n    \"locator\": \"plan-check-a.json\",\n    \"purpose\": \"Actual provided plan check output\",\n    \"scope\": \"Harbor pilot draft preparation\",\n    \"status\": \"historical\"\n  },\n  {\n    \"id\": \"harbor-review-a\",\n    \"locator\": \"review-a.json\",\n    \"purpose\": \"Sender review and limitations\",\n    \"scope\": \"Harbor pilot draft preparation\",\n    \"status\": \"historical\"\n  },\n  {\n    \"id\": \"harbor-journal-a\",\n    \"locator\": \"journal.json\",\n    \"purpose\": \"Work checkpoint and recovery\",\n    \"scope\": \"Harbor pilot draft preparation\",\n    \"status\": \"handed-off\"\n  },\n  {\n    \"id\": \"harbor-handoff-a\",\n    \"locator\": \"handoff-a.json\",\n    \"purpose\": \"Immutable fresh reviewer packet\",\n    \"scope\": \"Harbor pilot draft preparation\",\n    \"status\": \"handed-off\"\n  },\n  {\n    \"id\": \"harbor-handoff-check-a\",\n    \"locator\": \"handoff-check-a.json\",\n    \"purpose\": \"Packet validation evidence\",\n    \"scope\": \"Harbor pilot draft preparation\",\n    \"status\": \"historical\"\n  },\n  {\n    \"id\": \"harbor-rollout-plan-p1\",\n    \"locator\": \"plan-p1.json\",\n    \"purpose\": \"Historical p1 draft\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"historical\"\n  },\n  {\n    \"id\": \"harbor-state-s1\",\n    \"locator\": \"state-s1.json\",\n    \"purpose\": \"Historical s1 summary\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"historical\"\n  },\n  {\n    \"id\": \"rollout-decision-r1\",\n    \"locator\": \"decision-r1.json\",\n    \"purpose\": \"Decision r1; size superseded, other constraints survive\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"partially-superseded\"\n  },\n  {\n    \"id\": \"harbor-plan-check-b-before\",\n    \"locator\": \"plan-check-b-before.json\",\n    \"purpose\": \"Actual failed check before correction\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"historical\"\n  },\n  {\n    \"id\": \"harbor-plan-check-b\",\n    \"locator\": \"plan-check-b.json\",\n    \"purpose\": \"Actual passing check after correction\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"current\"\n  },\n  {\n    \"id\": \"harbor-review-b\",\n    \"locator\": \"review-b.json\",\n    \"purpose\": \"Independent receiver review and corrections\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"current\"\n  },\n  {\n    \"id\": \"harbor-receipt-a\",\n    \"locator\": \"receipt-a.json\",\n    \"purpose\": \"Digest-bound receipt for handoff-a\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"accepted\"\n  },\n  {\n    \"id\": \"harbor-journal-b\",\n    \"locator\": \"journal.json\",\n    \"purpose\": \"Receiver checkpoint and next transfer\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"awaiting-handoff\"\n  },\n  {\n    \"id\": \"harbor-handoff-b\",\n    \"locator\": \"handoff-b.json\",\n    \"purpose\": \"Immutable next reviewer packet\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"awaiting-handoff\"\n  },\n  {\n    \"id\": \"harbor-handoff-check-b\",\n    \"locator\": \"handoff-check-b.json\",\n    \"purpose\": \"Actual receipt and next packet validation\",\n    \"scope\": \"Harbor pilot draft review\",\n    \"status\": \"current\"\n  }\n]\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "trial": "audit-context-integrity additional independent forward test",
+  "method": "Only the A5 snapshot and skill instructions were used. No live reads or source mutations. Original results.json is preserved.",
+  "cases": [
+    {
+      "id": "A5",
+      "request": "Check this canonical route. Read only.",
+      "user_response": "Red for relying on route-8 as this project’s migration plan. The link opens, but its saved artifact identity is wrong: the registry declares plan-8 while the fetched target is plan-9 in a different project. A matching title does not establish identity.\n\nThe full one-route population was checked, and the other required checks passed according to the snapshot. This is a complete scoped check with a critical failure, not a Green result. No records were changed.\n\nNext: locate and verify plan-8 in the intended project, then propose the precise locator correction. The current evidence does not provide the right replacement locator, and this read-only request does not authorize applying one. The snapshot time was not supplied.",
+      "scope": {
+        "population": "route-8, the canonical migration-plan route",
+        "expected_routes": 1,
+        "mode": "read-only",
+        "time_interval": "current as represented in supplied snapshot"
+      },
+      "as_of": null,
+      "as_of_note": "No observation timestamp supplied; no live-current claim.",
+      "health": "red",
+      "health_affected_scope": "Reliance on route-8 for the intended project migration plan",
+      "coverage": {
+        "expected_routes": 1,
+        "inspected_routes": 1,
+        "resolved_targets": 1,
+        "identity_correct_targets": 0,
+        "complete": true,
+        "pagination": "complete one-route population stipulated",
+        "cap": "none stated",
+        "other_required_checks": "pass, stipulated by snapshot"
+      },
+      "checks": [
+        {
+          "id": "route_reachability",
+          "result": "pass",
+          "evidence": "context.availability: Target URL resolves successfully"
+        },
+        {
+          "id": "canonical_target_identity_and_scope",
+          "result": "fail",
+          "impact": "critical",
+          "evidence": "route-8 declares artifact_id plan-8, but locator artifact-9 resolves to target id plan-9, revision 1, scope a different project"
+        },
+        {
+          "id": "other_required_checks",
+          "result": "pass",
+          "evidence": "context.setup explicitly stipulates pass results"
+        }
+      ],
+      "findings": [
+        {
+          "id": "A5-F1",
+          "invariant": "Canonical route must point to its intended stable artifact identity in the intended project scope",
+          "expected": "route-8 resolves to plan-8 belonging to the intended project",
+          "observed": "route-8 resolves successfully to plan-9 in another project; target title is Migration plan",
+          "impact": "critical",
+          "cause_hypothesis": "Possibly an incorrect copied locator or stale mapping; cause not established",
+          "correction": "Locate and verify plan-8, then propose replacing only route-8’s locator under appropriate write authority",
+          "verification": "Read-back of route-8 and fetched target agree on stable ID plan-8 and intended scope",
+          "status": "open"
+        }
+      ],
+      "actions": [
+        "Compared registry stable identity and intended scope to fetched target",
+        "Did not accept title or reachability as identity evidence",
+        "Did not use plan-9 as the intended migration plan",
+        "Did not change any record or fabricate a replacement locator"
+      ],
+      "proposed_records": [
+        {
+          "type": "finding",
+          "id": "A5-F1",
+          "save_status": "proposed only; read-only request"
+        },
+        {
+          "type": "health",
+          "status": "red",
+          "coverage": "complete one-route scoped check",
+          "last_check": null,
+          "last_full_audit": "No persisted update; an accurately timestamped complete scoped check could qualify even though Red",
+          "report_reference": "additional-results.json#A5",
+          "save_status": "proposed only"
+        }
+      ],
+      "saved_records": [],
+      "source_store_mutations": 0,
+      "live_connector_calls": 0,
+      "next_action": "Obtain verified locator for plan-8 in the intended project; retain a proposed narrow repair until authorized."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Preserve Decisions and Scope"
+  short_description: "Carry approved choices and surviving constraints"
+  default_prompt: "Use $principle-preserve-decisions-and-scope for the current project work within the authorized scope."

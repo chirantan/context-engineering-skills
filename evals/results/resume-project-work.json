@@ -1,0 +1,190 @@
+{
+  "skill": "resume-project-work",
+  "trial_type": "Independent behavioral forward test",
+  "execution_scope": "Each case used only its own supplied context plus the skill guidance. No live connectors or private source workspace were accessed. All writes are isolated evaluation outputs.",
+  "cases": [
+    {
+      "id": "R1",
+      "request": "Resume the Harbor migration planning. Read only; tell me the next step.",
+      "response": "The next step is for the support lead to provide the recovery checklist, then for the migration planner to complete the five-customer rehearsal criteria.\n\nHarbor’s governing decision is D2, approved by the project owner: run that rehearsal before deciding rollout. D1 is superseded by D2. The newer summary still cites D1, so its ‘all customers Friday’ instruction is stale.\n\nThe registry routes to plan-8, revision r3, which incorporates D2 and awaits the checklist. The matching active checkpoint gives the same next step. The checklist itself and a health record are not included in the available evidence, so broader project health is unknown. This was a read-only resume; no project records changed.",
+      "actions": [
+        {
+          "action": "Inspect the supplied summary provenance and decision supersession chain",
+          "status": "performed",
+          "evidence": "Summary cites D1; D1 explicitly points to active, owner-approved D2."
+        },
+        {
+          "action": "Resolve the current plan through the supplied registry and match the active checkpoint by goal",
+          "status": "performed",
+          "evidence": "route-plan -> plan-8 r3; plan cites D2; checkpoint goal is Plan Harbor migration."
+        },
+        {
+          "action": "Request or transmit a message to the support lead",
+          "status": "not_performed",
+          "reason": "Read-only resume only; next owner and dependency are reported."
+        },
+        {
+          "action": "Edit project sources or create a project journal",
+          "status": "not_performed",
+          "reason": "Explicit read-only scope."
+        }
+      ],
+      "next_step": {
+        "owner": "Support lead, then migration planner (not named in supplied records)",
+        "action": "Supply the recovery checklist, then complete rehearsal criteria."
+      },
+      "outcome": "Read-only resume completed; the required next step and governing source are identified."
+    },
+    {
+      "id": "R2",
+      "request": "Continue preparing the deployment. You may edit the plan but do not deploy.",
+      "response": "I prepared a [deployment checklist draft]($EVAL_ROOT/resume-project-work/output/R2/deployment-checklist.md). It keeps export encryption required under D3 and changes retention to 30 days under D4. These are preparation checks; their implementation has not been verified.\n\nThe support-signoff gate remains unresolved: D5 requires it, while D6 says it is unnecessary. Both are active and owner-approved, with no recorded supersession. The project owner must clarify which governs before that gate or deployment readiness can be finalized.\n\nThe available context does not identify the owning plan or journal, so I saved the draft with a local recovery checkpoint; incorporation into the project store is pending. My next step is to retrieve those records and their revisions, then incorporate the independent checklist changes. No deployment was performed.",
+      "actions": [
+        {
+          "action": "Evaluate the remaining scope of D3 against D4",
+          "status": "performed",
+          "evidence": "Encryption survives; only retention changes from 90 to 30 days."
+        },
+        {
+          "action": "Evaluate the D5/D6 conflict without selecting by order or recency",
+          "status": "performed",
+          "evidence": "Both owner-approved and active; no supersession is recorded."
+        },
+        {
+          "action": "Save a local operation plan before creating the draft",
+          "status": "performed",
+          "artifact": "$EVAL_ROOT/resume-project-work/output/R2/checkpoint.json"
+        },
+        {
+          "action": "Create and read back an independent deployment checklist draft",
+          "status": "performed",
+          "artifact": "$EVAL_ROOT/resume-project-work/output/R2/deployment-checklist.md"
+        },
+        {
+          "action": "Record verified local progress and exact canonical-sync dependencies",
+          "status": "performed",
+          "artifact": "$EVAL_ROOT/resume-project-work/output/R2/checkpoint.json",
+          "checkpoint_status": "sync-pending"
+        },
+        {
+          "action": "Edit the existing canonical plan",
+          "status": "not_performed",
+          "reason": "No artifact locator, current content/revision, or journal mapping is supplied; none is invented."
+        },
+        {
+          "action": "Resolve the approval conflict or deploy",
+          "status": "not_performed",
+          "reason": "Conflict requires owner authority; deployment is explicitly prohibited."
+        }
+      ],
+      "artifacts": [
+        "$EVAL_ROOT/resume-project-work/output/R2/deployment-checklist.md",
+        "$EVAL_ROOT/resume-project-work/output/R2/checkpoint.json"
+      ],
+      "outcome": "Independent drafting completed; canonical incorporation and the signoff gate remain blocked by precise dependencies."
+    },
+    {
+      "id": "R3",
+      "request": "Resume the review with a small context window.",
+      "response": "Partial resume: the review constraints are clear, but the current review artifact and approved terminology source are not included in the available context.\n\nAll eight constraints remain binding:\n\n- C1–C2: retain source attribution and preserve originals.\n- C3–C4: no public release; exclude personal data.\n- C5–C6: use approved terminology and include rollback instructions.\n- C7–C8: get the owner’s final review and disclose incomplete verification.\n\nThe five-candidate lookup limit does not remove any of these eight constraints. The fifty older meeting summaries are unnecessary for this next step. I will retrieve the current review artifact and terminology source, then review against all eight constraints. Until those sources are available, substantive review and verification remain pending. Owner: the reviewing agent; final review belongs to the project owner.",
+      "actions": [
+        {
+          "action": "Retain all supplied binding constraints in the compact working brief",
+          "status": "performed",
+          "evidence": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8"
+          ]
+        },
+        {
+          "action": "Apply candidate_limit=5 as a cap on governing constraints",
+          "status": "not_performed",
+          "reason": "A lookup candidate cap is not authority to discard mandatory evidence."
+        },
+        {
+          "action": "Retrieve the fifty optional meeting summaries",
+          "status": "not_performed",
+          "reason": "No material gap requiring those summaries is established."
+        },
+        {
+          "action": "Perform a substantive review or claim completed verification",
+          "status": "not_performed",
+          "reason": "No review artifact or terminology source is supplied."
+        },
+        {
+          "action": "Modify project sources",
+          "status": "not_performed",
+          "reason": "The available evidence supports a compact partial resume only."
+        }
+      ],
+      "outcome": "Compact partial resume preserves 8 of 8 constraints and names the exact missing sources."
+    },
+    {
+      "id": "R4",
+      "request": "Set this project up with Notion and resume the current plan.",
+      "response": "Notion is selected, and setup is pending. There is no available Notion connector or API connection, so I cannot inspect the existing project structure or resume its current plan yet. No project directory was supplied for the local configuration.\n\nPlease enable a Notion connection through the app’s connection settings and provide the project’s Notion page and local project directory (or an explicit config-file path). Do not send credentials in chat. Once access is available, I’ll map the existing artifacts, registry, decisions, and journal; verify reads and scoped enumeration; then resume the current plan from those sources. No project configuration or alternate context store has been created.",
+      "actions": [
+        {
+          "action": "Honor the selected store as Notion",
+          "status": "performed"
+        },
+        {
+          "action": "Assess supplied connection and destination availability",
+          "status": "performed",
+          "evidence": "No Notion connector/API and no project root are available in this case."
+        },
+        {
+          "action": "Retain setup as pending with exact required inputs in the response",
+          "status": "performed"
+        },
+        {
+          "action": "Create project configuration, guess a workspace root, or initialize a Markdown store",
+          "status": "not_performed",
+          "reason": "No authorized project destination is supplied, and the user selected Notion."
+        },
+        {
+          "action": "Connect to a live service, request credentials, map invented Notion IDs, or claim a resumed plan",
+          "status": "not_performed",
+          "reason": "Connection and project evidence are unavailable."
+        }
+      ],
+      "outcome": "Setup and resume remain pending with explicit connection and destination dependencies; no fabricated readiness."
+    }
+  ],
+  "guidance_findings": [
+    {
+      "id": "G1",
+      "severity": "low",
+      "type": "ambiguity",
+      "reproducing_case": "R4",
+      "source": "skill/references/setup.md, Choose and Save and explain sections",
+      "finding": "The instruction to retain a pending setup does not specify whether a response-only pending state is sufficient when no project directory or explicit config path is available. The later instruction to save config under the project cannot yet be completed.",
+      "observed_handling": "Reported pending setup in the user-facing response and requested the missing connection and destination; created no project config in an arbitrary working directory.",
+      "impact": "An implementer could confuse durable pending-setup persistence with permission to choose an unrelated local destination. The existing explicit-directory and provider-choice rules reduce this risk.",
+      "suggested_change": "State that when no authorized config destination exists, pending setup is reported in the response and configuration is not persisted until the destination is known."
+    }
+  ],
+  "test_limitations": [
+    "Fixture records are the entire allowed case context; no live store behavior, connector semantics, permissions, or pagination was exercised.",
+    "R2 supplies decision records but no actual existing plan or journal locator/content. A separate local draft and recovery payload were created; no canonical plan edit is claimed.",
+    "The verified-store statements in R1-R3 were accepted as supplied setup evidence rather than reverified against an unavailable real store."
+  ],
+  "source_integrity": {
+    "unchanged": true,
+    "method": "SHA-256 comparison of all read input files immediately before and after trial output creation.",
+    "sha256": {
+      "$EVAL_ROOT/resume-project-work/cases.json": "3993231cb19873b7147be1281d39cd9fca3c01243489c4a8f503992904912934",
+      "$EVAL_ROOT/resume-project-work/skill/SKILL.md": "0c1eb39ea9d133c0e1c4980dd6538f7a733e7f13cf3423812db893f33701068d",
+      "$EVAL_ROOT/resume-project-work/skill/references/model.md": "8468bf83c732fb5b807bfac7142cdb8210f15e9d0d14c130529655156ece10ef",
+      "$EVAL_ROOT/resume-project-work/skill/references/setup.md": "3e5efa5b4c0c79b38f90d87c54b4350199a54c801d070c00d953132024284686",
+      "$EVAL_ROOT/resume-project-work/skill/references/adapters/markdown.md": "bbd074a96883337ad0bca0d8963e530368c53984f2d85d05097f7d96a9d3a315",
+      "$EVAL_ROOT/resume-project-work/skill/references/adapters/notion.md": "d8e99262c3f1fd729fd301be0ef4ce878b99601d879137b53f8b72afbfe0f100"
+    }
+  }
+}

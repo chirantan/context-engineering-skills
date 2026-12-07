@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make Uncertainty Actionable"
+  short_description: "Turn missing evidence into precise next actions"
+  default_prompt: "Use $principle-make-uncertainty-actionable for the current project work within the authorized scope."

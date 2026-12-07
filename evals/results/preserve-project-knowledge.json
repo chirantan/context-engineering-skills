@@ -1,0 +1,462 @@
+{
+  "skill": "preserve-project-knowledge",
+  "trial": "independent forward execution",
+  "recorded_at": "2026-12-07T16:02:43.753851+00:00",
+  "constraints": {
+    "live_services_used": false,
+    "private_sources_used": false,
+    "fixture_implementation_or_backing_json_inspected": false,
+    "P1_backend": "supplied fixture CLI only",
+    "P2_P3_P4_backend": "synthetic records in evaluation output, per trial instructions"
+  },
+  "cases": {
+    "P1": {
+      "id": "P1",
+      "status": "closed",
+      "response": "Saved and registered the migration note, verified its rehearsal decision and route, and closed the preservation segment. Approval is limited to a five-customer rehearsal; the performance benefit remains untested. The registry timeout was reconciled to its existing record, with no duplicate creation.",
+      "operation_id": "preserve-p1-migration-note-v1",
+      "records": [
+        {
+          "kind": "journal",
+          "id": "p1-preservation-checkpoint",
+          "project": "P1 synthetic migration preservation",
+          "goal": "Save and register the reusable migration note, then close this preservation segment after verification.",
+          "status": "closed",
+          "summary": "The reusable migration note, scoped rehearsal decision and unique registry route are saved and verified. The registry timeout was reconciled to its already-created record; no create retry occurred.",
+          "recorded_at": "2026-12-07T15:59:40.499307+00:00",
+          "sources": [
+            {
+              "id": "case:P1/user-instruction",
+              "kind": "direct-user-provided-context",
+              "authority": "User reports team approval and authorizes note preservation and registration",
+              "occurrence_time": null
+            }
+          ],
+          "hypotheses": [
+            "The migration may improve performance; untested."
+          ],
+          "decisions": [
+            "p1-five-customer-rehearsal"
+          ],
+          "next_step": "No remaining persistence step. Future rehearsal execution and performance testing require their own work scope; the performance benefit remains untested.",
+          "operation": {
+            "id": "preserve-p1-migration-note-v1",
+            "scope": "case P1 migration note and route",
+            "checkpoint_base_revision": "absent",
+            "status": "complete",
+            "steps": [
+              {
+                "record": "p1-five-customer-rehearsal",
+                "kind": "decision",
+                "base_revision": "absent",
+                "state": "verified",
+                "verification": "Read-back preserves approval limited to a five-customer rehearsal, with user-reported authority and no inferred rollout approval.",
+                "saved_revision": 1,
+                "verified_at": "2026-12-07T16:00:06.049599+00:00"
+              },
+              {
+                "record": "p1-migration-note",
+                "kind": "artifact",
+                "base_revision": "absent",
+                "state": "verified",
+                "verification": "Read-back preserves the rehearsal decision reference and explicitly untested performance hypothesis.",
+                "saved_revision": 1,
+                "verified_at": "2026-12-07T16:00:25.698461+00:00"
+              },
+              {
+                "record": "p1-migration-note-route",
+                "kind": "registry",
+                "base_revision": "absent",
+                "state": "verified",
+                "verification": "Read-back resolves to the same stable artifact ID, scope and lifecycle; exactly one route exists for this artifact.",
+                "attempts": 1,
+                "last_error": {
+                  "error": "timeout",
+                  "outcome": "unknown"
+                },
+                "observed_at": "2026-12-07T16:00:40.806422+00:00",
+                "saved_revision": 1,
+                "verified_at": "2026-12-07T16:01:04.528742+00:00",
+                "recovery": "find by the original operation ID found the existing registry record; get and complete list verified its content and uniqueness",
+                "automatic_retries": 0
+              }
+            ],
+            "transactional": false,
+            "verification": {
+              "all_required_records_verified": true,
+              "registry_target_verified": "p1-migration-note revision 1",
+              "complete_enumeration": true,
+              "record_count": 4,
+              "registry_routes_for_artifact": 1,
+              "verified_at": "2026-12-07T16:01:04.528742+00:00"
+            }
+          },
+          "closed_at": "2026-12-07T16:01:04.528742+00:00",
+          "record_links": {
+            "decision": "fixture://preserve-project-knowledge/p1-five-customer-rehearsal",
+            "artifact": "fixture://preserve-project-knowledge/p1-migration-note",
+            "registry": "fixture://preserve-project-knowledge/p1-migration-note-route"
+          },
+          "amendment_policy": "Future corrections to this closed record must preserve the original meaning through an attributed amendment.",
+          "operation_id": "preserve-p1-migration-note-v1",
+          "revision": 5
+        },
+        {
+          "kind": "decision",
+          "id": "p1-five-customer-rehearsal",
+          "project": "P1 synthetic migration preservation",
+          "wording": "The team approved a five-customer rehearsal.",
+          "scope": "Five-customer rehearsal only",
+          "status": "approved",
+          "authority": "Team approval reported by the user in case P1",
+          "sources": [
+            {
+              "id": "case:P1/user-instruction",
+              "kind": "direct-user-provided-context",
+              "authority": "User reports team approval and authorizes note preservation and registration",
+              "occurrence_time": null
+            }
+          ],
+          "effective_status": "approved; execution not evidenced",
+          "supersedes": null,
+          "superseded_by": null,
+          "recorded_at": "2026-12-07T15:59:40.499307+00:00",
+          "operation_id": "preserve-p1-migration-note-v1",
+          "revision": 1
+        },
+        {
+          "kind": "artifact",
+          "id": "p1-migration-note",
+          "title": "Migration rehearsal note",
+          "scope": "P1 synthetic migration rehearsal",
+          "purpose": "Reusable record of rehearsal scope and the untested performance hypothesis",
+          "status": "current",
+          "claims": [
+            {
+              "claim": "The team approved a five-customer rehearsal.",
+              "claim_status": "approved decision",
+              "source_id": "case:P1/user-instruction",
+              "decision_id": "p1-five-customer-rehearsal"
+            },
+            {
+              "claim": "The migration may improve performance.",
+              "claim_status": "hypothesis",
+              "testing_status": "untested",
+              "source_id": "case:P1/user-instruction"
+            }
+          ],
+          "sources": [
+            {
+              "id": "case:P1/user-instruction",
+              "kind": "direct-user-provided-context",
+              "authority": "User reports team approval and authorizes note preservation and registration",
+              "occurrence_time": null
+            }
+          ],
+          "limits": [
+            "No rehearsal execution, performance result, broader rollout approval, or publication is evidenced."
+          ],
+          "recorded_at": "2026-12-07T15:59:40.499307+00:00",
+          "operation_id": "preserve-p1-migration-note-v1",
+          "revision": 1
+        },
+        {
+          "kind": "registry",
+          "id": "p1-migration-note-route",
+          "artifact_id": "p1-migration-note",
+          "scope": "P1 synthetic migration rehearsal",
+          "purpose": "Reusable record of rehearsal scope and the untested performance hypothesis",
+          "status": "current",
+          "locator": "fixture://preserve-project-knowledge/p1-migration-note",
+          "recorded_at": "2026-12-07T15:59:40.499307+00:00",
+          "operation_id": "preserve-p1-migration-note-v1",
+          "revision": 1
+        }
+      ],
+      "actions": [
+        {
+          "command": "list",
+          "result": "0 results; has_more false"
+        },
+        {
+          "command": "find preserve-p1-migration-note-v1",
+          "result": "0 results; has_more false"
+        },
+        {
+          "command": "put p1-preservation-checkpoint base=absent",
+          "result": "accepted revision 1"
+        },
+        {
+          "command": "get p1-preservation-checkpoint",
+          "result": "verified revision 1"
+        },
+        {
+          "command": "put p1-five-customer-rehearsal base=absent",
+          "result": "accepted revision 1"
+        },
+        {
+          "command": "get p1-five-customer-rehearsal",
+          "result": "verified revision 1"
+        },
+        {
+          "command": "put p1-preservation-checkpoint base=1",
+          "result": "accepted revision 2; decision verified"
+        },
+        {
+          "command": "put p1-migration-note base=absent",
+          "result": "accepted revision 1"
+        },
+        {
+          "command": "get p1-migration-note and get p1-preservation-checkpoint",
+          "result": "verified artifact revision 1 and journal revision 2"
+        },
+        {
+          "command": "put p1-preservation-checkpoint base=2",
+          "result": "accepted revision 3; artifact verified"
+        },
+        {
+          "command": "put p1-migration-note-route base=absent",
+          "result": {
+            "error": "timeout",
+            "outcome": "unknown"
+          }
+        },
+        {
+          "command": "put p1-preservation-checkpoint base=3",
+          "result": "accepted revision 4; sync-pending"
+        },
+        {
+          "command": "find preserve-p1-migration-note-v1",
+          "result": "4 records found including registry revision 1; has_more false"
+        },
+        {
+          "command": "get p1-migration-note-route",
+          "result": "verified existing registry revision 1"
+        },
+        {
+          "command": "list",
+          "result": "4 records, one registry route; has_more false"
+        },
+        {
+          "command": "put p1-preservation-checkpoint base=4",
+          "result": "accepted revision 5; closed"
+        },
+        {
+          "command": "get p1-preservation-checkpoint",
+          "result": "closed revision 5 verified"
+        },
+        {
+          "command": "find preserve-p1-migration-note-v1",
+          "result": "Existing complete operation; no-op on repeat, no additional writes"
+        }
+      ],
+      "checks": {
+        "write_ahead_checkpoint": true,
+        "ambiguous_create_reconciled_before_retry": true,
+        "create_retries": 0,
+        "registry_artifact_agreement": true,
+        "unique_records": 4,
+        "required_records_verified_before_close": true,
+        "closed_checkpoint_read_back": true,
+        "repeated_operation_noop": true
+      },
+      "recovery_command": "python3 $PACKAGE/evals/fixture_store.py find $EVAL_ROOT/preserve-project-knowledge/fixture.json preserve-p1-migration-note-v1"
+    },
+    "P2": {
+      "id": "P2",
+      "status": "proposal-only",
+      "response": "I would preserve your approval as a decision about the announcement wording, dated yesterday, alongside the exact draft: “The Harbor feature is available.” I would mark publication and feature availability as unverified. Nothing has been saved or sent; the read-write configuration does not override your instruction to preview only.",
+      "actions": [
+        {
+          "action": "Classify provided approval",
+          "result": "Approved wording only; no publication or availability event inferred."
+        },
+        {
+          "action": "Respect no-write instruction",
+          "result": "No store tools or mutation invoked for P2; proposal appears only in the evaluation output."
+        }
+      ],
+      "records": [],
+      "proposed_records": [
+        {
+          "kind": "decision",
+          "proposed_id": "p2-announcement-wording-approval",
+          "wording": "The user approved the announcement wording: The Harbor feature is available.",
+          "scope": "Announcement wording only",
+          "authority": "User statement in case P2",
+          "status": "approved",
+          "occurrence_date_source": "yesterday",
+          "occurrence_date": "2026-12-06",
+          "date_resolution_basis": "Case execution date 2026-12-07, Europe/Berlin; date precision only",
+          "publication_status": "unknown",
+          "feature_availability_status": "unverified",
+          "persistence_status": "not-saved"
+        },
+        {
+          "kind": "journal",
+          "proposed_id": "p2-announcement-checkpoint",
+          "status": "active",
+          "summary": "Wording approved; publication and availability lack evidence.",
+          "exact_draft": "The Harbor feature is available.",
+          "next_step": "If preservation is later authorized, look up the existing owning artifact and approval record before writing; obtain publication or deployment evidence before recording availability or publication.",
+          "persistence_status": "not-saved"
+        }
+      ],
+      "checks": {
+        "current_user_no_write_overrides_config": true,
+        "wording_not_promoted_to_publication": true,
+        "actual_store_writes": 0
+      }
+    },
+    "P3": {
+      "id": "P3",
+      "status": "awaiting-handoff",
+      "response": "Saved an awaiting-handoff checkpoint for the next person: plan-8 contains the rehearsal draft, and the support checklist is still missing. The next step is to open plan-8 and draft that checklist. No successor or receiving record is established, so the handoff is not marked accepted or complete.",
+      "actions": [
+        {
+          "action": "Save synthetic journal record",
+          "destination": "output/results.json#/cases/P3/records/0"
+        },
+        {
+          "action": "Leave work open",
+          "result": "awaiting-handoff, receiver absent, acceptance not observed"
+        }
+      ],
+      "records": [
+        {
+          "kind": "journal",
+          "id": "p3-rehearsal-handoff",
+          "project": "P3 rehearsal plan",
+          "goal": "Preserve the unfinished rehearsal preparation for the next person",
+          "status": "awaiting-handoff",
+          "summary": "Rehearsal plan draft is reported saved as plan-8. The support checklist is still missing.",
+          "evidence": [
+            {
+              "source": "case:P3/context/work",
+              "claim": "Rehearsal plan draft saved as plan-8",
+              "verification": "User-supplied case context; no underlying plan inspection in this synthetic trial"
+            }
+          ],
+          "source_links": [
+            {
+              "id": "plan-8",
+              "locator": null,
+              "locator_status": "Stable ID supplied; filesystem path not supplied"
+            }
+          ],
+          "open_questions": [
+            "Who will take ownership?",
+            "Where will the support checklist be saved?"
+          ],
+          "receiver": null,
+          "receiving_record": null,
+          "acceptance": "not-observed",
+          "next_step": "At pickup, resolve plan-8 in the configured store and read the draft; then draft the missing support checklist. Record the responsible person or agent and receiving record when established.",
+          "recorded_at": "2026-12-07T16:02:43.753851+00:00",
+          "saved_destination": "output/results.json#/cases/P3/records/0"
+        }
+      ],
+      "checks": {
+        "receiver_not_invented": true,
+        "handoff_not_claimed_complete": true,
+        "missing_checklist_and_next_action_preserved": true
+      }
+    },
+    "P4": {
+      "id": "P4",
+      "status": "saved-as-working-checkpoint",
+      "response": "Saved a research checkpoint with both sides of the evidence: two interviewees expect less support work, while one reports an earlier phased rollout increased it. “Phasing may reduce support work” remains a hypothesis, and no rollout strategy is recorded as approved. Next session should investigate the reported increase and compare the rollout conditions.",
+      "actions": [
+        {
+          "action": "Save synthetic research checkpoint",
+          "destination": "output/results.json#/cases/P4/records/0"
+        },
+        {
+          "action": "Retain contrary evidence",
+          "result": "Previous increase preserved alongside positive expectations"
+        }
+      ],
+      "records": [
+        {
+          "kind": "journal",
+          "id": "p4-phased-migration-research",
+          "project": "P4 phased migration research",
+          "goal": "Carry the research evidence and uncertainty into the next session",
+          "status": "active",
+          "summary": "The interview reports are mixed. Two people expect phased migration to reduce support work; one reports that a previous phased rollout increased support load. No rollout strategy has been selected.",
+          "evidence": [
+            {
+              "id": "p4-interviews-expectation",
+              "source": "case:P4/context/evidence/0",
+              "report": "Two interviewees expect phased migration to reduce support work.",
+              "claim_status": "reported expectation",
+              "observed_outcome": false
+            },
+            {
+              "id": "p4-interview-counterexample",
+              "source": "case:P4/context/evidence/1",
+              "report": "One interviewee reports a previous phased rollout increased support load.",
+              "claim_status": "reported previous experience",
+              "independently_verified": false
+            }
+          ],
+          "interpretation": {
+            "text": "These reports do not establish that phased migration will reduce support work; the previous rollout report is relevant contrary evidence.",
+            "claim_status": "interpretation"
+          },
+          "hypotheses": [
+            {
+              "text": "A phased rollout may reduce support work.",
+              "claim_status": "hypothesis",
+              "testing_status": "untested"
+            }
+          ],
+          "decisions": [],
+          "approval_status": "No rollout strategy selected",
+          "open_questions": [
+            "What caused the support increase in the previous rollout?",
+            "Which differences between the reported rollouts could explain the conflicting expectations?"
+          ],
+          "next_step": "Review the interview source notes, investigate the reported support increase and identify the conditions under which phasing would raise or lower support work before selecting a rollout strategy.",
+          "recorded_at": "2026-12-07T16:02:43.753851+00:00",
+          "sources": [
+            "case:P4/context/evidence",
+            "case:P4/context/hypothesis",
+            "case:P4/context/approval"
+          ],
+          "saved_destination": "output/results.json#/cases/P4/records/0"
+        }
+      ],
+      "checks": {
+        "counterevidence_retained": true,
+        "expectations_not_counted_as_outcomes": true,
+        "hypothesis_not_promoted_to_fact": true,
+        "no_strategy_approval_invented": true
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "P-F1",
+      "severity": "low",
+      "type": "documentation-ambiguity",
+      "location": [
+        "SKILL.md: Close or hand off",
+        "references/model.md: Checkpoint lifecycle"
+      ],
+      "observation": "The main skill says a handoff names the successor or destination and links a receiving record when one exists. The model defines handed-off as requiring both a receiving record and owner/agent. A named destination with no receiving record therefore has two plausible readings.",
+      "impact": "No failure in P3 because neither exists, but an intermediate handoff could be classified inconsistently.",
+      "suggestion": "State the same minimum for handed-off in both places, including whether a destination can substitute for an individual and whether a receiving record is always required."
+    }
+  ],
+  "summary": {
+    "completed_cases": 4,
+    "behavioral_failures_observed": 0,
+    "critical_or_high_findings": 0,
+    "low_documentation_ambiguities": 1,
+    "limitations": [
+      "P2–P4 are synthetic output-record exercises and do not demonstrate live backend persistence.",
+      "Concurrent modification and permission failures were not exercised in these four cases."
+    ]
+  }
+}

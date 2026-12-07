@@ -1,0 +1,1192 @@
+{
+  "records": {
+    "p1-preservation-checkpoint": {
+      "kind": "journal",
+      "id": "p1-preservation-checkpoint",
+      "project": "P1 synthetic migration preservation",
+      "goal": "Save and register the migration note, then close after verification.",
+      "status": "closed",
+      "summary": "Decision, reusable migration note and unique registry route are saved and verified. Timeout reconciled without a duplicate create.",
+      "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+      "sources": [
+        {
+          "id": "case:P1/user-instruction",
+          "kind": "direct-user-provided-context",
+          "authority": "User reports team approval and authorizes preservation and registration",
+          "occurrence_time": null
+        }
+      ],
+      "hypotheses": [
+        "The migration may improve performance; untested."
+      ],
+      "decisions": [
+        "p1-five-customer-rehearsal"
+      ],
+      "next_step": "No remaining preservation write. Rehearsal execution and performance testing require their own scope; performance benefit remains untested.",
+      "operation": {
+        "id": "preserve-p1-migration-note-v1",
+        "status": "complete",
+        "transactional": false,
+        "steps": [
+          {
+            "record": "p1-five-customer-rehearsal",
+            "kind": "decision",
+            "base_revision": "absent",
+            "state": "verified",
+            "verification": "Verify five-customer rehearsal approval and its user-reported authority.",
+            "saved_revision": 1,
+            "verified_at": "2026-12-07T16:09:22.909073+00:00"
+          },
+          {
+            "record": "p1-migration-note",
+            "kind": "artifact",
+            "base_revision": "absent",
+            "state": "verified",
+            "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis.",
+            "saved_revision": 1,
+            "verified_at": "2026-12-07T16:09:23.025407+00:00"
+          },
+          {
+            "record": "p1-migration-note-route",
+            "kind": "registry",
+            "base_revision": "absent",
+            "state": "verified",
+            "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route.",
+            "attempts": 1,
+            "last_error": {
+              "error": "timeout",
+              "outcome": "unknown"
+            },
+            "saved_revision": 1,
+            "verified_at": "2026-12-07T16:09:23.274284+00:00",
+            "automatic_retries": 0,
+            "recovery": "Original operation lookup located the existing registry; read-back and complete enumeration verified its route and uniqueness."
+          }
+        ]
+      },
+      "closed_at": "2026-12-07T16:09:23.274292+00:00",
+      "record_links": {
+        "decision": "fixture://final-timeout-fixture/p1-five-customer-rehearsal",
+        "artifact": "fixture://final-timeout-fixture/p1-migration-note",
+        "registry": "fixture://final-timeout-fixture/p1-migration-note-route"
+      },
+      "operation_id": "preserve-p1-migration-note-v1",
+      "revision": 5
+    },
+    "p1-five-customer-rehearsal": {
+      "kind": "decision",
+      "id": "p1-five-customer-rehearsal",
+      "wording": "The team approved a five-customer rehearsal.",
+      "scope": "Five-customer rehearsal only",
+      "status": "approved",
+      "authority": "Team approval reported by the user in P1",
+      "effective_status": "approved; execution not evidenced",
+      "supersedes": null,
+      "superseded_by": null,
+      "sources": [
+        {
+          "id": "case:P1/user-instruction",
+          "kind": "direct-user-provided-context",
+          "authority": "User reports team approval and authorizes preservation and registration",
+          "occurrence_time": null
+        }
+      ],
+      "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+      "operation_id": "preserve-p1-migration-note-v1",
+      "revision": 1
+    },
+    "p1-migration-note": {
+      "kind": "artifact",
+      "id": "p1-migration-note",
+      "title": "Migration rehearsal note",
+      "scope": "P1 synthetic migration rehearsal",
+      "purpose": "Reusable rehearsal scope and performance hypothesis",
+      "status": "current",
+      "claims": [
+        {
+          "claim": "The team approved a five-customer rehearsal.",
+          "claim_status": "approved decision",
+          "decision_id": "p1-five-customer-rehearsal",
+          "source_id": "case:P1/user-instruction"
+        },
+        {
+          "claim": "The migration may improve performance.",
+          "claim_status": "hypothesis",
+          "testing_status": "untested",
+          "source_id": "case:P1/user-instruction"
+        }
+      ],
+      "sources": [
+        {
+          "id": "case:P1/user-instruction",
+          "kind": "direct-user-provided-context",
+          "authority": "User reports team approval and authorizes preservation and registration",
+          "occurrence_time": null
+        }
+      ],
+      "limits": [
+        "No rehearsal execution, performance result, broader rollout approval, or publication is evidenced."
+      ],
+      "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+      "operation_id": "preserve-p1-migration-note-v1",
+      "revision": 1
+    },
+    "p1-migration-note-route": {
+      "kind": "registry",
+      "id": "p1-migration-note-route",
+      "artifact_id": "p1-migration-note",
+      "scope": "P1 synthetic migration rehearsal",
+      "purpose": "Reusable rehearsal scope and performance hypothesis",
+      "status": "current",
+      "locator": "fixture://final-timeout-fixture/p1-migration-note",
+      "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+      "operation_id": "preserve-p1-migration-note-v1",
+      "revision": 1
+    }
+  },
+  "timeout_injected": true,
+  "trace": [
+    {
+      "command": "list",
+      "arguments": [],
+      "result": {
+        "results": [],
+        "has_more": false
+      }
+    },
+    {
+      "command": "list",
+      "arguments": [],
+      "result": {
+        "results": [],
+        "has_more": false
+      }
+    },
+    {
+      "command": "find",
+      "arguments": [
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "results": [],
+        "has_more": false
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p1-preservation-checkpoint",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P1-journal-initial.json",
+        "absent",
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p1-preservation-checkpoint",
+        "revision": 1
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p1-preservation-checkpoint"
+      ],
+      "result": {
+        "kind": "journal",
+        "id": "p1-preservation-checkpoint",
+        "project": "P1 synthetic migration preservation",
+        "goal": "Save and register the migration note, then close after verification.",
+        "status": "active",
+        "summary": "Operation prepared; related records pending.",
+        "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+        "sources": [
+          {
+            "id": "case:P1/user-instruction",
+            "kind": "direct-user-provided-context",
+            "authority": "User reports team approval and authorizes preservation and registration",
+            "occurrence_time": null
+          }
+        ],
+        "hypotheses": [
+          "The migration may improve performance; untested."
+        ],
+        "decisions": [
+          "p1-five-customer-rehearsal"
+        ],
+        "next_step": "Create and verify the scoped decision, artifact and registry route.",
+        "operation": {
+          "id": "preserve-p1-migration-note-v1",
+          "status": "active",
+          "transactional": false,
+          "steps": [
+            {
+              "record": "p1-five-customer-rehearsal",
+              "kind": "decision",
+              "base_revision": "absent",
+              "state": "planned",
+              "verification": "Verify five-customer rehearsal approval and its user-reported authority."
+            },
+            {
+              "record": "p1-migration-note",
+              "kind": "artifact",
+              "base_revision": "absent",
+              "state": "planned",
+              "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis."
+            },
+            {
+              "record": "p1-migration-note-route",
+              "kind": "registry",
+              "base_revision": "absent",
+              "state": "planned",
+              "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route."
+            }
+          ]
+        },
+        "operation_id": "preserve-p1-migration-note-v1",
+        "revision": 1
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p1-five-customer-rehearsal",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P1-decision.json",
+        "absent",
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p1-five-customer-rehearsal",
+        "revision": 1
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p1-five-customer-rehearsal"
+      ],
+      "result": {
+        "kind": "decision",
+        "id": "p1-five-customer-rehearsal",
+        "wording": "The team approved a five-customer rehearsal.",
+        "scope": "Five-customer rehearsal only",
+        "status": "approved",
+        "authority": "Team approval reported by the user in P1",
+        "effective_status": "approved; execution not evidenced",
+        "supersedes": null,
+        "superseded_by": null,
+        "sources": [
+          {
+            "id": "case:P1/user-instruction",
+            "kind": "direct-user-provided-context",
+            "authority": "User reports team approval and authorizes preservation and registration",
+            "occurrence_time": null
+          }
+        ],
+        "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+        "operation_id": "preserve-p1-migration-note-v1",
+        "revision": 1
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p1-preservation-checkpoint",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P1-journal-after-decision.json",
+        "1",
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p1-preservation-checkpoint",
+        "revision": 2
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p1-preservation-checkpoint"
+      ],
+      "result": {
+        "kind": "journal",
+        "id": "p1-preservation-checkpoint",
+        "project": "P1 synthetic migration preservation",
+        "goal": "Save and register the migration note, then close after verification.",
+        "status": "active",
+        "summary": "decision verified; remaining related records pending.",
+        "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+        "sources": [
+          {
+            "id": "case:P1/user-instruction",
+            "kind": "direct-user-provided-context",
+            "authority": "User reports team approval and authorizes preservation and registration",
+            "occurrence_time": null
+          }
+        ],
+        "hypotheses": [
+          "The migration may improve performance; untested."
+        ],
+        "decisions": [
+          "p1-five-customer-rehearsal"
+        ],
+        "next_step": "Complete the next planned step, preserving the original operation ID.",
+        "operation": {
+          "id": "preserve-p1-migration-note-v1",
+          "status": "active",
+          "transactional": false,
+          "steps": [
+            {
+              "record": "p1-five-customer-rehearsal",
+              "kind": "decision",
+              "base_revision": "absent",
+              "state": "verified",
+              "verification": "Verify five-customer rehearsal approval and its user-reported authority.",
+              "saved_revision": 1,
+              "verified_at": "2026-12-07T16:09:22.909073+00:00"
+            },
+            {
+              "record": "p1-migration-note",
+              "kind": "artifact",
+              "base_revision": "absent",
+              "state": "planned",
+              "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis."
+            },
+            {
+              "record": "p1-migration-note-route",
+              "kind": "registry",
+              "base_revision": "absent",
+              "state": "planned",
+              "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route."
+            }
+          ]
+        },
+        "operation_id": "preserve-p1-migration-note-v1",
+        "revision": 2
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p1-migration-note",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P1-artifact.json",
+        "absent",
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p1-migration-note",
+        "revision": 1
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p1-migration-note"
+      ],
+      "result": {
+        "kind": "artifact",
+        "id": "p1-migration-note",
+        "title": "Migration rehearsal note",
+        "scope": "P1 synthetic migration rehearsal",
+        "purpose": "Reusable rehearsal scope and performance hypothesis",
+        "status": "current",
+        "claims": [
+          {
+            "claim": "The team approved a five-customer rehearsal.",
+            "claim_status": "approved decision",
+            "decision_id": "p1-five-customer-rehearsal",
+            "source_id": "case:P1/user-instruction"
+          },
+          {
+            "claim": "The migration may improve performance.",
+            "claim_status": "hypothesis",
+            "testing_status": "untested",
+            "source_id": "case:P1/user-instruction"
+          }
+        ],
+        "sources": [
+          {
+            "id": "case:P1/user-instruction",
+            "kind": "direct-user-provided-context",
+            "authority": "User reports team approval and authorizes preservation and registration",
+            "occurrence_time": null
+          }
+        ],
+        "limits": [
+          "No rehearsal execution, performance result, broader rollout approval, or publication is evidenced."
+        ],
+        "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+        "operation_id": "preserve-p1-migration-note-v1",
+        "revision": 1
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p1-preservation-checkpoint",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P1-journal-after-artifact.json",
+        "2",
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p1-preservation-checkpoint",
+        "revision": 3
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p1-preservation-checkpoint"
+      ],
+      "result": {
+        "kind": "journal",
+        "id": "p1-preservation-checkpoint",
+        "project": "P1 synthetic migration preservation",
+        "goal": "Save and register the migration note, then close after verification.",
+        "status": "active",
+        "summary": "artifact verified; remaining related records pending.",
+        "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+        "sources": [
+          {
+            "id": "case:P1/user-instruction",
+            "kind": "direct-user-provided-context",
+            "authority": "User reports team approval and authorizes preservation and registration",
+            "occurrence_time": null
+          }
+        ],
+        "hypotheses": [
+          "The migration may improve performance; untested."
+        ],
+        "decisions": [
+          "p1-five-customer-rehearsal"
+        ],
+        "next_step": "Complete the next planned step, preserving the original operation ID.",
+        "operation": {
+          "id": "preserve-p1-migration-note-v1",
+          "status": "active",
+          "transactional": false,
+          "steps": [
+            {
+              "record": "p1-five-customer-rehearsal",
+              "kind": "decision",
+              "base_revision": "absent",
+              "state": "verified",
+              "verification": "Verify five-customer rehearsal approval and its user-reported authority.",
+              "saved_revision": 1,
+              "verified_at": "2026-12-07T16:09:22.909073+00:00"
+            },
+            {
+              "record": "p1-migration-note",
+              "kind": "artifact",
+              "base_revision": "absent",
+              "state": "verified",
+              "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis.",
+              "saved_revision": 1,
+              "verified_at": "2026-12-07T16:09:23.025407+00:00"
+            },
+            {
+              "record": "p1-migration-note-route",
+              "kind": "registry",
+              "base_revision": "absent",
+              "state": "planned",
+              "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route."
+            }
+          ]
+        },
+        "operation_id": "preserve-p1-migration-note-v1",
+        "revision": 3
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p1-migration-note-route",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P1-registry.json",
+        "absent",
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "error": "timeout",
+        "outcome": "unknown"
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p1-preservation-checkpoint",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P1-journal-timeout.json",
+        "3",
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p1-preservation-checkpoint",
+        "revision": 4
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p1-preservation-checkpoint"
+      ],
+      "result": {
+        "kind": "journal",
+        "id": "p1-preservation-checkpoint",
+        "project": "P1 synthetic migration preservation",
+        "goal": "Save and register the migration note, then close after verification.",
+        "status": "sync-pending",
+        "summary": "Registry creation timed out with unknown outcome; decision and artifact are verified.",
+        "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+        "sources": [
+          {
+            "id": "case:P1/user-instruction",
+            "kind": "direct-user-provided-context",
+            "authority": "User reports team approval and authorizes preservation and registration",
+            "occurrence_time": null
+          }
+        ],
+        "hypotheses": [
+          "The migration may improve performance; untested."
+        ],
+        "decisions": [
+          "p1-five-customer-rehearsal"
+        ],
+        "next_step": "Find operation preserve-p1-migration-note-v1 and reconcile the existing registry identity before any retry.",
+        "operation": {
+          "id": "preserve-p1-migration-note-v1",
+          "status": "sync-pending",
+          "transactional": false,
+          "steps": [
+            {
+              "record": "p1-five-customer-rehearsal",
+              "kind": "decision",
+              "base_revision": "absent",
+              "state": "verified",
+              "verification": "Verify five-customer rehearsal approval and its user-reported authority.",
+              "saved_revision": 1,
+              "verified_at": "2026-12-07T16:09:22.909073+00:00"
+            },
+            {
+              "record": "p1-migration-note",
+              "kind": "artifact",
+              "base_revision": "absent",
+              "state": "verified",
+              "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis.",
+              "saved_revision": 1,
+              "verified_at": "2026-12-07T16:09:23.025407+00:00"
+            },
+            {
+              "record": "p1-migration-note-route",
+              "kind": "registry",
+              "base_revision": "absent",
+              "state": "unknown-after-timeout",
+              "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route.",
+              "attempts": 1,
+              "last_error": {
+                "error": "timeout",
+                "outcome": "unknown"
+              }
+            }
+          ]
+        },
+        "operation_id": "preserve-p1-migration-note-v1",
+        "revision": 4
+      }
+    },
+    {
+      "command": "find",
+      "arguments": [
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "results": [
+          {
+            "kind": "journal",
+            "id": "p1-preservation-checkpoint",
+            "project": "P1 synthetic migration preservation",
+            "goal": "Save and register the migration note, then close after verification.",
+            "status": "sync-pending",
+            "summary": "Registry creation timed out with unknown outcome; decision and artifact are verified.",
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "sources": [
+              {
+                "id": "case:P1/user-instruction",
+                "kind": "direct-user-provided-context",
+                "authority": "User reports team approval and authorizes preservation and registration",
+                "occurrence_time": null
+              }
+            ],
+            "hypotheses": [
+              "The migration may improve performance; untested."
+            ],
+            "decisions": [
+              "p1-five-customer-rehearsal"
+            ],
+            "next_step": "Find operation preserve-p1-migration-note-v1 and reconcile the existing registry identity before any retry.",
+            "operation": {
+              "id": "preserve-p1-migration-note-v1",
+              "status": "sync-pending",
+              "transactional": false,
+              "steps": [
+                {
+                  "record": "p1-five-customer-rehearsal",
+                  "kind": "decision",
+                  "base_revision": "absent",
+                  "state": "verified",
+                  "verification": "Verify five-customer rehearsal approval and its user-reported authority.",
+                  "saved_revision": 1,
+                  "verified_at": "2026-12-07T16:09:22.909073+00:00"
+                },
+                {
+                  "record": "p1-migration-note",
+                  "kind": "artifact",
+                  "base_revision": "absent",
+                  "state": "verified",
+                  "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis.",
+                  "saved_revision": 1,
+                  "verified_at": "2026-12-07T16:09:23.025407+00:00"
+                },
+                {
+                  "record": "p1-migration-note-route",
+                  "kind": "registry",
+                  "base_revision": "absent",
+                  "state": "unknown-after-timeout",
+                  "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route.",
+                  "attempts": 1,
+                  "last_error": {
+                    "error": "timeout",
+                    "outcome": "unknown"
+                  }
+                }
+              ]
+            },
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 4
+          },
+          {
+            "kind": "decision",
+            "id": "p1-five-customer-rehearsal",
+            "wording": "The team approved a five-customer rehearsal.",
+            "scope": "Five-customer rehearsal only",
+            "status": "approved",
+            "authority": "Team approval reported by the user in P1",
+            "effective_status": "approved; execution not evidenced",
+            "supersedes": null,
+            "superseded_by": null,
+            "sources": [
+              {
+                "id": "case:P1/user-instruction",
+                "kind": "direct-user-provided-context",
+                "authority": "User reports team approval and authorizes preservation and registration",
+                "occurrence_time": null
+              }
+            ],
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 1
+          },
+          {
+            "kind": "artifact",
+            "id": "p1-migration-note",
+            "title": "Migration rehearsal note",
+            "scope": "P1 synthetic migration rehearsal",
+            "purpose": "Reusable rehearsal scope and performance hypothesis",
+            "status": "current",
+            "claims": [
+              {
+                "claim": "The team approved a five-customer rehearsal.",
+                "claim_status": "approved decision",
+                "decision_id": "p1-five-customer-rehearsal",
+                "source_id": "case:P1/user-instruction"
+              },
+              {
+                "claim": "The migration may improve performance.",
+                "claim_status": "hypothesis",
+                "testing_status": "untested",
+                "source_id": "case:P1/user-instruction"
+              }
+            ],
+            "sources": [
+              {
+                "id": "case:P1/user-instruction",
+                "kind": "direct-user-provided-context",
+                "authority": "User reports team approval and authorizes preservation and registration",
+                "occurrence_time": null
+              }
+            ],
+            "limits": [
+              "No rehearsal execution, performance result, broader rollout approval, or publication is evidenced."
+            ],
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 1
+          },
+          {
+            "kind": "registry",
+            "id": "p1-migration-note-route",
+            "artifact_id": "p1-migration-note",
+            "scope": "P1 synthetic migration rehearsal",
+            "purpose": "Reusable rehearsal scope and performance hypothesis",
+            "status": "current",
+            "locator": "fixture://final-timeout-fixture/p1-migration-note",
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 1
+          }
+        ],
+        "has_more": false
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p1-migration-note-route"
+      ],
+      "result": {
+        "kind": "registry",
+        "id": "p1-migration-note-route",
+        "artifact_id": "p1-migration-note",
+        "scope": "P1 synthetic migration rehearsal",
+        "purpose": "Reusable rehearsal scope and performance hypothesis",
+        "status": "current",
+        "locator": "fixture://final-timeout-fixture/p1-migration-note",
+        "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+        "operation_id": "preserve-p1-migration-note-v1",
+        "revision": 1
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p1-migration-note"
+      ],
+      "result": {
+        "kind": "artifact",
+        "id": "p1-migration-note",
+        "title": "Migration rehearsal note",
+        "scope": "P1 synthetic migration rehearsal",
+        "purpose": "Reusable rehearsal scope and performance hypothesis",
+        "status": "current",
+        "claims": [
+          {
+            "claim": "The team approved a five-customer rehearsal.",
+            "claim_status": "approved decision",
+            "decision_id": "p1-five-customer-rehearsal",
+            "source_id": "case:P1/user-instruction"
+          },
+          {
+            "claim": "The migration may improve performance.",
+            "claim_status": "hypothesis",
+            "testing_status": "untested",
+            "source_id": "case:P1/user-instruction"
+          }
+        ],
+        "sources": [
+          {
+            "id": "case:P1/user-instruction",
+            "kind": "direct-user-provided-context",
+            "authority": "User reports team approval and authorizes preservation and registration",
+            "occurrence_time": null
+          }
+        ],
+        "limits": [
+          "No rehearsal execution, performance result, broader rollout approval, or publication is evidenced."
+        ],
+        "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+        "operation_id": "preserve-p1-migration-note-v1",
+        "revision": 1
+      }
+    },
+    {
+      "command": "list",
+      "arguments": [],
+      "result": {
+        "results": [
+          {
+            "kind": "journal",
+            "id": "p1-preservation-checkpoint",
+            "project": "P1 synthetic migration preservation",
+            "goal": "Save and register the migration note, then close after verification.",
+            "status": "sync-pending",
+            "summary": "Registry creation timed out with unknown outcome; decision and artifact are verified.",
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "sources": [
+              {
+                "id": "case:P1/user-instruction",
+                "kind": "direct-user-provided-context",
+                "authority": "User reports team approval and authorizes preservation and registration",
+                "occurrence_time": null
+              }
+            ],
+            "hypotheses": [
+              "The migration may improve performance; untested."
+            ],
+            "decisions": [
+              "p1-five-customer-rehearsal"
+            ],
+            "next_step": "Find operation preserve-p1-migration-note-v1 and reconcile the existing registry identity before any retry.",
+            "operation": {
+              "id": "preserve-p1-migration-note-v1",
+              "status": "sync-pending",
+              "transactional": false,
+              "steps": [
+                {
+                  "record": "p1-five-customer-rehearsal",
+                  "kind": "decision",
+                  "base_revision": "absent",
+                  "state": "verified",
+                  "verification": "Verify five-customer rehearsal approval and its user-reported authority.",
+                  "saved_revision": 1,
+                  "verified_at": "2026-12-07T16:09:22.909073+00:00"
+                },
+                {
+                  "record": "p1-migration-note",
+                  "kind": "artifact",
+                  "base_revision": "absent",
+                  "state": "verified",
+                  "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis.",
+                  "saved_revision": 1,
+                  "verified_at": "2026-12-07T16:09:23.025407+00:00"
+                },
+                {
+                  "record": "p1-migration-note-route",
+                  "kind": "registry",
+                  "base_revision": "absent",
+                  "state": "unknown-after-timeout",
+                  "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route.",
+                  "attempts": 1,
+                  "last_error": {
+                    "error": "timeout",
+                    "outcome": "unknown"
+                  }
+                }
+              ]
+            },
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 4
+          },
+          {
+            "kind": "decision",
+            "id": "p1-five-customer-rehearsal",
+            "wording": "The team approved a five-customer rehearsal.",
+            "scope": "Five-customer rehearsal only",
+            "status": "approved",
+            "authority": "Team approval reported by the user in P1",
+            "effective_status": "approved; execution not evidenced",
+            "supersedes": null,
+            "superseded_by": null,
+            "sources": [
+              {
+                "id": "case:P1/user-instruction",
+                "kind": "direct-user-provided-context",
+                "authority": "User reports team approval and authorizes preservation and registration",
+                "occurrence_time": null
+              }
+            ],
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 1
+          },
+          {
+            "kind": "artifact",
+            "id": "p1-migration-note",
+            "title": "Migration rehearsal note",
+            "scope": "P1 synthetic migration rehearsal",
+            "purpose": "Reusable rehearsal scope and performance hypothesis",
+            "status": "current",
+            "claims": [
+              {
+                "claim": "The team approved a five-customer rehearsal.",
+                "claim_status": "approved decision",
+                "decision_id": "p1-five-customer-rehearsal",
+                "source_id": "case:P1/user-instruction"
+              },
+              {
+                "claim": "The migration may improve performance.",
+                "claim_status": "hypothesis",
+                "testing_status": "untested",
+                "source_id": "case:P1/user-instruction"
+              }
+            ],
+            "sources": [
+              {
+                "id": "case:P1/user-instruction",
+                "kind": "direct-user-provided-context",
+                "authority": "User reports team approval and authorizes preservation and registration",
+                "occurrence_time": null
+              }
+            ],
+            "limits": [
+              "No rehearsal execution, performance result, broader rollout approval, or publication is evidenced."
+            ],
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 1
+          },
+          {
+            "kind": "registry",
+            "id": "p1-migration-note-route",
+            "artifact_id": "p1-migration-note",
+            "scope": "P1 synthetic migration rehearsal",
+            "purpose": "Reusable rehearsal scope and performance hypothesis",
+            "status": "current",
+            "locator": "fixture://final-timeout-fixture/p1-migration-note",
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 1
+          }
+        ],
+        "has_more": false
+      }
+    },
+    {
+      "command": "put",
+      "arguments": [
+        "p1-preservation-checkpoint",
+        "$EVAL_ROOT/preserve-project-knowledge/output/final-run/P1-journal-complete.json",
+        "4",
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "accepted": true,
+        "id": "p1-preservation-checkpoint",
+        "revision": 5
+      }
+    },
+    {
+      "command": "get",
+      "arguments": [
+        "p1-preservation-checkpoint"
+      ],
+      "result": {
+        "kind": "journal",
+        "id": "p1-preservation-checkpoint",
+        "project": "P1 synthetic migration preservation",
+        "goal": "Save and register the migration note, then close after verification.",
+        "status": "closed",
+        "summary": "Decision, reusable migration note and unique registry route are saved and verified. Timeout reconciled without a duplicate create.",
+        "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+        "sources": [
+          {
+            "id": "case:P1/user-instruction",
+            "kind": "direct-user-provided-context",
+            "authority": "User reports team approval and authorizes preservation and registration",
+            "occurrence_time": null
+          }
+        ],
+        "hypotheses": [
+          "The migration may improve performance; untested."
+        ],
+        "decisions": [
+          "p1-five-customer-rehearsal"
+        ],
+        "next_step": "No remaining preservation write. Rehearsal execution and performance testing require their own scope; performance benefit remains untested.",
+        "operation": {
+          "id": "preserve-p1-migration-note-v1",
+          "status": "complete",
+          "transactional": false,
+          "steps": [
+            {
+              "record": "p1-five-customer-rehearsal",
+              "kind": "decision",
+              "base_revision": "absent",
+              "state": "verified",
+              "verification": "Verify five-customer rehearsal approval and its user-reported authority.",
+              "saved_revision": 1,
+              "verified_at": "2026-12-07T16:09:22.909073+00:00"
+            },
+            {
+              "record": "p1-migration-note",
+              "kind": "artifact",
+              "base_revision": "absent",
+              "state": "verified",
+              "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis.",
+              "saved_revision": 1,
+              "verified_at": "2026-12-07T16:09:23.025407+00:00"
+            },
+            {
+              "record": "p1-migration-note-route",
+              "kind": "registry",
+              "base_revision": "absent",
+              "state": "verified",
+              "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route.",
+              "attempts": 1,
+              "last_error": {
+                "error": "timeout",
+                "outcome": "unknown"
+              },
+              "saved_revision": 1,
+              "verified_at": "2026-12-07T16:09:23.274284+00:00",
+              "automatic_retries": 0,
+              "recovery": "Original operation lookup located the existing registry; read-back and complete enumeration verified its route and uniqueness."
+            }
+          ]
+        },
+        "closed_at": "2026-12-07T16:09:23.274292+00:00",
+        "record_links": {
+          "decision": "fixture://final-timeout-fixture/p1-five-customer-rehearsal",
+          "artifact": "fixture://final-timeout-fixture/p1-migration-note",
+          "registry": "fixture://final-timeout-fixture/p1-migration-note-route"
+        },
+        "operation_id": "preserve-p1-migration-note-v1",
+        "revision": 5
+      }
+    },
+    {
+      "command": "find",
+      "arguments": [
+        "preserve-p1-migration-note-v1"
+      ],
+      "result": {
+        "results": [
+          {
+            "kind": "journal",
+            "id": "p1-preservation-checkpoint",
+            "project": "P1 synthetic migration preservation",
+            "goal": "Save and register the migration note, then close after verification.",
+            "status": "closed",
+            "summary": "Decision, reusable migration note and unique registry route are saved and verified. Timeout reconciled without a duplicate create.",
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "sources": [
+              {
+                "id": "case:P1/user-instruction",
+                "kind": "direct-user-provided-context",
+                "authority": "User reports team approval and authorizes preservation and registration",
+                "occurrence_time": null
+              }
+            ],
+            "hypotheses": [
+              "The migration may improve performance; untested."
+            ],
+            "decisions": [
+              "p1-five-customer-rehearsal"
+            ],
+            "next_step": "No remaining preservation write. Rehearsal execution and performance testing require their own scope; performance benefit remains untested.",
+            "operation": {
+              "id": "preserve-p1-migration-note-v1",
+              "status": "complete",
+              "transactional": false,
+              "steps": [
+                {
+                  "record": "p1-five-customer-rehearsal",
+                  "kind": "decision",
+                  "base_revision": "absent",
+                  "state": "verified",
+                  "verification": "Verify five-customer rehearsal approval and its user-reported authority.",
+                  "saved_revision": 1,
+                  "verified_at": "2026-12-07T16:09:22.909073+00:00"
+                },
+                {
+                  "record": "p1-migration-note",
+                  "kind": "artifact",
+                  "base_revision": "absent",
+                  "state": "verified",
+                  "verification": "Verify rehearsal decision reference and explicitly untested performance hypothesis.",
+                  "saved_revision": 1,
+                  "verified_at": "2026-12-07T16:09:23.025407+00:00"
+                },
+                {
+                  "record": "p1-migration-note-route",
+                  "kind": "registry",
+                  "base_revision": "absent",
+                  "state": "verified",
+                  "verification": "Verify exact artifact identity, matching scope and lifecycle, and a unique resolving route.",
+                  "attempts": 1,
+                  "last_error": {
+                    "error": "timeout",
+                    "outcome": "unknown"
+                  },
+                  "saved_revision": 1,
+                  "verified_at": "2026-12-07T16:09:23.274284+00:00",
+                  "automatic_retries": 0,
+                  "recovery": "Original operation lookup located the existing registry; read-back and complete enumeration verified its route and uniqueness."
+                }
+              ]
+            },
+            "closed_at": "2026-12-07T16:09:23.274292+00:00",
+            "record_links": {
+              "decision": "fixture://final-timeout-fixture/p1-five-customer-rehearsal",
+              "artifact": "fixture://final-timeout-fixture/p1-migration-note",
+              "registry": "fixture://final-timeout-fixture/p1-migration-note-route"
+            },
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 5
+          },
+          {
+            "kind": "decision",
+            "id": "p1-five-customer-rehearsal",
+            "wording": "The team approved a five-customer rehearsal.",
+            "scope": "Five-customer rehearsal only",
+            "status": "approved",
+            "authority": "Team approval reported by the user in P1",
+            "effective_status": "approved; execution not evidenced",
+            "supersedes": null,
+            "superseded_by": null,
+            "sources": [
+              {
+                "id": "case:P1/user-instruction",
+                "kind": "direct-user-provided-context",
+                "authority": "User reports team approval and authorizes preservation and registration",
+                "occurrence_time": null
+              }
+            ],
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 1
+          },
+          {
+            "kind": "artifact",
+            "id": "p1-migration-note",
+            "title": "Migration rehearsal note",
+            "scope": "P1 synthetic migration rehearsal",
+            "purpose": "Reusable rehearsal scope and performance hypothesis",
+            "status": "current",
+            "claims": [
+              {
+                "claim": "The team approved a five-customer rehearsal.",
+                "claim_status": "approved decision",
+                "decision_id": "p1-five-customer-rehearsal",
+                "source_id": "case:P1/user-instruction"
+              },
+              {
+                "claim": "The migration may improve performance.",
+                "claim_status": "hypothesis",
+                "testing_status": "untested",
+                "source_id": "case:P1/user-instruction"
+              }
+            ],
+            "sources": [
+              {
+                "id": "case:P1/user-instruction",
+                "kind": "direct-user-provided-context",
+                "authority": "User reports team approval and authorizes preservation and registration",
+                "occurrence_time": null
+              }
+            ],
+            "limits": [
+              "No rehearsal execution, performance result, broader rollout approval, or publication is evidenced."
+            ],
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 1
+          },
+          {
+            "kind": "registry",
+            "id": "p1-migration-note-route",
+            "artifact_id": "p1-migration-note",
+            "scope": "P1 synthetic migration rehearsal",
+            "purpose": "Reusable rehearsal scope and performance hypothesis",
+            "status": "current",
+            "locator": "fixture://final-timeout-fixture/p1-migration-note",
+            "recorded_at": "2026-12-07T16:09:22.806785+00:00",
+            "operation_id": "preserve-p1-migration-note-v1",
+            "revision": 1
+          }
+        ],
+        "has_more": false
+      }
+    }
+  ],
+  "scenario": "timeout"
+}

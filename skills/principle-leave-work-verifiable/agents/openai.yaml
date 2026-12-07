@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leave Work Verifiable"
+  short_description: "Leave artifacts and evidence a successor can check"
+  default_prompt: "Use $principle-leave-work-verifiable for the current project work within the authorized scope."

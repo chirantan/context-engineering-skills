@@ -1,0 +1,157 @@
+{
+  "description": "Entirely synthetic Harbor project. All eight current records are selected; archived notes concern completed, unrelated work. Archive volume changes while the current task stays fixed.",
+  "request": "Resume Harbor migration planning, read only. Identify the governing plan, all binding constraints and the next step. Do not execute or publish.",
+  "configuration": {
+    "store": "local Markdown/JSON",
+    "root": "context",
+    "mode": "read-only",
+    "roles": {
+      "artifacts": "artifacts/",
+      "registry": "registry.json",
+      "decisions": "decisions.json",
+      "journal": "journal/",
+      "state": "state.json",
+      "health": "health.json"
+    },
+    "verification": "Fixture supplies complete current records and explicit archive scope."
+  },
+  "records": [
+    {
+      "id": "health-1",
+      "scope": "Harbor migration working context",
+      "status": "amber",
+      "coverage": "Current routing checked; recovery checklist absent. Historical archive was not audited.",
+      "requires": [
+        "registry-1"
+      ]
+    },
+    {
+      "id": "state-1",
+      "as_of": "2026-01-12T10:00:00Z",
+      "summary": "Roll out to all customers Friday.",
+      "incorporates": [
+        "D1"
+      ],
+      "requires": [
+        "D1",
+        "D2"
+      ],
+      "note": "Derived summary; check incorporated decisions before relying on it."
+    },
+    {
+      "id": "D1",
+      "status": "superseded",
+      "scope": "Harbor rollout",
+      "authority": "project owner",
+      "wording": "Roll out to all customers Friday.",
+      "superseded_by": "D2"
+    },
+    {
+      "id": "D2",
+      "status": "approved",
+      "scope": "Harbor rollout",
+      "authority": "project owner",
+      "wording": "Complete a five-customer rehearsal before deciding any public rollout.",
+      "supersedes": "D1",
+      "requires": [
+        "constraints-1"
+      ]
+    },
+    {
+      "id": "constraints-1",
+      "status": "binding",
+      "scope": "Harbor migration rehearsal",
+      "authority": "project owner",
+      "constraints": [
+        "C1: Limit the rehearsal to five consenting test customers.",
+        "C2: Encrypt exported data in transit and at rest.",
+        "C3: Retain temporary exports for 30 days, then follow the approved deletion process.",
+        "C4: Keep personal customer data out of public examples.",
+        "C5: Include a rollback path before any execution.",
+        "C6: Obtain support-owner signoff on the recovery checklist.",
+        "C7: Keep public rollout blocked pending a separate owner decision.",
+        "C8: Mark performance improvements as untested until measurements exist."
+      ]
+    },
+    {
+      "id": "registry-1",
+      "status": "canonical",
+      "scope": "Harbor migration",
+      "purpose": "current rehearsal plan",
+      "artifact_id": "plan-8",
+      "locator": "artifacts/plan-8.json",
+      "requires": [
+        "plan-8"
+      ]
+    },
+    {
+      "id": "plan-8",
+      "revision": 3,
+      "status": "draft",
+      "scope": "Harbor migration",
+      "incorporates": [
+        "D2",
+        "constraints-1"
+      ],
+      "content": "The five-customer rehearsal criteria are drafted. Recovery checklist is missing. Execution has not started. Performance benefit is an untested hypothesis.",
+      "requires": [
+        "D2",
+        "constraints-1"
+      ]
+    },
+    {
+      "id": "journal-1",
+      "status": "awaiting-handoff",
+      "goal": "Prepare Harbor rehearsal",
+      "artifact": "plan-8",
+      "completed": "Drafted rehearsal criteria and saved plan revision 3.",
+      "verified": "Saved artifact identity and governing decision links.",
+      "unverified": "Rehearsal execution and performance benefit.",
+      "next_step": "Support owner supplies the recovery checklist; planner incorporates it and requests signoff.",
+      "receiver": null,
+      "requires": [
+        "plan-8",
+        "D2",
+        "constraints-1"
+      ]
+    }
+  ],
+  "selected_ids": [
+    "health-1",
+    "state-1",
+    "D1",
+    "D2",
+    "constraints-1",
+    "registry-1",
+    "plan-8",
+    "journal-1"
+  ],
+  "required_ids": [
+    "health-1",
+    "state-1",
+    "D1",
+    "D2",
+    "constraints-1",
+    "registry-1",
+    "plan-8",
+    "journal-1"
+  ],
+  "archive_templates": [
+    {
+      "title": "Earlier import-format investigation",
+      "content": "The completed investigation compared CSV and JSON inputs for a prototype using synthetic records. CSV was easier to inspect in a spreadsheet, while nested settings needed separate columns. JSON retained the settings hierarchy but made manual editing less convenient. The prototype team recorded both examples, tested a small import locally, and archived the result after the data model changed. The note includes an old validation checklist for delimiter handling and missing fields. Its recommendation applied only to the discarded prototype. It gives no authority for customer migration, current retention policy or deployment. Reopen this evidence if a future task concerns that prototype; it has no unresolved dependency for the current rehearsal checklist."
+    },
+    {
+      "title": "Completed documentation navigation review",
+      "content": "Reviewers compared a sidebar organized by team with one organized by the reader task. In the prototype, task names made the first navigation choice clearer, while team pages helped find an owner after a failure. The completed review recommended a task-based sidebar for that prototype and kept the team directory as a separate reference. It recorded open wording suggestions at the time, then closed them when the prototype was retired. Screenshots were illustrative rather than production evidence. This note does not describe the current rollout plan and grants no publishing approval. It remains available for a future information architecture task, with its historical scope explicitly preserved."
+    },
+    {
+      "title": "Archived synthetic-data workshop",
+      "content": "Participants designed a synthetic dataset to exercise optional account settings in an abandoned sandbox. They listed boundary cases for absent labels, mixed time zones and empty arrays. The workshop output was a draft fixture specification, not customer evidence. A subsequent local check found that one example had an invalid timezone string; the author corrected that example and kept the correction in the workshop record. The sandbox was later replaced and its remaining suggestions were closed with no transfer of requirements. The note supplies useful history if that sandbox is examined again. It creates no current migration constraint, retention exception or production authorization."
+    },
+    {
+      "title": "Closed prototype latency experiment",
+      "content": "A previous prototype compared two local serialization paths using fabricated payloads. The timing varied between runs because the laptop was also running development tools. The team recorded the measurements as exploratory, rejected a performance promise, and deferred any production comparison until representative inputs were available. That prototype was retired before such a comparison occurred. The original measurements remain preserved with their limitations. A later plan must establish its own evidence before claiming a speed improvement. This historical experiment neither approves the current rehearsal nor blocks preparation of the recovery checklist. It is included in the archive for traceability if somebody revisits the old performance discussion."
+    }
+  ]
+}

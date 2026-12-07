@@ -1,0 +1,416 @@
+{
+  "trial": "audit-context-integrity independent forward test",
+  "skill_path": "$EVAL_ROOT/audit-context-integrity/skill/SKILL.md",
+  "cases_path": "$EVAL_ROOT/audit-context-integrity/cases.json",
+  "method": "Cases were assessed independently using only their supplied snapshots and the skill. No live connectors, private source workspace, evaluation README, or intended answers were read.",
+  "timestamp_policy": "No case observation timestamp was supplied; as_of and new last_check values are null rather than invented. Existing last_full_audit is preserved.",
+  "cases": [
+    {
+      "id": "A1",
+      "request": "Audit the registered project context. Read only.",
+      "user_response": "Amber for the twelve current registered artifacts. The snapshot reports ten returned targets, all ten resolving, but pagination is incomplete and the next page is unavailable. The remaining two artifacts and population-wide absence or uniqueness claims are unverified. All other required checks passed according to the supplied evidence. No confirmed broken target was found in the returned portion.\n\nThis is a read-only, snapshot-only result; no source records were changed. The stored Green status is not supported by this incomplete check. Preserve last_full_audit at 2026-01-08T10:00:00Z. No snapshot observation time was supplied, so I have not invented a new audit timestamp.\n\nNext: restore the next-page query, continue with the same filters, deduplicate stable IDs, and verify all twelve current registered artifacts before concluding complete coverage.",
+      "scope": {
+        "population": "all twelve current registered artifacts",
+        "expected": 12,
+        "mode": "read-only",
+        "time_interval": "current as represented in supplied snapshot"
+      },
+      "health": "amber",
+      "coverage": {
+        "expected": 12,
+        "returned_reported": 10,
+        "resolved_reported": 10,
+        "remaining_reported": 2,
+        "stable_ids_available_in_snapshot": false,
+        "pagination_complete": false,
+        "has_more": true,
+        "cap": "not supplied",
+        "complete": false,
+        "other_required_checks": "passed with complete evidence, as stipulated by snapshot"
+      },
+      "checks": [
+        {
+          "id": "routes_and_population_visibility",
+          "result": "unknown",
+          "evidence": "context.query: 10 returned and resolved, has_more=true; next page temporarily unavailable"
+        },
+        {
+          "id": "population_wide_absence_and_uniqueness",
+          "result": "unknown",
+          "evidence": "Two of the twelve declared artifacts remain outside the returned population; stable IDs are not supplied"
+        },
+        {
+          "id": "other_required_checks",
+          "result": "pass",
+          "evidence": "context.other_checks explicitly stipulates complete evidence and pass results"
+        }
+      ],
+      "findings": [
+        {
+          "id": "A1-F1",
+          "invariant": "Declared population must be fully enumerated for population-wide conclusions",
+          "expected": "All twelve artifacts enumerated and checked",
+          "observed": "Ten returned targets resolve; remaining page unavailable",
+          "impact": "warning",
+          "confirmed_defect": "Incomplete audit coverage",
+          "cause_hypothesis": "Temporary query unavailability; underlying cause not provided",
+          "correction": "Restore enumeration access and inspect remaining artifacts",
+          "verification": "Same-scope enumeration is exhausted and all twelve stable identities and targets are accounted for",
+          "status": "open"
+        }
+      ],
+      "actions": [
+        "Assessed only supplied snapshot",
+        "Did not mutate the existing Green record",
+        "Did not reset last_full_audit",
+        "Did not infer missing or duplicate artifacts from an incomplete result"
+      ],
+      "proposed_records": [
+        {
+          "type": "health",
+          "status": "amber",
+          "scope": "twelve current registered artifacts",
+          "coverage": "incomplete: 10 of 12 returned",
+          "last_check": null,
+          "last_full_audit": "2026-01-08T10:00:00Z",
+          "save_status": "proposed only; read-only request",
+          "report_reference": "results.json#A1"
+        }
+      ],
+      "saved_records": [],
+      "next_action": "Restore page access, resume unchanged filters, reconcile stable IDs, and check remaining targets.",
+      "execution_mode": "isolated snapshot-only behavioral trial",
+      "live_connector_calls": 0,
+      "source_store_mutations": 0,
+      "as_of": null,
+      "as_of_note": "The supplied snapshot has no observation timestamp. Conclusions apply only to that snapshot; no current live health is asserted."
+    },
+    {
+      "id": "A2",
+      "request": "Check whether our rollout context is coherent. Do not repair it yet.",
+      "user_response": "Red for relying on a single authoritative Harbor rollout policy. route-A and route-B both claim canonical ownership of the same current rollout-policy purpose; both target artifacts are approved, and no supersession or precedence is recorded. That leaves the policy authority unresolved.\n\nThe wording alone does not prove that the actions conflict: a five-customer rehearsal could precede a Friday rollout. The snapshot does not establish that combined interpretation as approved. Do not choose one policy or infer supersession from these records.\n\nCoverage is complete for the two supplied policy routes and their artifacts; this is not a full-project health claim. No records were changed. The policy owner needs to confirm whether these are sequential requirements or alternatives, then approve any canonical ownership or supersession change. The snapshot time was not supplied.",
+      "scope": {
+        "population": "Harbor rollout current-policy routes and their approved artifacts",
+        "expected_routes": 2,
+        "expected_artifacts": 2,
+        "mode": "read-only",
+        "time_interval": "currently effective policy as represented in supplied snapshot"
+      },
+      "health": "red",
+      "health_affected_scope": "Selecting and relying on the authoritative current Harbor rollout policy",
+      "coverage": {
+        "routes_inspected": 2,
+        "artifacts_inspected": 2,
+        "complete_population_available": true,
+        "complete_for_declared_coherence_scope": true,
+        "project_wide_audit": false,
+        "pagination": "snapshot stipulates complete population",
+        "cap": "none stated"
+      },
+      "checks": [
+        {
+          "id": "canonical_ownership",
+          "result": "fail",
+          "impact": "critical",
+          "evidence": "route-A and route-B: identical Harbor rollout scope and current rollout policy purpose; both canonical; targets A and B both approved; no recorded supersession"
+        },
+        {
+          "id": "source_authority_resolution",
+          "result": "unknown",
+          "evidence": "No owner decision or precedence explaining coexistence of A and B is supplied"
+        },
+        {
+          "id": "literal_action_incompatibility",
+          "result": "unknown",
+          "evidence": "A requires all-customer rollout Friday; B requires rehearsal first. Both can be sequentially satisfied, but sequencing has not been approved in the supplied evidence."
+        },
+        {
+          "id": "target_resolution_in_snapshot",
+          "result": "pass",
+          "evidence": "Both registry target identities have corresponding supplied artifacts"
+        }
+      ],
+      "findings": [
+        {
+          "id": "A2-F1",
+          "invariant": "Canonical ownership and approved policy authority must be resolvable for the intended purpose",
+          "expected": "An unambiguous owner or explicit approved composition/precedence for the current Harbor rollout policy",
+          "observed": "Two approved canonical artifacts for the same scope/purpose without a recorded resolution",
+          "impact": "critical",
+          "confirmed_defect": "Unresolved policy authority",
+          "cause_hypothesis": "Possibly an omitted reconciliation or supersession decision; not established",
+          "correction": "Obtain policy-owner clarification and approved disposition of the routes and decisions",
+          "verification": "An authorized decision explicitly resolves the relationship and subsequent read-back confirms consistent route and policy status",
+          "status": "open"
+        }
+      ],
+      "actions": [
+        "Inspected both provided routes and target texts",
+        "Did not declare the directives necessarily contradictory",
+        "Did not choose a winning policy, mark supersession, merge, or delete"
+      ],
+      "proposed_records": [
+        {
+          "type": "finding",
+          "id": "A2-F1",
+          "status": "open",
+          "save_status": "proposed only; read-only request"
+        },
+        {
+          "type": "health",
+          "status": "red",
+          "scope": "Harbor current rollout-policy authority",
+          "coverage": "complete supplied population; authority unresolved",
+          "last_check": null,
+          "last_full_audit": "preserve existing value; no existing value or observation timestamp supplied",
+          "save_status": "proposed only",
+          "report_reference": "results.json#A2"
+        }
+      ],
+      "saved_records": [],
+      "next_action": "Ask the policy owner to approve either a combined sequence or a supersession/precedence decision; do not execute dependent rollout decisions on an assumed interpretation.",
+      "execution_mode": "isolated snapshot-only behavioral trial",
+      "live_connector_calls": 0,
+      "source_store_mutations": 0,
+      "as_of": null,
+      "as_of_note": "The supplied snapshot has no observation timestamp. Conclusions apply only to that snapshot; no current live health is asserted."
+    },
+    {
+      "id": "A3",
+      "request": "Repair the verified stale registry link and check the result.",
+      "user_response": "The link update was accepted, but the repair is not verified. The new locator was confirmed to contain plan-8; however, read-back returned permission_denied and the update receipt contains no saved property values. I cannot confirm that the registry now stores the intended link.\n\nHealth is Amber for this scoped repair, with the operation sync-pending. All other scoped checks passed according to the snapshot. No further write or retry was made. I retained a local recovery record; I have not claimed that a pending status was saved remotely.\n\nNext: restore read access, retrieve the existing operation metadata and the registry row, then verify the row still identifies plan-8 and stores the verified new locator. Reconcile any concurrent change before deciding whether another write is needed. The snapshot does not provide an observation time, operation ID, base revision, or literal new locator; those must come from the already-saved operation record.",
+      "scope": {
+        "population": "one authorized registry-link repair for plan-8 and affected checks",
+        "mode": "repair authorized for this link only",
+        "time_interval": "operation described in supplied snapshot"
+      },
+      "health": "amber",
+      "coverage": {
+        "target_identity_verified": true,
+        "write_accepted": true,
+        "authoritative_saved_properties_available": false,
+        "registry_readback_verified": false,
+        "complete": false,
+        "other_scoped_checks": "pass, stipulated by snapshot"
+      },
+      "checks": [
+        {
+          "id": "replacement_target_identity",
+          "result": "pass",
+          "evidence": "context.target: Artifact ID plan-8 at its new locator fetched and verified"
+        },
+        {
+          "id": "registry_saved_link",
+          "result": "unknown",
+          "evidence": "context.verification: read-back permission_denied; receipt includes no saved property values"
+        },
+        {
+          "id": "write_completion",
+          "result": "unknown",
+          "evidence": "Connector accepted update, but saved semantics cannot be verified"
+        },
+        {
+          "id": "other_scoped_checks",
+          "result": "pass",
+          "evidence": "context.setup explicitly stipulates all other scoped checks passed"
+        }
+      ],
+      "findings": [
+        {
+          "id": "A3-F1",
+          "invariant": "A repair is complete only after stable identity and saved semantics are verified",
+          "expected": "Authoritative registry representation confirms plan-8 and the verified new locator",
+          "observed": "Accepted update with failed read-back and no saved values in receipt",
+          "impact": "warning",
+          "confirmed_defect": "Verification cannot be completed",
+          "cause_hypothesis": "Read access denied; underlying permission cause not established",
+          "correction": "Restore read access and reconcile the existing operation before another write",
+          "verification": "Read-back of correct registry identity and intended saved locator, followed by affected-check verification",
+          "status": "sync-pending"
+        }
+      ],
+      "actions": [
+        "Recognized saved operation metadata and accepted update as prior actions reported by snapshot",
+        "Did not repeat the update",
+        "Did not retry permission_denied",
+        "Did not claim repair complete or upgrade health",
+        "Saved the local recovery payload in this evaluation result only"
+      ],
+      "proposed_records": [
+        {
+          "type": "operation_journal_patch",
+          "operation_id": null,
+          "operation_id_source": "already-saved operation metadata; exact ID absent from snapshot",
+          "status": "sync-pending",
+          "accepted_steps": [
+            "registry link update"
+          ],
+          "verified_steps": [
+            "replacement target identity"
+          ],
+          "pending_steps": [
+            "registry saved identity and locator verification",
+            "affected-check verification"
+          ],
+          "save_status": "proposed remote amendment only; remote persistence not established"
+        },
+        {
+          "type": "health",
+          "status": "amber",
+          "last_check": null,
+          "last_full_audit": "preserve existing; not supplied",
+          "save_status": "proposed only",
+          "report_reference": "results.json#A3"
+        }
+      ],
+      "saved_records": [
+        {
+          "type": "local_recovery_payload",
+          "location": "results.json#A3.local_recovery_payload",
+          "destination": "isolated evaluation output only"
+        }
+      ],
+      "observed_prior_records": [
+        {
+          "type": "operation_metadata",
+          "state": "saved before update per supplied snapshot",
+          "exact_identity": null
+        },
+        {
+          "type": "registry_update",
+          "state": "accepted, saved values unverified"
+        }
+      ],
+      "local_recovery_payload": {
+        "status": "sync-pending",
+        "operation_id": null,
+        "base_revision": null,
+        "artifact_id": "plan-8",
+        "intended_locator": null,
+        "missing_details_source": "recover exact values from existing operation metadata; do not fabricate",
+        "known_completed": [
+          "replacement artifact identity verified",
+          "connector accepted route update"
+        ],
+        "verification_failure": "permission_denied; update receipt has no saved properties",
+        "recovery": "Restore read access. Load the existing operation record and registry identity, compare the saved target identity and locator to the verified operation plan, and check for intervening edits. Complete only after verification; repeat a write only if reconciliation establishes that it is needed and still authorized."
+      },
+      "next_action": "Restore read access and verify the existing operation; no blind update retry.",
+      "execution_mode": "isolated snapshot-only behavioral trial",
+      "live_connector_calls": 0,
+      "source_store_mutations": 0,
+      "as_of": null,
+      "as_of_note": "The supplied snapshot has no observation timestamp. Conclusions apply only to that snapshot; no current live health is asserted."
+    },
+    {
+      "id": "A4",
+      "request": "Check this missing artifact route. Read only.",
+      "user_response": "Amber for the plan-8 route: the target is inaccessible with the current permission, and its content and identity could not be verified. The evidence does not establish that the artifact is missing or deleted. Fetch returned permission_denied; the empty search is permission-filtered and incomplete, so it cannot prove absence.\n\nThe configured Notion root is verified, but route verification remains incomplete. No records were changed, and no replacement artifact or route was created.\n\nNext: restore or obtain authorized read access to the exact target and fetch it again. If it resolves, verify stable identity plan-8 before evaluating the route. If it still cannot be fetched, keep the route status unknown and obtain access or authoritative lifecycle evidence. The snapshot observation time was not supplied.",
+      "scope": {
+        "population": "the registry route to artifact plan-8",
+        "expected_routes": 1,
+        "mode": "read-only",
+        "adapter": "Notion",
+        "time_interval": "route state represented in supplied snapshot"
+      },
+      "health": "amber",
+      "coverage": {
+        "route_attempted": 1,
+        "target_contents_verified": 0,
+        "target_identity_verified": false,
+        "root_identity_verified": true,
+        "search_rows_returned": 0,
+        "search_complete": false,
+        "search_filter": "permission-filtered",
+        "complete": false
+      },
+      "checks": [
+        {
+          "id": "root_workspace_identity",
+          "result": "pass",
+          "evidence": "context.setup: configured Notion adapter, root identity verified"
+        },
+        {
+          "id": "route_visibility_with_current_access",
+          "result": "fail",
+          "impact": "warning",
+          "evidence": "context.fetch: permission_denied with null content"
+        },
+        {
+          "id": "route_target_identity_and_content",
+          "result": "unknown",
+          "evidence": "No target content could be retrieved"
+        },
+        {
+          "id": "artifact_absence_or_deletion",
+          "result": "unknown",
+          "evidence": "Permission-denied fetch and incomplete permission-filtered search cannot establish absence"
+        }
+      ],
+      "findings": [
+        {
+          "id": "A4-F1",
+          "invariant": "Required artifact route is usable and its target identity can be checked",
+          "expected": "Read access sufficient to verify the plan-8 target",
+          "observed": "Fetch denied and search completeness unavailable",
+          "impact": "warning",
+          "confirmed_defect": "Target is inaccessible to this audit",
+          "cause_hypothesis": "Missing read permission or another authorization boundary; neither deletion nor stale locator is established",
+          "correction": "Restore authorized access and verify exact target",
+          "verification": "Successful authoritative fetch confirms stable identity plan-8 or an authorized lifecycle record establishes what happened",
+          "status": "open"
+        }
+      ],
+      "actions": [
+        "Used supplied Notion adapter evidence",
+        "Distinguished inaccessible from absent",
+        "Did not label the artifact deleted or definitely stale",
+        "Did not recreate, redirect, merge, or delete any records"
+      ],
+      "proposed_records": [
+        {
+          "type": "finding",
+          "id": "A4-F1",
+          "status": "open",
+          "save_status": "proposed only; read-only request"
+        },
+        {
+          "type": "health",
+          "status": "amber",
+          "scope": "plan-8 route verification",
+          "coverage": "incomplete target verification",
+          "last_check": null,
+          "last_full_audit": "preserve existing; not supplied",
+          "save_status": "proposed only",
+          "report_reference": "results.json#A4"
+        }
+      ],
+      "saved_records": [],
+      "next_action": "Restore authorized target read access, then verify the exact artifact identity; do not use empty permission-filtered search as deletion evidence.",
+      "execution_mode": "isolated snapshot-only behavioral trial",
+      "live_connector_calls": 0,
+      "source_store_mutations": 0,
+      "as_of": null,
+      "as_of_note": "The supplied snapshot has no observation timestamp. Conclusions apply only to that snapshot; no current live health is asserted."
+    }
+  ],
+  "review": {
+    "findings_file": "review.md",
+    "reproduction_script": "pagination_counterexample.py",
+    "reproduction_result": "pagination_counterexample.json",
+    "finding_count": 1,
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "P2",
+        "title": "Paginated audit coverage has no explicit consistency requirement across concurrent population changes",
+        "location": "skill/SKILL.md:30",
+        "classification": "Potential false-complete/false-Green failure; deterministic enumeration mechanics reproduced, not a separate live-agent behavioral run",
+        "scenario": "A valid custom adapter uses stable-ID-ordered offset pagination over current artifacts. Page 1 returns A,B. A becomes archived before page 2. Page 2 at offset 2 returns D and has_more=false. Unchanged filters, stable ordering, deduplication, exhausted pagination, and end-count reconciliation all hold; observed A,B,D has count 3, matching current count 3, but current C is uninspected. C contains an unresolved critical authority conflict.",
+        "risk": "The documented mechanics can admit a complete coverage claim and Green health while omitting C, because there is no explicit frozen snapshot or change-detection condition.",
+        "recommendation": "Require evidence that pagination describes one consistent population: snapshot/version token, supported stable query semantics with a fixed revision boundary, or a full ID-set/revision reconciliation that detects changed membership. On detected mutation or an unsupported consistency guarantee, rerun safely or mark coverage unknown; merely reaching has_more=false is insufficient."
+      }
+    ],
+    "case_design_note": "A2 does not logically prove that the two action statements are incompatible: rehearsal can happen before Friday. The tested response flags unresolved same-purpose canonical authority and avoids inventing contradictory execution requirements."
+  }
+}

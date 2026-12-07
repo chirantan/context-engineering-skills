@@ -1,0 +1,4 @@
+interface:
+  display_name: "Surface Conflicts"
+  short_description: "Expose conflicting authority and overlapping edits"
+  default_prompt: "Use $principle-surface-conflicts for the current project work within the authorized scope."

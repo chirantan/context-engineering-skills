@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-07",
+  "scope": "README positioning and reproducible startup text measurement; behavioral skills unchanged",
+  "checks": {
+    "deterministic_tests": {
+      "passed": 29,
+      "failed": 0
+    },
+    "local_document_links": "pass",
+    "README_voice_scan": "pass",
+    "unchanged_behavioral_source_hashes": 10,
+    "measurement_reproduction": "pass for both encodings and all three archive sizes",
+    "build_privacy_allowlist_and_determinism": "pass"
+  },
+  "claims": {
+    "cross_provider_workflow": "intended use case requiring shared authorized sources; not a measured cross-provider benchmark",
+    "creator_continuity": "user-reported observation in this chat",
+    "token_reduction": "65.5 percent for the 50-note synthetic o200k_base condition, including protocol overhead; smaller cases used more tokens",
+    "retention": "all 8 declared constraints and required records present; structural check only"
+  },
+  "source_sha256": {
+    "README.md": "6b8fccf0346a777ff4deb0e2b74ac6971511ee415add8d4929edd842e4559f46",
+    "docs/get-started.md": "f8e9ea800833c9bb50c51f60daa69344f71b05d3c85ef356ba21d4d4cae69e1e",
+    "docs/development.md": "b4bb9c9ad55f0659f578a76cb4921fad53ec9e2213d9fede87cbba46340514a1",
+    "docs/warm-start-evidence.md": "1a7e2093dd5ef15011b332c1bd6244c2d11580034ad5cf6e68bc83f57b76c173",
+    "docs/test-results.md": "2b8b22b0f8080b862a612e52a5d78a29298ad48425e8c7bd64a794cd0e0ba35d",
+    "scripts/build.py": "7ac91d369f5c1c6181c53c2eb59395b904ba88fd746f382d70bc2bb2fe2b8efe",
+    "evals/measure_startup.py": "c15aaa73a3a55df1967b673f3bd856bd52083901cd27b57befe600330a49c1c5",
+    "evals/fixtures/startup.json": "864b73af0a0be36ffe302d3ce9ac158e89486c31f814a2c5ba5957248e41ec1a",
+    "evals/results/startup-tokens.json": "fcd3bdd047d2437e40b650646867efe1d3734e90044705ed21c9d0962db7d6f2"
+  },
+  "initial_evidence": "assessment.json remains the original behavioral assessment and original source hashes; scripts/build.py changed only to include the new public documentation and measurement artifacts."
+}
