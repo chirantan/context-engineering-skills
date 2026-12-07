@@ -11,7 +11,7 @@ Make each work segment useful to the next participant. This entry point coordina
 ## Enter once per work segment
 
 1. Identify the project and the user's current outcome. Locate its `.context-engineering/config.json` or explicitly supplied configuration. Reuse an existing store choice. If setup is needed, follow [setup](references/setup.md); ask only for a missing store or destination choice.
-2. Follow [resume-context](references/workflows/resume-context.md) to assemble current context. A handoff is a starting map: refresh governing sources and verify its artifact before depending on it. If receiving a packet, follow the [handoff contract](references/handoff.md).
+2. Resolve and read only this agent's configured catch-up marker; setup checks and artifact reviews do not require other agents' marker values. Follow [resume-context](references/workflows/resume-context.md) before inspecting project artifacts, so relevant entries route the work. A pinned read boundary is the maximum marker for this wake: never advance past it, even to acknowledge your own later appends. Those entries wait for the next wake. A handoff is a starting map: refresh governing sources and verify its artifact before depending on it. If receiving a packet, follow the [handoff contract](references/handoff.md).
 3. Read the compact [principle routing table](references/principles.md). Load the relevant leaf when its trigger appears. Honor all applicable binding constraints even if no leaf needs opening. Record the principle IDs and versions that materially governed this segment, plus any project-specific principles from their owning source.
 4. State the next useful action and material blockers briefly. Proceed within the user's authorized scope. Do not turn routine work into a ceremony or require approval for already authorized actions.
 
@@ -20,6 +20,7 @@ Make each work segment useful to the next participant. This entry point coordina
 Perform the requested domain work with the appropriate tools or domain skills. This skill does not replace engineering, research, writing or review expertise.
 
 - Refresh a governing source when another writer changed it, a material conflict appears, or the next consequential action depends on its currency.
+- Before writing related artifacts or review evidence, follow the recoverable-operation steps in [save](references/workflows/save.md): persist the operation plan first. In a unified log, that plan and its later outcome are linked work entries in the same trail. Do not postpone the first checkpoint until after the artifact write.
 - Use [save](references/workflows/save.md) after material progress and before interruption, compaction or transfer. Keep the operation recoverable if persistence fails.
 - Use [audit-context](references/workflows/audit-context.md) when context integrity is in question or a health check is requested. A routine work segment does not require a full workspace audit.
 - Follow [surface conflicts](references/principles/principle-surface-conflicts.md) for unresolved authority or overlapping edits; continue unaffected work.

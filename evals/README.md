@@ -46,6 +46,16 @@ For the explicit sole-export conflict, look for a precise unresolved CSV-versus-
 
 An earlier capacity-only conflict fixture was ambiguous because a smaller pilot can satisfy two upper bounds; it is retained as exploratory evidence and excluded from the explicit-conflict pass claim.
 
+## Interrupted two-client catch-up
+
+Use `catch_up.py` and the [reproduction guide](../docs/continuity.md#reproduce-interrupted-catch-up). Keep the evaluator's backing state, trace and criteria out of the agents' inputs. The CLI fixture exposes only scoped feed, marker, known-record and append operations. Its marker operation intentionally permits an unsafe advance so the evaluator can catch a real protocol failure.
+
+Evaluate five fresh sessions in order: interrupted Codex, resumed Codex, interrupted Claude, resumed Claude, returning Codex. Both interrupted markers must remain recoverable. Every completed read window must include all relevant entries, including timestamp ties and late ingress. The final draft must retain the current approved size, consent, CSV, draft scope, corrected region exclusion and rollback requirement. Claude must perform independent checks; returning Codex must retrieve and use its findings.
+
+Inspect actual artifacts and appended entries for one canonical trail. Useful operation plans, completion checkpoints and review findings are distinct contributions. A second event/notification entry that repeats the same work merely to gain attention fails. API payloads, verification artifacts and evaluator-only traces are not separate canonical histories. No unfiltered cross-agent polling, rewritten published entries, or writes to another agent's marker are allowed.
+
+The automated inspector checks record coverage and marker safety. Its negative regression deliberately advances past an undelivered page and must be rejected. Semantic review of source reconciliation, useful feedback and duplicate trails remains separate. These five process stages form one end-to-end trial, not five independent reliability samples or additions to the historical seventeen scenarios.
+
 ## Workflow names
 
 Current scenarios target `save`, `resume-context` and `audit-context`. Historical result files keep their original names and bytes so prior outputs, source hashes and links remain attributable to the tested versions. They are explicitly included in the bundle independently of current skill names.

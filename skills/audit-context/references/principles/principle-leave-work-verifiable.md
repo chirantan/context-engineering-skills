@@ -1,6 +1,6 @@
 # Leave Work Verifiable
 
-Principle version: 1.0.0.
+Principle version: 1.0.1. This revision requires an exact-source recheck before publishing a missing-evidence or mismatch finding.
 
 A successor needs the work, the evidence and the unfinished step. A confident recap alone cannot establish what happened.
 
@@ -15,6 +15,7 @@ Finishing a meaningful segment, preserving progress, handing off, or independent
 3. Verify saved meaning and relationships, including the registry route. Keep partial persistence recoverable under the same operation ID.
 4. A handoff is prepared until a real receiving record exists. Record acceptance only from the receiver's observed acknowledgement tied to the exact packet revision.
 5. A reviewer opens the artifact and checks the relevant result independently. Agreement with the sender's prose is not verification. If the evidence cannot be reproduced, state the limitation.
+6. Before reporting a missing field, missing evidence or mismatched file, re-open the exact locator and test that claim against its current contents. Record the locator, revision/hash and checked field or excerpt. Keep each result bound to its source; neighboring tool responses or remembered content cannot establish absence. Apply the same check before acting on another reviewer's finding.
 
 ## Example
 

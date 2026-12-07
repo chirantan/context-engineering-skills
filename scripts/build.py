@@ -19,7 +19,7 @@ PUBLIC_FILES = (
     "docs/ci/validate.yml", "docs/try-it.md",
     "scripts/build.py", "scripts/configure.py", "scripts/handoff.py", "tests/test_handoff.py",
     "docs/clients/codex.md", "docs/clients/claude.md", "docs/continuity.md", "docs/usage-evidence.md",
-    "evals/continuity.py", "tests/test_package.py", "tests/test_fixture.py",
+    "evals/continuity.py", "evals/catch_up.py", "tests/test_package.py", "tests/test_fixture.py",
     "evals/README.md", "evals/cases.json", "evals/fixture_store.py",
     "docs/quality.md", "docs/source-audit.md", "docs/test-results.md",
     "docs/get-started.md", "docs/development.md", "docs/warm-start-evidence.md",
@@ -32,7 +32,9 @@ PUBLIC_RESULTS = tuple(f"evals/results/{name}{suffix}.json" for name in BASELINE
     "evals/results/preserve-final-store.json", "evals/results/resume-script-regression.json",
     "evals/results/startup-tokens.json", "evals/results/startup-tokens-before-rename.json", "evals/results/readme-verification.json",
     "evals/results/startup-tokens-before-unified-log.json",
+    "evals/results/startup-tokens-before-catch-up.json",
     "evals/results/continuity-extension.json", "evals/results/continuity-failures.json",
+    "evals/results/interrupted-catch-up.json",
 )
 DISPLAY = {
     "project-work": ("Project Work", "Keep ongoing work coherent across agents and tools"),

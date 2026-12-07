@@ -2,7 +2,7 @@
 
 **Let your next agent pick up where the last one left off.**
 
-Development preview for hands-on testing in Codex and Claude Code. Cross-provider validation is still in progress.
+Development preview for hands-on testing in Codex and Claude Code. Local interrupted catch-up is tested across both clients; live-store validation remains open.
 
 You work through a plan with Claude, then move to Codex to build it. The next chat needs the decision behind the plan and an accurate account of what has been done. Otherwise, you become the person carrying context between tools.
 
@@ -49,9 +49,9 @@ A useful start means the agent can explain the current goal, identify the govern
 
 `resume-context` starts with a compact set of relevant sources. It follows references when there is a gap or conflict, while older history stays available for questions that need it. Binding constraints stay in the working context even when a retrieval budget is tight.
 
-We measured the text involved in a reproducible synthetic example. With **50 archived notes**, replaying all records used **9,249 tokens**. Loading the current records plus the resume instructions, record model, local adapter and configuration used **4,931 tokens** with `o200k_base`: **46.7% fewer in that example**. All eight explicit constraints remained present. This measures the resume path; the project-work router, selected principles and handoff processing add task-dependent overhead.
+We measured the text involved in a reproducible synthetic example. With **50 archived notes**, replaying all records used **9,249 tokens**. Loading the current records plus the resume instructions, record model, local adapter and configuration used **5,014 tokens** with `o200k_base`: **45.8% fewer in that example**. All eight explicit constraints remained present. This measures the resume path; the project-work router, selected principles and handoff processing add task-dependent overhead.
 
-The overhead matters. With zero archived notes, the same comparison was **829 versus 4,931 tokens**. This supports a narrower claim: selective loading can keep irrelevant history out of startup as a project grows. It does not establish optimal token use, lower API bills or better answers. The experiment uses fixed routes; it does not test an agent's retrieval choices. [Inspect the method, full results and reproduction steps](docs/warm-start-evidence.md).
+The overhead matters. With zero archived notes, the same comparison was **829 versus 5,014 tokens**. This supports a narrower claim: selective loading can keep irrelevant history out of startup as a project grows. It does not establish optimal token use, lower API bills or better answers. The experiment uses fixed routes; it does not test an agent's retrieval choices. [Inspect the method, full results and reproduction steps](docs/warm-start-evidence.md).
 
 ## Why I built this
 
@@ -107,10 +107,10 @@ The shared-store pattern already appears in the author's work. The packaged rout
 
 ## What has been checked
 
-The current helpers and package pass **50 automated tests**. The earlier three-workflow baseline passed **17 behavioral scenarios** exercised by three independent agents. Executed fault trials covered a save that succeeded despite a timeout and an edit that encountered a newer owner constraint. Other scenarios covered stale summaries, missing context and conflicting authority.
+The current helpers and package pass **58 automated tests**. The earlier three-workflow baseline passed **17 behavioral scenarios** exercised by three independent agents. Executed fault trials covered a save that succeeded despite a timeout and an edit that encountered a newer owner constraint. Other scenarios covered stale summaries, missing context and conflicting authority.
 
-The [test report](docs/test-results.md) distinguishes actual fixture writes from simulated context exercises. The [source audit](docs/source-audit.md) records the source system's remaining limits. The live Codex sender and fresh Codex receiver control passed, including a changed decision between sessions. Two independent failure trials preserved blocked outcomes and recovery steps. The Claude receiver stopped at expired local authentication before performing project work, so the cross-provider gate remains pending. Production reliability and token savings still need direct measurement.
+The [test report](docs/test-results.md) distinguishes actual fixture writes from simulated context exercises. The [source audit](docs/source-audit.md) records the source system's remaining limits. The live Codex sender and fresh Codex receiver control passed, including a changed decision between sessions. Two independent failure trials preserved blocked outcomes and recovery steps. That earlier Claude receiver stopped at authentication. A later actual Codex → Claude → Codex trial tested interrupted catch-up: the corrected run recovered every relevant entry, incorporated the review, and used one shared log. The trials exposed unnecessary other-marker reads, false review findings, a late operation checkpoint and an extra marker advance over the writer's own appends. Targeted regressions passed after the fixes; the evidence preserves the failures too. This local trial does not establish live Notion behavior, production reliability or token savings.
 
 [Setup guide](docs/get-started.md) · [Development and verification](docs/development.md) · [MIT license](LICENSE)
 
-Public development preview. Cross-provider validation pending.
+Public development preview. Local cross-provider catch-up tested; live-store validation remains open.
