@@ -4,7 +4,7 @@ Status: public development preview for user testing. Actual Codex and Claude cat
 
 ## Second-opinion workflow, 8 December 2026
 
-A new `second-opinion` workflow skill asks another agent one bounded question about pinned sources and brings the answer back with each point checked. It records the request and the full answer in the shared trail, followed by the requester's reconciliation. The router bundles it, so `project-work` alone carries the workflow. The deterministic suite now passes **59 tests**; the new test checks that `project-work` and the standalone archive both include the workflow and its contract. The build's format and link checks pass for all ten skills.
+A new `second-opinion` workflow skill asks another agent one bounded question about pinned sources and brings the answer back with each point checked. It records the request and the full answer in the shared trail, followed by the requester's reconciliation. The router bundles it, so `project-work` alone carries the workflow. The deterministic suite now passes **67 tests**. One checks that `project-work` and the standalone archive both include the workflow and its contract. Eight cover `evals/second_opinion.py`, the live local trial: its project setup, its scoped client commands, and an inspector that fails edited subjects, writable reviewer calls and invented answers. The build's format and link checks pass for all ten skills.
 
 No live second-opinion trial has run yet. The Claude Code and Codex routes follow those tools' documented read-only commands and remain unexercised in this package.
 

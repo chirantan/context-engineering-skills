@@ -19,7 +19,7 @@ PUBLIC_FILES = (
     "docs/ci/validate.yml", "docs/try-it.md", "docs/use-cases.md", "docs/second-opinion.md", "docs/chat-apps.md",
     "scripts/build.py", "scripts/configure.py", "scripts/handoff.py", "tests/test_handoff.py",
     "docs/clients/codex.md", "docs/clients/claude.md", "docs/continuity.md", "docs/usage-evidence.md",
-    "evals/continuity.py", "evals/catch_up.py", "tests/test_package.py", "tests/test_fixture.py",
+    "evals/continuity.py", "evals/catch_up.py", "evals/second_opinion.py", "tests/test_package.py", "tests/test_fixture.py", "tests/test_second_opinion_eval.py",
     "evals/README.md", "evals/cases.json", "evals/fixture_store.py",
     "docs/quality.md", "docs/source-audit.md", "docs/test-results.md",
     "docs/get-started.md", "docs/development.md", "docs/warm-start-evidence.md",
