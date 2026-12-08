@@ -218,7 +218,7 @@ class PackageTests(unittest.TestCase):
 
     def test_bundle_includes_rebuild_sources(self):
         builder.build(self.root)
-        with zipfile.ZipFile(self.root / "dist/context-engineering-skills.zip") as z:
+        with zipfile.ZipFile(self.root / "dist/continuity-skills.zip") as z:
             names = set(z.namelist())
             self.assertIn("scripts/build.py", names)
             self.assertIn("tests/test_package.py", names)
@@ -226,7 +226,7 @@ class PackageTests(unittest.TestCase):
 
     def test_renamed_bundle_keeps_original_behavioral_evidence(self):
         builder.build(self.root)
-        with zipfile.ZipFile(self.root / "dist/context-engineering-skills.zip") as z:
+        with zipfile.ZipFile(self.root / "dist/continuity-skills.zip") as z:
             for old_name in ("resume-project-work", "preserve-project-knowledge", "audit-context-integrity"):
                 for suffix in ("", "-additional", "-regression"):
                     path = f"evals/results/{old_name}{suffix}.json"
@@ -240,14 +240,14 @@ class PackageTests(unittest.TestCase):
         private.mkdir()
         (private / "config.json").write_text('{"private":"do not ship"}')
         builder.build(self.root)
-        with zipfile.ZipFile(self.root / "dist/context-engineering-skills.zip") as z:
+        with zipfile.ZipFile(self.root / "dist/continuity-skills.zip") as z:
             self.assertFalse(any(".context-engineering" in x for x in z.namelist()))
 
     def test_unrelated_note_or_json_never_enters_bundle(self):
         (self.root / "docs/private.md").write_text("Confidential account information")
         (self.root / "scripts/config.json").write_text('{"customer":"private"}')
         builder.build(self.root)
-        with zipfile.ZipFile(self.root / "dist/context-engineering-skills.zip") as z:
+        with zipfile.ZipFile(self.root / "dist/continuity-skills.zip") as z:
             self.assertNotIn("docs/private.md", z.namelist())
             self.assertNotIn("scripts/config.json", z.namelist())
 

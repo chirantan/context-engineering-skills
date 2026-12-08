@@ -83,7 +83,7 @@ def build(root=ROOT, check=False):
     for path in (output_dir, *output_dir.parents):
         if path.is_symlink():
             raise ValueError("symlink output directory component is not allowed")
-    for name in (*[name + ".zip" for name in NAMES], "context-engineering-skills.zip", "SHA256SUMS"):
+    for name in (*[name + ".zip" for name in NAMES], "continuity-skills.zip", "SHA256SUMS"):
         if (output_dir / name).is_symlink():
             raise ValueError("symlink output is not allowed")
     for folder in ("skills", "shared", "scripts", "docs", "tests", "evals"):
@@ -151,7 +151,7 @@ def build(root=ROOT, check=False):
             bundle[relative] = read_safe(root / relative)
     for name, data in bundle.items():
         privacy_check(name, data)
-    artifacts["context-engineering-skills.zip"] = archive(bundle)
+    artifacts["continuity-skills.zip"] = archive(bundle)
     sums = "".join(f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(artifacts.items()))
     artifacts["SHA256SUMS"] = sums.encode()
     for path, data in generated.items():

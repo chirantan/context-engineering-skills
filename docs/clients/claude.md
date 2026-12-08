@@ -1,4 +1,4 @@
-# Claude Code setup
+# Continuity Skills for Claude Code
 
 Copy `project-work`, `save`, `resume-context` and `audit-context` into the project's `.claude/skills/` to enable the entry point and three direct workflow commands. The five principle skills are optional separate installs. Preserve references and scripts. Project skill discovery uses `.claude/skills`; personal skills use that folder under your home directory. A same-named personal or enterprise skill may take precedence, so check which definition loads. [Official skill documentation](https://code.claude.com/docs/en/skills).
 

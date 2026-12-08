@@ -1,4 +1,4 @@
-# Context Engineering Skills
+# Continuity Skills
 
 **Let your next agent pick up where the last one left off.**
 
@@ -64,8 +64,8 @@ That is my experience with the system, not a guarantee that an agent can never m
 Clone the source:
 
 ```sh
-git clone https://github.com/chirantan/context-engineering-skills.git
-cd context-engineering-skills
+git clone https://github.com/chirantan/continuity-skills.git
+cd continuity-skills
 ```
 
 Follow the [Codex install guide](docs/clients/codex.md) or [Claude Code install guide](docs/clients/claude.md), then use the [first-run test](docs/try-it.md) to check continuity in your own setup.
@@ -107,7 +107,7 @@ The shared-store pattern already appears in the author's work. The packaged rout
 
 ## What has been checked
 
-The current helpers and package pass **58 automated tests**. The earlier three-workflow baseline passed **17 behavioral scenarios** exercised by three independent agents. Executed fault trials covered a save that succeeded despite a timeout and an edit that encountered a newer owner constraint. Other scenarios covered stale summaries, missing context and conflicting authority.
+The Python helpers, packaging and local test fixtures pass **58 automated tests**. These checks are separate from the agent trials. The earlier three-workflow baseline passed **17 behavioral scenarios** exercised by three independent agents. Executed fault trials covered a save that succeeded despite a timeout and an edit that encountered a newer owner constraint. Other scenarios covered stale summaries, missing context and conflicting authority.
 
 The [test report](docs/test-results.md) distinguishes actual fixture writes from simulated context exercises. The [source audit](docs/source-audit.md) records the source system's remaining limits. The live Codex sender and fresh Codex receiver control passed, including a changed decision between sessions. Two independent failure trials preserved blocked outcomes and recovery steps. That earlier Claude receiver stopped at authentication. A later actual Codex → Claude → Codex trial tested interrupted catch-up: the corrected run recovered every relevant entry, incorporated the review, and used one shared log. The trials exposed unnecessary other-marker reads, false review findings, a late operation checkpoint and an extra marker advance over the writer's own appends. Targeted regressions passed after the fixes; the evidence preserves the failures too. This local trial does not establish live Notion behavior, production reliability or token savings.
 

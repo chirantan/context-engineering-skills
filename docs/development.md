@@ -1,4 +1,4 @@
-# Develop and verify the package
+# Develop and verify Continuity Skills
 
 Run from the package root with Python 3.10+:
 
@@ -9,6 +9,8 @@ python3 scripts/build.py --check
 ```
 
 Edit shared references in `shared/` and the helper in `scripts/configure.py`. The build copies them into each skill so standalone installation works, validates skill links and metadata, excludes private files, and produces deterministic ZIPs with SHA-256 checksums. Do not edit generated copies.
+
+The build produces `dist/continuity-skills.zip`, nine individual skill archives and `dist/SHA256SUMS`. The combined archive contains the full public source package. Individual archives retain their skill names, such as `save.zip`, `resume-context.zip` and `audit-context.zip`. When rebuilding an older checkout, discard the obsolete combined archive from `dist/`; the build does not remove existing files.
 
 Public package files are explicitly allowlisted in `scripts/build.py`. Add new supporting docs or evaluation artifacts there when they belong in the release. Never add private configuration or source workspace evidence. The full bundle includes the sources needed to rebuild it.
 
