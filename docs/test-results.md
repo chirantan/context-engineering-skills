@@ -1,6 +1,14 @@
-# Test results — 7 December 2026
+# Test results — 8 December 2026
 
 Status: public development preview for user testing. Actual Codex and Claude catch-up trials now run successfully past authentication; live-store and broader stable-release validation remain open.
+
+## Automatic activation and evaluator repairs, 8 December 2026
+
+The current deterministic suite passes **92 tests**. The second-opinion evaluator now has 24 tests requiring actual completed reviewer tool events, successful process completion, an exact captured answer, source hashes and revisions, and one evidence-backed reconciliation per finding. Prose that merely mentions a command, truncated or fabricated answers, timeouts and incomplete reconciliations fail. These are evaluator regression tests, not 24 live model trials. Nine additional tests cover the automatic-continuity inspector, including skipped reads, missing checkpoints, changed policy, extra trails and transient lock handling. The dry-run no longer creates directories, so the real run can reuse its parent. The unrestricted Codex fallback was removed.
+
+Ten actual authenticated CLI stages exercised ordinary requests in both directions, including interrupted catch-up, changed decisions, fresh drafts, independent reviews, continuation and read-only checks. All final structural checks passed; separate semantic inspection verified useful checkpoints and operation-before-write ordering in the same log. The initial Claude discovery failure, Git-only diagnostic and corrected lock-comparison false negatives are preserved. [Full scope, results and limits](automatic-continuity.md).
+
+Complete private chat configuration now retains the artifact registry, properties/statuses, workspace, policy, verification and catch-up mappings. A shared standing instruction activates ordinary work after one setup, with a fresh-session verification step. Chat-app setup and live Notion behavior remain untested. All ten skill-format checks pass; skill commands are unchanged. Historical test counts and evidence below describe their original builds.
 
 ## Second-opinion workflow, 8 December 2026
 

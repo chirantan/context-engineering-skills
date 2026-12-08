@@ -26,16 +26,16 @@ Both arms preserve the current records verbatim. Routing is fixed by the fixture
 
 | Encoding | Archived notes | Full replay tokens | Routed startup tokens | Reduction versus replay |
 | --- | ---: | ---: | ---: | ---: |
-| o200k_base | 0 | 829 | 5,014 | -504.83% |
-| o200k_base | 10 | 2,519 | 5,014 | -99.05% |
-| o200k_base | 50 | 9,249 | 5,014 | +45.79% |
-| cl100k_base | 0 | 830 | 5,034 | -506.51% |
-| cl100k_base | 10 | 2,525 | 5,034 | -99.37% |
-| cl100k_base | 50 | 9,275 | 5,034 | +45.73% |
+| o200k_base | 0 | 829 | 5,021 | -505.67% |
+| o200k_base | 10 | 2,519 | 5,021 | -99.33% |
+| o200k_base | 50 | 9,249 | 5,021 | +45.71% |
+| cl100k_base | 0 | 830 | 5,040 | -507.23% |
+| cl100k_base | 10 | 2,525 | 5,040 | -99.60% |
+| cl100k_base | 50 | 9,275 | 5,040 | +45.66% |
 
-A negative reduction means the skills' instruction overhead made the routed payload larger. At 50 archived notes, the `o200k_base` result is 9,249 → 5,014 tokens, a 45.8% reduction. At zero notes, it is 829 → 5,014. Both results belong in the claim.
+A negative reduction means the skills' instruction overhead made the routed payload larger. At 50 archived notes, the `o200k_base` result is 9,249 → 5,021 tokens, a 45.7% reduction. At zero notes, it is 829 → 5,021. Both results belong in the claim.
 
-The routed `o200k_base` payload contains 829 tokens of request and current records, 4,081 tokens of protocol text, and 104 tokens of fixture configuration. Its size stays constant here because the task and applicable evidence stay constant. Real work can require older sources, new constraints or several retrieval rounds.
+The routed `o200k_base` payload contains 829 tokens of request and current records, 4,088 tokens of protocol text, and 104 tokens of fixture configuration. Its size stays constant here because the task and applicable evidence stay constant. Real work can require older sources, new constraints or several retrieval rounds.
 
 This supports keeping unrelated history out of startup for an established project. It does not show that these skills beat another retrieval system. The replay baseline is deliberately simple. The named encodings are not measurements of Claude's tokenizer.
 
@@ -57,7 +57,7 @@ The first tokenizer load may download encoding data. The measurement itself make
 
 [Fixture](../evals/fixtures/startup.json) · [Measurement script](../evals/measure_startup.py) · [Raw counts and input hashes](../evals/results/startup-tokens.json)
 
-These counts use the current `resume-context` entry point and the enlarged shared model. The [pre-rename measurement](../evals/results/startup-tokens-before-rename.json) and [pre-unified-log measurement](../evals/results/startup-tokens-before-unified-log.json) preserve earlier counts and source hashes. The [pre-catch-up-trial measurement](../evals/results/startup-tokens-before-catch-up.json) preserves the counts before the marker-isolation clarification. The fixture still uses its original record mapping; it measures the full instruction text but does not exercise the new log, saved-view filtering, registry routing or read-marker persistence. A team catch-up benchmark is still needed.
+These counts use the current `resume-context` entry point and the enlarged shared model. The [pre-rename measurement](../evals/results/startup-tokens-before-rename.json) and [pre-unified-log measurement](../evals/results/startup-tokens-before-unified-log.json) preserve earlier counts and source hashes. The [pre-catch-up-trial measurement](../evals/results/startup-tokens-before-catch-up.json) preserves the counts before the marker-isolation clarification. The [pre-automatic-activation measurement](../evals/results/startup-tokens-before-automatic.json) preserves the counts before complete chat configuration was added to the resume instruction. The fixture still uses its original record mapping; it measures the full instruction text but does not exercise the new log, saved-view filtering, registry routing or read-marker persistence. A team catch-up benchmark is still needed.
 
 ## Behavioral evidence behind the use cases
 
@@ -73,7 +73,7 @@ The independent runners used one agent per skill, with targeted reruns after fix
 
 ## Actual runtime evidence is separate
 
-The earlier project-work extension includes a successful live Codex sender and fresh Codex receiver control; its Claude leg stopped at authentication. The later interrupted catch-up trial ran actual Codex and Claude sessions and preserved the defects it exposed. The [current test report](test-results.md) separates these runs and their limits. The fixed 5,014-token resume payload is not their measured cost. There is no matched no-skill runtime baseline, so no production efficiency claim follows.
+The earlier project-work extension includes a successful live Codex sender and fresh Codex receiver control; its Claude leg stopped at authentication. The later interrupted catch-up trial ran actual Codex and Claude sessions and preserved the defects it exposed. The [current test report](test-results.md) separates these runs and their limits. The fixed 5,021-token resume payload is not their measured cost. There is no matched no-skill runtime baseline, so no production efficiency claim follows.
 
 ## Evidence to collect next
 

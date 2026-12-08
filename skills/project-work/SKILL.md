@@ -17,6 +17,8 @@ Make each work segment useful to the next participant. This entry point coordina
 
 ## Work and checkpoint
 
+Once activated by project instructions, perform this loop without waiting for a skill command or a reminder to save. Checkpoint material decisions and research findings as well as file changes. Before the final response, verify that the latest useful progress is covered by a durable checkpoint; if persistence is unavailable, state what remains pending and retain its recovery payload. Read-only requests still produce proposals without writes.
+
 Perform the requested domain work with the appropriate tools or domain skills. This skill does not replace engineering, research, writing or review expertise.
 
 - Refresh a governing source when another writer changed it, a material conflict appears, or the next consequential action depends on its currency.

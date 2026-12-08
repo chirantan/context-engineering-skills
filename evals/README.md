@@ -59,3 +59,7 @@ The automated inspector checks record coverage and marker safety. Its negative r
 ## Workflow names
 
 Current scenarios target `save`, `resume-context` and `audit-context`. Historical result files keep their original names and bytes so prior outputs, source hashes and links remain attributable to the tested versions. They are explicitly included in the bundle independently of current skill names.
+
+## Automatic activation
+
+`automatic_continuity.py` exercises ordinary task requests with standing project instructions, fresh clients, interrupted catch-up and a changed owner decision. See [the reproduction guide](../docs/automatic-continuity.md). `runtime_trace.py` parses completed client tool events; prose mentioning commands is not execution evidence. Structural inspectors still require independent semantic review of artifacts and checkpoints.

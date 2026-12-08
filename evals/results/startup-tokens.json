@@ -2,7 +2,7 @@
   "kind": "synthetic text-volume experiment; fixed author-selected routes",
   "tiktoken_version": "0.14.0",
   "source_sha256": {
-    "skills/resume-context/SKILL.md": "3468a990533d34b45044128e8c25025461c3e8369de80cd72690a6ced49684e2",
+    "skills/resume-context/SKILL.md": "c60b557e9a8bf9deda9f6ecb118c68f91f1bd23fc226066aa0a95144ae52f841",
     "shared/model.md": "df2085ae216489dac9f63cd2061b069d10d81784e1d3e44418a1cd13fc7cd5a8",
     "shared/adapters/markdown.md": "7066553b2b9f90794aea76e25e65c7b4e70561569663de19fbd578f84577cd0d",
     "evals/fixtures/startup.json": "864b73af0a0be36ffe302d3ce9ac158e89486c31f814a2c5ba5957248e41ec1a",
@@ -26,13 +26,13 @@
       "constraints_retained": 8,
       "full_tokens": 829,
       "selected_records_tokens": 829,
-      "routed_tokens": 5014,
-      "protocols_tokens": 4081,
+      "routed_tokens": 5021,
+      "protocols_tokens": 4088,
       "configuration_tokens": 104,
-      "reduction_percent": -504.83,
+      "reduction_percent": -505.67,
       "payload_sha256": {
         "full": "88853b18d0a116c4f33a6713db9f31d242109bc103c3c48775c024b808d63b29",
-        "routed": "6b1dcfe906222c5b78bde831c08399a404abdd62af069fa4ae1497ed78332e2f"
+        "routed": "bec59597cafa2b89668f5fc93d51b0371167cce6d0bd226510f5680ad9e12c38"
       }
     },
     {
@@ -43,13 +43,13 @@
       "constraints_retained": 8,
       "full_tokens": 2519,
       "selected_records_tokens": 829,
-      "routed_tokens": 5014,
-      "protocols_tokens": 4081,
+      "routed_tokens": 5021,
+      "protocols_tokens": 4088,
       "configuration_tokens": 104,
-      "reduction_percent": -99.05,
+      "reduction_percent": -99.33,
       "payload_sha256": {
         "full": "f956ce73e0263b40cdc3f11b4ed84dfd198eba5e93c8d403f34db2e575030b0f",
-        "routed": "6b1dcfe906222c5b78bde831c08399a404abdd62af069fa4ae1497ed78332e2f"
+        "routed": "bec59597cafa2b89668f5fc93d51b0371167cce6d0bd226510f5680ad9e12c38"
       }
     },
     {
@@ -60,13 +60,13 @@
       "constraints_retained": 8,
       "full_tokens": 9249,
       "selected_records_tokens": 829,
-      "routed_tokens": 5014,
-      "protocols_tokens": 4081,
+      "routed_tokens": 5021,
+      "protocols_tokens": 4088,
       "configuration_tokens": 104,
-      "reduction_percent": 45.79,
+      "reduction_percent": 45.71,
       "payload_sha256": {
         "full": "13afa51befdf10b0f51db03988e6b6dcc702a0602f46e78498b6e58b03eb0017",
-        "routed": "6b1dcfe906222c5b78bde831c08399a404abdd62af069fa4ae1497ed78332e2f"
+        "routed": "bec59597cafa2b89668f5fc93d51b0371167cce6d0bd226510f5680ad9e12c38"
       }
     },
     {
@@ -77,13 +77,13 @@
       "constraints_retained": 8,
       "full_tokens": 830,
       "selected_records_tokens": 830,
-      "routed_tokens": 5034,
-      "protocols_tokens": 4100,
+      "routed_tokens": 5040,
+      "protocols_tokens": 4106,
       "configuration_tokens": 104,
-      "reduction_percent": -506.51,
+      "reduction_percent": -507.23,
       "payload_sha256": {
         "full": "88853b18d0a116c4f33a6713db9f31d242109bc103c3c48775c024b808d63b29",
-        "routed": "6b1dcfe906222c5b78bde831c08399a404abdd62af069fa4ae1497ed78332e2f"
+        "routed": "bec59597cafa2b89668f5fc93d51b0371167cce6d0bd226510f5680ad9e12c38"
       }
     },
     {
@@ -94,13 +94,13 @@
       "constraints_retained": 8,
       "full_tokens": 2525,
       "selected_records_tokens": 830,
-      "routed_tokens": 5034,
-      "protocols_tokens": 4100,
+      "routed_tokens": 5040,
+      "protocols_tokens": 4106,
       "configuration_tokens": 104,
-      "reduction_percent": -99.37,
+      "reduction_percent": -99.6,
       "payload_sha256": {
         "full": "f956ce73e0263b40cdc3f11b4ed84dfd198eba5e93c8d403f34db2e575030b0f",
-        "routed": "6b1dcfe906222c5b78bde831c08399a404abdd62af069fa4ae1497ed78332e2f"
+        "routed": "bec59597cafa2b89668f5fc93d51b0371167cce6d0bd226510f5680ad9e12c38"
       }
     },
     {
@@ -111,13 +111,13 @@
       "constraints_retained": 8,
       "full_tokens": 9275,
       "selected_records_tokens": 830,
-      "routed_tokens": 5034,
-      "protocols_tokens": 4100,
+      "routed_tokens": 5040,
+      "protocols_tokens": 4106,
       "configuration_tokens": 104,
-      "reduction_percent": 45.73,
+      "reduction_percent": 45.66,
       "payload_sha256": {
         "full": "13afa51befdf10b0f51db03988e6b6dcc702a0602f46e78498b6e58b03eb0017",
-        "routed": "6b1dcfe906222c5b78bde831c08399a404abdd62af069fa4ae1497ed78332e2f"
+        "routed": "bec59597cafa2b89668f5fc93d51b0371167cce6d0bd226510f5680ad9e12c38"
       }
     }
   ]

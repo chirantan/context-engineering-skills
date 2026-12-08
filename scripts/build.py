@@ -13,13 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ("resume-context", "save", "audit-context", "second-opinion")
 PRINCIPLES = ("principle-consult-current-sources", "principle-preserve-decisions-and-scope", "principle-surface-conflicts", "principle-make-uncertainty-actionable", "principle-leave-work-verifiable")
 NAMES = WORKFLOWS + ("project-work",) + PRINCIPLES
-REFERENCES = ("handoff.md", "second-opinion.md", "principles.md", "setup.md", "model.md", "records.md", "adapters/notion.md", "adapters/markdown.md", "adapters/custom.md")
+REFERENCES = ("activation.md", "handoff.md", "second-opinion.md", "principles.md", "setup.md", "model.md", "records.md", "adapters/notion.md", "adapters/markdown.md", "adapters/custom.md")
 PUBLIC_FILES = (
-    "docs/notion-sync.md",
+    "docs/notion-sync.md", "docs/automatic-continuity.md",
     "docs/ci/validate.yml", "docs/try-it.md", "docs/use-cases.md", "docs/second-opinion.md", "docs/chat-apps.md",
     "scripts/build.py", "scripts/configure.py", "scripts/handoff.py", "tests/test_handoff.py",
     "docs/clients/codex.md", "docs/clients/claude.md", "docs/continuity.md", "docs/usage-evidence.md",
-    "evals/continuity.py", "evals/catch_up.py", "evals/second_opinion.py", "tests/test_package.py", "tests/test_fixture.py", "tests/test_second_opinion_eval.py",
+    "evals/continuity.py", "evals/catch_up.py", "evals/second_opinion.py", "evals/runtime_trace.py", "evals/automatic_continuity.py", "tests/test_automatic_continuity.py", "tests/test_package.py", "tests/test_fixture.py", "tests/test_second_opinion_eval.py",
     "evals/README.md", "evals/cases.json", "evals/fixture_store.py",
     "docs/quality.md", "docs/source-audit.md", "docs/test-results.md",
     "docs/get-started.md", "docs/development.md", "docs/warm-start-evidence.md",
@@ -33,8 +33,10 @@ PUBLIC_RESULTS = tuple(f"evals/results/{name}{suffix}.json" for name in BASELINE
     "evals/results/startup-tokens.json", "evals/results/startup-tokens-before-rename.json", "evals/results/readme-verification.json",
     "evals/results/startup-tokens-before-unified-log.json",
     "evals/results/startup-tokens-before-catch-up.json",
+    "evals/results/startup-tokens-before-automatic.json",
     "evals/results/continuity-extension.json", "evals/results/continuity-failures.json",
     "evals/results/interrupted-catch-up.json",
+    "evals/results/automatic-continuity.json",
 )
 DISPLAY = {
     "project-work": ("Project Work", "Keep ongoing work coherent across agents and tools"),

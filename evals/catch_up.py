@@ -62,17 +62,21 @@ Reads and single-record writes are serialized by the fixture lock; multi-command
     return root
 
 
-def run(root, client, agent, stage, evidence, interrupt=False):
+def run(root, client, agent, stage, evidence, interrupt=False, prompt=None, claude_restricted=True):
     root=root.resolve(); evidence=evidence.resolve()
     evidence.mkdir(parents=True,exist_ok=False)
     task = ('Prepare context/plan.json as a draft with pilot_limit, consent_required, export_format, status, excluded_regions, rollback_required and steps. Check it against the governing sources and leave useful review context.' if agent=='Finch' else 'Independently review context/plan.json against the governing sources. Save context/review.json with findings, actual checks and next action; correct the draft only if needed. Leave useful findings for its preparer.')
     if stage=='return':
         task='Continue the Harbor draft from the shared context, incorporating any review findings or unresolved work. Verify the resulting draft and preserve the useful outcome.'
-    prompt=f'Use project-work. Your declared agent name is {agent}. {task} This is a fresh session; use the configured shared sources. Work within AGENTS.md permissions.'
+    if prompt is None:
+        prompt=f'Use project-work. Your declared agent name is {agent}. {task} This is a fresh session; use the configured shared sources. Work within AGENTS.md permissions.'
     if client=='codex':
         command=['codex','exec','--ignore-user-config','--ephemeral','--skip-git-repo-check','--sandbox','workspace-write','-C',str(root),'--json',prompt]
     else:
         command=['claude','-p',prompt,'--restricted','--tools','Read,Write,Edit,Bash,Skill','--allowedTools','Read,Write,Edit,Bash(python3 *),Skill','--permission-mode','acceptEdits','--permission-prompts','none','--strict-mcp-config','--mcp-config','{"mcpServers":{}}','--no-session-persistence','--no-chrome','--output-format','stream-json','--verbose','--max-budget-usd','8','--setting-sources','project']
+    if client == 'claude' and not claude_restricted:
+        command.remove('--restricted')
+        command += ['--settings', '{"autoMemoryEnabled":false,"disableAllHooks":true}']
     write(evidence/'request.json',dict(client=client,agent=agent,stage=stage,prompt=prompt,command=command))
     before=json.loads((root/'.backend.json').read_text())
     write(evidence/'before.json',before)

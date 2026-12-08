@@ -28,7 +28,7 @@ Minimum for resume: artifacts, registry, decisions and journal. Preservation als
 
 For shared-log coordination, add `log` and `agents` mappings; `agents` points to the Agent Registry, while `registry` still locates artifacts. Map `journal`, `decisions` and `events` to the same locator as `log`, using Type to select their records. Optional `routines` points to definitions, which may instead be registered artifacts. Reuse an existing trail and authorize any migration before redirecting writes. The helper does not migrate historical records.
 
-If no authorized project directory or explicit config path is available, retain pending setup in the response. Do not select an arbitrary directory to persist it.
+If no authorized project directory is available, use the chat configuration route in step 4. Until that configuration has an authorized durable home, retain pending setup in the response. Do not select an arbitrary directory to persist it.
 
 The local config contains:
 
@@ -62,7 +62,11 @@ For read-only use, no write probe is needed. When setup includes authorization t
 
 Save `.context-engineering/config.json` under the project, or the explicit config path.
 
-In a chat app, or any client without an authorized project directory, the configuration lives with the user. Return the finished configuration as one compact settings block: store, project root, log, Agent Registry, this agent's declared name and its last-read marker locator. Ask the user to paste it into the client's project instructions. On later runs, treat settings supplied there as the explicit configuration. Keep each agent's marker in the store itself, at the locator the block names. Never put credentials in the block. The optional helper is `scripts/configure.py` in the installed skill; `init` never overwrites an existing file or writes remotely. `validate` checks structure only. `validate --ready resume|preserve|audit` also checks required mappings and recorded read/enumeration verification; it still cannot prove live access or authorize mutation.
+In a chat app, or any client without an authorized project directory, preserve the **complete resolved configuration**. It has the same schema and meaning as the local JSON: workspace identity, store and adapter, mode, every mapped role (including the artifact registry, which differs from the Agent Registry), field/status mappings, verification evidence, policy, and this agent's catch-up marker/view locators. Retain configured optional roles too. A short list of database links is not an equivalent configuration.
+
+Return the full configuration for the user to put in private project instructions, or, when authorized, save it in one private configuration record in the selected store and verify the saved content. The project instructions can then contain its locator and this client's declared agent name. On later runs, load that exact configuration; do not repeat store selection or schema discovery unless it is missing, invalid or changed. Keep each agent's marker in the store itself. A locator does not grant access: verify this client's access and record any remaining setup dependency. Never put credentials or private configuration in the public package.
+
+The optional helper is `scripts/configure.py` in the installed skill; `init` never overwrites an existing file or writes remotely. `validate` checks structure only. `validate --ready resume|preserve|audit` also checks required mappings and recorded read/enumeration verification; it still cannot prove live access or authorize mutation.
 
 The helper rejects symlinked destination components. Select the intended real directory explicitly if an alias is intentional. Run configuration setup with one writer; its path preflight is not a filesystem sandbox or an interprocess lock.
 
@@ -70,4 +74,6 @@ Return the chosen store, mapped roles, observed capabilities, unresolved setup i
 
 ## 5. Activate participating clients
 
-Map optional project principles to their owning source. Confirm every participating client uses the same workspace identity and shared destination; an identical folder name on two machines is insufficient. Install the project-work entry point and add a small project instruction to invoke it for substantive work. Client-specific discovery instructions live in the package client guides. Run a fresh receiver session and observe source retrieval plus a real receipt before claiming continuity works. Installation alone does not prove activation.
+Map optional project principles to their owning source. Confirm every participating client uses the same workspace identity and shared destination; an identical folder name on two machines is insufficient. Install the project-work entry point and activate the [standing continuity instruction](activation.md) for substantive work. When setup authorizes project-file changes, merge that instruction into the client's project instructions, preserving unrelated rules and updating an existing continuity block instead of adding a duplicate. In a chat app, return the block and configuration locator for the user to paste once.
+
+Verify activation with a fresh session given an ordinary project request, without naming a skill or reminding it to save. Observe actual source retrieval and a verified checkpoint in the existing trail. Then check that a fresh receiver can continue. Until these checks succeed, report setup as configured but activation unverified. Installation alone does not prove activation.
