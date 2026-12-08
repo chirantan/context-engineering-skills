@@ -53,9 +53,11 @@ ChatGPT reads the notebook and finds the no-discount decision. It drafts section
 
 ## How to use it
 
+**Working in a chat app such as ChatGPT or Claude?** The [chat app guide](docs/chat-apps.md) walks through every step for chat. The steps below cover chat apps as well as Claude Code and Codex.
+
 ### 1. Choose where the notebook lives
 
-**Notion** is the easiest choice. ChatGPT, Claude, Codex and Notion Agent can all connect to it, so every agent reads the same pages.
+**Notion** is the easiest choice. ChatGPT, Claude, Codex and Notion Agent can all connect to it, so every agent reads the same pages. Chat apps need Notion, because they can't open files on your computer.
 
 **A folder on your computer** works when your AI tools can open files there, as Claude Code and Codex can.
 
@@ -78,24 +80,30 @@ Menus change, so check each tool's help pages if a step looks different.
 
 The skill tells an agent how to work. A connection lets it reach your notebook. Turn on the Notion connector in each tool and share the project page with it. If the notebook is a folder, give each tool access to that folder. Every tool needs its own connection.
 
-### 4. Talk to it in plain words
+### 4. Run the setup once and keep it
+
+Ask:
+
+> Use project-work. Set this project up in Notion at [page]. Call yourself "[name]" here. Then tell me the latest decision and the next unfinished step.
+
+The agent looks at what's already on the page and suggests where things should go before it creates anything. Then keep the setup where the next session will find it:
+
+- **In a chat app**, ask for the finished settings as one block and paste it into your Claude Project's or ChatGPT Project's instructions, under the line below. Without this, every new chat starts the setup again. [Step by step](docs/chat-apps.md)
+- **In Claude Code or Codex**, the setup saves itself in your project folder. Put the same line in `AGENTS.md` or `CLAUDE.md`.
+
+> At the start of project work, use project-work with the settings below. Save what changed before you stop.
+
+### 5. Talk to it in plain words
 
 Start your message with "Use project-work" and say what you want:
 
 | When | Say something like |
 | --- | --- |
-| The first time | Use project-work. Set up this project in Notion at [page]. Tell me the latest decision and the next unfinished step. |
 | Picking up | Use project-work. Pick up where we left off on [project]. |
 | At a stopping point | Use project-work. Save what we decided and what's left, with links to the work and what you checked. |
 | Asking for a review | Use project-work. Review [document] against the notebook. Check its claims and note which version you reviewed. |
 | Getting a second opinion | Use project-work. Get a second opinion from [another agent] on [document]. [question] |
 | Something feels off | Use project-work. Check this project's notebook for contradictions and missing pieces. Tell me what you find before fixing anything. |
-
-On the first run, the agent looks at what's already on the page and suggests where things should go before it creates anything.
-
-**Make it a habit.** Add one line to each tool's project instructions:
-
-> At the start of project work, use project-work to catch up. Save what changed before you stop.
 
 ## Where it saves the day
 

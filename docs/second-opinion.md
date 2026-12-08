@@ -37,7 +37,7 @@ A week later, any agent can trace why something changed and who said what.
 | --- | --- | --- |
 | Claude Code | OpenAI's Codex plugin for Claude Code, or the Codex command line | The request waits in the notebook for Codex |
 | Codex | A Claude Code connection inside Codex, or the Claude Code command line | The request waits in the notebook for Claude |
-| Chat apps such as ChatGPT or Notion Agent | Usually none | The request waits for the other agent's next session |
+| Chat apps such as ChatGPT or Notion Agent | Usually none | The request waits for the other agent's next session ([how](chat-apps.md#second-opinions-from-a-chat-app)) |
 
 For live answers on one computer, both tools need to be installed and signed in:
 

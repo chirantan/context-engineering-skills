@@ -20,6 +20,8 @@ Save views per agent and per type. An agent's catch-up view filters Relevance ta
 
 Prefer saved views for wake-time catch-up because Notion query allowances are limited and vary by connector/plan. Verify the actual filters, ordering and complete page metadata, not just the view title. A tag-only view sorted newest first is insufficient by itself: combine it with the private last-read marker, a fixed scan boundary and verified pagination. If the connector cannot constrain or resume the unread slice, report that setup limitation instead of loading the whole trail. Keep the marker unchanged on quota exhaustion or incomplete coverage. One logical catch-up can require multiple page requests; never call a capped first page complete. A last-read marker reduces the slice but does not bypass a connector's query allowance.
 
+Without a local configuration file, as in a chat app, keep each agent's last-read marker on a page or row that agent owns in the selected workspace, and name its locator in the settings block the user keeps in the client's project instructions.
+
 Only the named writer appends an entry. Preserve corrections and checkpoint transitions as new rows linked to earlier rows. When a handoff requires a receiver receipt/backlink, append the receiving record and relationship rather than editing the sender's log row. Use the existing recoverable-write procedure to verify both ends.
 
 ### Other scoped reads
