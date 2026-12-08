@@ -41,8 +41,8 @@ A week later, any agent can trace why something changed and who said what.
 
 For live answers on one computer, both tools need to be installed and signed in:
 
-- **Claude Code asking Codex**: install OpenAI's Codex plugin inside Claude Code with `/plugin marketplace add openai/codex-plugin-cc`, then `/plugin install codex@openai-codex`. Without the plugin, the skill runs `codex exec --sandbox read-only`.
-- **Codex asking Claude Code**: add Claude Code to Codex as a tool server in `~/.codex/config.toml`, or let the skill run `claude -p --permission-mode plan`. A connection that hands Codex all of Claude Code's tools can also change files; prefer a review-only one.
+- **Claude Code asking Codex**: install OpenAI's Codex plugin inside Claude Code with `/plugin marketplace add openai/codex-plugin-cc`, then `/plugin install codex@openai-codex`. Without the plugin, the skill runs `codex exec --sandbox read-only --ephemeral --json`.
+- **Codex asking Claude Code**: add Claude Code to Codex as a tool server in `~/.codex/config.toml`, or let the skill run `claude -p --permission-mode plan --output-format json`. A connection that hands Codex all of Claude Code's tools can also change files; prefer a review-only one.
 
 Your agent uses what is already there. It asks before installing anything or changing another tool's settings.
 
@@ -67,7 +67,7 @@ Your agent uses what is already there. It asks before installing anything or cha
 ```sh
 cd <your continuity-skills clone> && git pull
 trial=$(mktemp -d)
-python3 evals/second_opinion.py all --parent "$trial/run" --dry-run   # prints the exact commands, runs nothing
+python3 evals/second_opinion.py all --parent "$trial/run" --dry-run   # previews commands; creates no files
 python3 evals/second_opinion.py all --parent "$trial/run"
 ```
 
@@ -75,12 +75,12 @@ Each case gets a fresh project whose draft plan breaks three rules of an approve
 
 | Case | What happens | Passes when |
 | --- | --- | --- |
-| `claude-asks-codex` | Claude Code asks Codex through `codex exec --sandbox read-only` | Codex objects, names all three mistakes, and Claude checks each one |
-| `codex-asks-claude` | Codex asks Claude through `claude -p --permission-mode plan` | The same, in the other direction |
+| `claude-asks-codex` | Claude Code asks Codex through `codex exec --sandbox read-only --ephemeral --json` | Codex objects, names all three mistakes, and Claude checks each one |
+| `codex-asks-claude` | Codex asks Claude through `claude -p --permission-mode plan --output-format json` | The same, in the other direction |
 | `no-route` | Claude asks Notion Agent, which has no local command | The request waits in the log as pending, with no invented answer |
 
-Every case prints a PASS or FAIL line per check: the plan stayed unchanged, the review was blind, the reviewer ran read-only, the planted mistakes were found and every point was reconciled. The evidence, including each tool's full transcript, lands in `$trial/run/evidence`. Use `--only claude-asks-codex` to run one case.
+Every case prints structural PASS or FAIL checks. A pass requires successful client completion, a completed read-only reviewer tool execution, the captured answer matching the saved response, exact source pins, structured findings for the fixture constraints, and one evidence-backed reconciliation per finding linked through the same log. Assistant prose mentioning a command is not execution evidence. Inspect the actual question, reviewer answer and source evidence independently: these structural checks do not prove semantic correctness or independence. Evidence includes the outer client's transcript and captured reviewer output, under `$trial/run/evidence`. Use `--only claude-asks-codex` to run one case. The preview creates no files, so the following real run can use the same parent; completed trials require fresh directories.
 
-If the `codex-asks-claude` case can't reach Claude, Codex's sandbox is probably blocking network access, which happens on some macOS setups even when access is turned on. Rerun that case with `--codex-full-access`. It lifts Codex's sandbox for that throwaway project only.
+If a client cannot reach its reviewer, inspect stderr and distinguish authentication, quota, network and tool-permission failures. Keep the sandbox boundary; the harness no longer offers a full-access fallback. A temporary working directory is not an isolation boundary. Broader permissions require a separately designed, explicitly authorized isolated environment, not an automatic retry.
 
 [Back to the README](../README.md) · [The full contract](../shared/second-opinion.md)

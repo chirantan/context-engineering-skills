@@ -38,3 +38,7 @@ This guide targets Claude Code, with local CLI 2.1.296 available for testing. Co
 Use `/save` to preserve progress, `/resume-context` to reconstruct current context, `/audit-context` to inspect integrity, and `/second-opinion` to ask another agent and bring back a checked answer ([how it works](../second-opinion.md)). Keep `/project-work` as the routine entry point. The built-in `/resume` command retains its session-switching meaning.
 
 If you installed an earlier version, follow the [rename migration](../get-started.md#updating-an-earlier-installation).
+
+After setup, verify activation in a fresh session with an ordinary project request, without a skill or save reminder. Inspect the actual catch-up and durable checkpoint, then have another fresh client continue. See the [automatic-continuity trial](../automatic-continuity.md).
+
+When testing automatic discovery, verify that `project-work` is advertised by the client. The tested restricted CLI invocation omitted project skills; use normal startup with the intended permissions and check the actual loading. A manually read skill after an explicit reminder does not prove automatic activation.

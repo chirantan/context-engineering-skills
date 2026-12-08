@@ -10,7 +10,7 @@ Make useful work recoverable and findable while preserving the strength and prov
 
 ## Connect and scope
 
-Use this project's `.context-engineering/config.json` or an explicit config path. If missing or invalid, follow [setup](references/setup.md). Read the selected adapter and [record model](references/model.md). If persistence is not authorized, produce a proposed checkpoint without writing. Do not install a new storage system merely to save a short note.
+Use this project's `.context-engineering/config.json`, or the complete configuration supplied in project instructions or their linked configuration record. If missing or invalid, follow [setup](references/setup.md). Read the selected adapter and [record model](references/model.md). If persistence is not authorized, produce a proposed checkpoint without writing. Do not install a new storage system merely to save a short note.
 
 ## Decide what deserves a record
 

@@ -10,7 +10,7 @@ Enable useful work without making the user retell the project. Completion means 
 
 ## Connect once
 
-Find the project's `.context-engineering/config.json`, or use the user's explicit config path. Do not borrow another project's configuration. If absent, incomplete, or pointing at a different workspace, follow [setup](references/setup.md). Respect a store choice already supplied. Read only the chosen adapter and the needed parts of the [record model](references/model.md).
+Find the project's `.context-engineering/config.json`, or use the complete configuration supplied in project instructions or their linked configuration record. Do not borrow another project's configuration. If absent, incomplete, or pointing at a different workspace, follow [setup](references/setup.md). Respect a store choice already supplied. Read only the chosen adapter and the needed parts of the [record model](references/model.md).
 
 ## Assemble the working brief
 

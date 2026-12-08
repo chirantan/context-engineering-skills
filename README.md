@@ -43,11 +43,11 @@ When you ask one agent to take over or review another's work, it checks the clai
 
 *Imagined, to show the idea.*
 
-A freelance consultant is writing a proposal. On Monday she works in Claude: the client rules out a discount, and two of five sections get drafted. Before she closes the chat, she asks Claude to save.
+A freelance consultant is writing a proposal. On Monday she works in Claude: the client rules out a discount, and two of five sections get drafted. With continuity activated in the project instructions, Claude checkpoints the decision and unfinished draft as it works.
 
 On Tuesday she's out of Claude messages. She opens ChatGPT and types:
 
-> Use project-work. Pick up the client proposal where we left off.
+> Pick up the client proposal where we left off.
 
 ChatGPT reads the notebook and finds the no-discount decision. It drafts section three and mentions that nobody has checked the pricing table against the client's budget yet. She didn't paste a thing.
 
@@ -57,7 +57,7 @@ ChatGPT reads the notebook and finds the no-discount decision. It drafts section
 
 ### 1. Choose where the notebook lives
 
-**Notion** is the easiest choice. ChatGPT, Claude, Codex and Notion Agent can all connect to it, so every agent reads the same pages. Chat apps need Notion, because they can't open files on your computer.
+**Notion** is the documented shared-store option for chat apps. Each participating tool needs a working connection to the same pages. Other remote stores can work through a verified custom adapter; a local-only folder needs a client that can access it.
 
 **A folder on your computer** works when your AI tools can open files there, as Claude Code and Codex can.
 
@@ -65,7 +65,7 @@ If your project records already live in another system, the [setup guide](docs/g
 
 ### 2. Add the skill to each AI tool
 
-Download **project-work.zip** from the [latest release](https://github.com/chirantan/continuity-skills/releases/latest). It holds everything an agent needs. Add it to every tool that will work on the project:
+Download **project-work.zip** from the [preview release](https://github.com/chirantan/continuity-skills/releases/tag/v0.1.0). It includes the workflows and principle references. You can also [build the archives from source](docs/development.md). Add it to every tool that will work on the project:
 
 | Tool | Where to add it |
 | --- | --- |
@@ -86,24 +86,24 @@ Ask:
 
 > Use project-work. Set this project up in Notion at [page]. Call yourself "[name]" here. Then tell me the latest decision and the next unfinished step.
 
-The agent looks at what's already on the page and suggests where things should go before it creates anything. Then keep the setup where the next session will find it:
+The agent looks at what's already on the page and suggests where things should go before it creates anything. Then keep the complete setup where the next session will find it:
 
-- **In a chat app**, ask for the finished settings as one block and paste it into your Claude Project's or ChatGPT Project's instructions, under the line below. Without this, every new chat starts the setup again. [Step by step](docs/chat-apps.md)
-- **In Claude Code or Codex**, the setup saves itself in your project folder. Put the same line in `AGENTS.md` or `CLAUDE.md`.
+- **In a chat app**, keep the complete configuration in private project instructions, or keep it in one private store record and put its link plus this agent's name in the instructions. This preserves the mapped properties and artifact registry as well as the shared log. [Step by step](docs/chat-apps.md)
+- **In Claude Code or Codex**, setup keeps the configuration in the project folder and adds the [standing continuity instruction](shared/activation.md) to the project's instructions, preserving existing rules.
 
-> At the start of project work, use project-work with the settings below. Save what changed before you stop.
+The standing instruction makes catching up and checkpointing part of ordinary work. Verify it once with a fresh session and a normal work request before relying on it. A configured connection alone does not establish automatic activation.
 
 ### 5. Talk to it in plain words
 
-Start your message with "Use project-work" and say what you want:
+After activation, ask for the work in ordinary words. Explicit skill commands remain available when you want a particular checkpoint or audit:
 
 | When | Say something like |
 | --- | --- |
-| Picking up | Use project-work. Pick up where we left off on [project]. |
-| At a stopping point | Use project-work. Save what we decided and what's left, with links to the work and what you checked. |
-| Asking for a review | Use project-work. Review [document] against the notebook. Check its claims and note which version you reviewed. |
-| Getting a second opinion | Use project-work. Get a second opinion from [another agent] on [document]. [question] |
-| Something feels off | Use project-work. Check this project's notebook for contradictions and missing pieces. Tell me what you find before fixing anything. |
+| Picking up | Pick up where we left off on [project]. |
+| Optional explicit checkpoint | Save what we decided and what's left, with links to the work and what you checked. |
+| Asking for a review | Review [document] against the notebook. Check its claims and note which version you reviewed. |
+| Getting a second opinion | Get a second opinion from [another agent] on [document]. [question] |
+| Something feels off | Check this project's notebook for contradictions and missing pieces. Tell me what you find before fixing anything. |
 
 ## Where it saves the day
 
@@ -119,7 +119,7 @@ Start your message with "Use project-work" and say what you want:
 - **Agents catch up when you start them.** Nothing runs in the background, so an open chat won't see another agent's change until you ask it to pick up again.
 - **Your notebook stays yours.** The skills are written instructions. They add no server and need no new account.
 - **It makes gaps visible.** When something is missing or two notes disagree, the agent says exactly what and keeps going with the parts it can do.
-- **Early days.** This is a development preview. It has been tested in Claude Code and Codex, including work passed from Codex to Claude and back. The other tools in the table above accept the same skill format, and testing there is next. [Try it on one project](docs/try-it.md) and [tell me what happened](https://github.com/chirantan/continuity-skills/issues).
+- **Early days.** This is a development preview. It has been tested in Claude Code and Codex, including work passed from Codex to Claude and back. See the [automatic-continuity trial](docs/automatic-continuity.md) for what standing instructions have actually been tested to do. The other tools in the table above accept the same skill format, and testing there is next. [Try it on one project](docs/try-it.md) and [tell me what happened](https://github.com/chirantan/continuity-skills/issues).
 
 ## Why I built this
 

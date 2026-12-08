@@ -17,9 +17,7 @@ for skill in project-work save resume-context audit-context second-opinion; do
 done
 ```
 
-Merge this small instruction into the project's `AGENTS.md`, preserving existing project rules:
-
-> For substantive work on this project, use $project-work. Use this project's .context-engineering/config.json. Resume from current governing sources, checkpoint material progress within the task's permissions, and use the shared handoff contract before transfer. Refresh sources before depending on another participant's result. One-off questions need no project ceremony.
+Merge the [standing continuity instruction](../../shared/activation.md) into the project's `AGENTS.md`, preserving existing project rules. Specify `.context-engineering/config.json` and the declared agent name alongside it. Setup should update an existing continuity block instead of adding duplicates.
 
 Restart or open a fresh session in the project. Invoke `$project-work` explicitly for the first check. Ask it to identify its loaded skill, workspace identity, selected store and current governing source. Inspect the tool trace to confirm retrieval, not just a plausible answer.
 
@@ -34,3 +32,5 @@ The guide was checked against Codex CLI 0.155.1. Desktop, web and organization p
 Use `$save` to preserve progress, `$resume-context` to reconstruct current context, `$audit-context` to inspect integrity, and `$second-opinion` to ask another agent and bring back a checked answer ([how it works](../second-opinion.md)). Keep `$project-work` as the routine entry point. The built-in `/resume` command retains its session-switching meaning.
 
 If you installed an earlier version, follow the [rename migration](../get-started.md#updating-an-earlier-installation).
+
+After setup, verify activation in a fresh session with an ordinary project request, without a skill or save reminder. Inspect the actual catch-up and durable checkpoint, then have another fresh client continue. See the [automatic-continuity trial](../automatic-continuity.md).

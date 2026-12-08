@@ -25,9 +25,9 @@ For Notion, use `--store notion` with the existing root URL. The helper writes o
 
 ## Make continuity part of normal work
 
-Add a project instruction in each participating client, adapted to your authorization boundaries:
+Install the [standing continuity instruction](../shared/activation.md) in each participating client's project instructions, preserving unrelated rules. Keep the complete private configuration, or its verified private locator, and this client's declared name alongside it. See [chat configuration](chat-apps.md) when there is no durable project folder.
 
-> At the start of project work, use resume-context with this project's context configuration. After material progress or before a handoff, use save within the current task's write permissions. Link the artifact and record what was actually verified. Before depending on shared state that may have changed, refresh its governing sources. Use audit-context when context is contradictory or a health check is requested.
+Verify activation in a fresh session with an ordinary work request, without a skill or save reminder. Inspect the actual retrieval and checkpoint in the existing trail. A configured connection is not yet a verified automatic workflow.
 
 This is a protocol the agent follows when it runs. It is not a background notification service, scheduling mechanism or guarantee that all open chats hold identical state. Concurrent writers must follow the chosen adapter's coordination rules.
 

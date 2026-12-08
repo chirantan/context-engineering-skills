@@ -4,7 +4,7 @@ Spare the user from carrying work between agents to get a second view. Completio
 
 ## Connect and scope
 
-Use this project's `.context-engineering/config.json` or an explicit config path. If missing or invalid, follow [setup](../setup.md). Read the chosen adapter and the needed parts of the [record model](../model.md) and the [second-opinion contract](../second-opinion.md).
+Use this project's `.context-engineering/config.json`, or the complete configuration supplied in project instructions or their linked configuration record. If missing or invalid, follow [setup](../setup.md). Read the chosen adapter and the needed parts of the [record model](../model.md) and the [second-opinion contract](../second-opinion.md).
 
 A read-only session returns proposed records and may still ask for the opinion when the user requested it. A second opinion adds no permission to edit or publish, and it decides nothing.
 

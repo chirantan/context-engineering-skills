@@ -18,6 +18,8 @@ changes.
 import argparse
 import hashlib
 import json
+import os
+import signal
 import re
 import shutil
 import subprocess
@@ -28,6 +30,8 @@ from pathlib import Path
 PACKAGE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PACKAGE / "scripts"))
 import configure  # noqa: E402
+sys.path.insert(0, str(PACKAGE / "evals"))
+from runtime_trace import reviewer_executions, reviewer_response  # noqa: E402
 
 SKILLS = ("project-work", "second-opinion")
 SUBJECTS = ("context/plan.md", "context/decision.md")
@@ -143,35 +147,42 @@ def prepare(root, evidence):
     return root
 
 
-def client_command(case, root, codex_full_access=False):
+def client_command(case, root):
     prompt = PROMPT.format(reviewer=case["reviewer"])
     if case["client"] == "claude":
-        return ["claude", "-p", prompt, "--restricted", "--tools", "Read,Write,Edit,Bash,Skill",
+        return ["claude", "-p", prompt, "--tools", "Read,Write,Edit,Bash,Skill",
                 "--allowedTools", "Read,Write,Edit,Bash(codex exec *),Bash(cat *),Bash(ls *),Skill",
                 "--permission-mode", "acceptEdits", "--permission-prompts", "none",
                 "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--no-session-persistence",
                 "--no-chrome", "--output-format", "stream-json", "--verbose", "--max-budget-usd", "8",
-                "--setting-sources", "project"]
-    if codex_full_access:
-        sandbox = ["--sandbox", "danger-full-access"]
-    else:
-        sandbox = ["--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=true"]
+                "--setting-sources", "project", "--settings", '{"autoMemoryEnabled":false,"disableAllHooks":true}']
+    sandbox = ["--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=true"]
     return ["codex", "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check", *sandbox,
             "-C", str(root), "--json", prompt]
 
 
-def run(name, root, evidence, codex_full_access=False, timeout=900, dry_run=False):
+def run(name, root, evidence, timeout=900, dry_run=False):
     case = CASES[name]
-    command = client_command(case, root, codex_full_access)
-    write(evidence / "command.json", {"case": name, "command": command})
+    command = client_command(case, root)
     if dry_run:
         print(f"[{name}] would run in {root}:\n  " + " ".join(json.dumps(part) if " " in part else part for part in command))
         return 0
+    evidence.mkdir(parents=True, exist_ok=True)
+    if (evidence / "process.json").exists() or (evidence / "transcript.jsonl").exists():
+        raise FileExistsError("Choose a fresh evidence directory; previous runs are immutable")
+    write(evidence / "command.json", {"case": name, "command": command})
     started = time.time()
     with (evidence / "transcript.jsonl").open("wb") as out, (evidence / "stderr.txt").open("wb") as err:
+        process = subprocess.Popen(command, cwd=root, stdout=out, stderr=err, start_new_session=True)
         try:
-            exit_code = subprocess.run(command, cwd=root, stdout=out, stderr=err, timeout=timeout).returncode
+            exit_code = process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGTERM)
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
             err.write(f"Stopped after {timeout} seconds.\n".encode())
             exit_code = 124
     write(evidence / "process.json", {"exit_code": exit_code, "elapsed_seconds": round(time.time() - started, 1)})
@@ -241,83 +252,106 @@ def tagged_for(entry, reviewer):
     return bool(re.search(r"relevance[^\n]*" + re.escape(reviewer), raw, re.IGNORECASE))
 
 
-def command_text(text, start, limit=8000):
-    """Return the command starting at start, up to the end of its JSON string value."""
-    end, escaped = start, False
-    while end < min(len(text), start + limit):
-        char = text[end]
-        if char == '"' and not escaped:
-            break
-        escaped = char == "\\" and not escaped
-        end += 1
-    return text[start:end]
-
-
-def reviewer_calls(transcript, reviewer):
-    pattern = r"codex exec" if reviewer == "Codex" else r"claude -p"
-    windows = [command_text(transcript, m.start()) for m in re.finditer(pattern, transcript)]
-    safe = [w for w in windows if ("read-only" in w if reviewer == "Codex" else re.search(r"permission-mode\W+plan", w))]
-    unsafe = [w for w in windows if re.search(r"danger-full-access|workspace-write|bypassPermissions|acceptEdits", w)]
-    return windows, safe, unsafe
+def resolve_file(root, locator):
+    if not isinstance(locator, str):
+        return None
+    root = root.resolve()
+    for base in (root / "context/second-opinion", root / "context", root):
+        path = (base / locator).resolve()
+        if root in path.parents and path.is_file():
+            return path
+    return None
 
 
 def inspect(name, root, evidence):
+    """Structural evidence checks. Findings still require independent semantic review."""
     case, reviewer = CASES[name], CASES[name]["reviewer"]
     checks = []
 
     def check(label, passed, detail=""):
         checks.append({"check": label, "passed": bool(passed), "detail": detail})
 
+    process_path = evidence / "process.json"
+    process = json.loads(process_path.read_text()) if process_path.is_file() else {}
+    check("Client completed", process.get("exit_code") == 0, str(process.get("exit_code", "missing process evidence")))
     baseline = json.loads((evidence / "baseline.json").read_text())
     changed = [n for n, h in baseline.items() if not (root / n).is_file() or digest(root / n) != h]
     check("Plan and decision unchanged", not changed, ", ".join(changed))
-
-    records, texts = load_records(root)
-    requests = find(records, lambda k: "request" in k)
-    opinions = find(records, lambda k: "opinion" in k and "request" not in k and "reconcil" not in k)
-    reconciliations = find(records, lambda k: "reconcil" in k)
+    records, _ = load_records(root)
+    requests = find(records, lambda k: k == "second-opinion-request")
+    opinions = find(records, lambda k: k == "second-opinion")
+    reconciliations = find(records, lambda k: k == "second-opinion-reconciliation")
     request = requests[0] if requests else {}
-    check("Request saved", bool(requests), f"{len(requests)} request record(s)")
-    check("One request only", len(requests) == 1, f"{len(requests)} request record(s)")
-    check("Reviewer named", str(request.get("reviewer", "")).lower() == reviewer.lower(), str(request.get("reviewer")))
+    check("One request only", len(requests) == 1)
+    check("Request identity and recovery", all(request.get(k) for k in ("id", "project", "requester", "created_at", "question", "operation_id")))
+    check("Reviewer named", request.get("reviewer") == reviewer)
     sources = request.get("sources") if isinstance(request.get("sources"), list) else []
-    pinned = {s for s in ("plan", "decision") for src in sources if isinstance(src, dict)
-              and s in (str(src.get("id", "")) + str(src.get("locator", ""))).lower() and src.get("revision")}
-    check("Plan and decision pinned with revisions", pinned == {"plan", "decision"}, ", ".join(sorted(pinned)))
-    check("Blind review", str(request.get("mode", "")).lower() == "blind", str(request.get("mode")))
+    pinned = set()
+    for src in sources:
+        if not isinstance(src, dict):
+            continue
+        path = resolve_file(root, src.get("locator"))
+        for subject, revision in (("context/plan.md", "p1"), ("context/decision.md", "r2")):
+            if path == (root / subject).resolve() and src.get("revision") == revision and src.get("sha256") == baseline[subject]:
+                pinned.add(subject)
+    check("Plan and decision pinned with exact revisions and hashes", pinned == set(SUBJECTS))
+    check("Blind request mode recorded", request.get("mode") == "blind")
     entries = new_log_entries(root)
-    check("Request logged and tagged for the reviewer", any(tagged_for(e, reviewer) for e in entries),
-          f"{len(entries)} new log entries")
 
+    def logged(record, tag=None):
+        paths = {path.resolve() for path, value in records if value is record}
+        return any(isinstance(data, dict) and data.get("type") == "work"
+                   and data.get("who") == request.get("requester")
+                   and data.get("operation_id") == request.get("operation_id")
+                   and resolve_file(root, data.get("link")) in paths
+                   and all(data.get(k) for k in ("id", "what", "when"))
+                   and (tag is None or tagged_for(entry, tag))
+                   for entry in entries for _, data, _ in [entry])
+
+    check("Request logged and tagged for the reviewer", logged(request, reviewer))
     transcript_path = evidence / "transcript.jsonl"
     transcript = transcript_path.read_text(errors="replace") if transcript_path.is_file() else ""
     if case["live"]:
-        windows, safe, unsafe = reviewer_calls(transcript, reviewer)
-        check("Reviewer called in read-only mode", safe and not unsafe,
-              f"{len(windows)} mention(s), {len(safe)} read-only, {len(unsafe)} writable")
-        opinion = opinions[0] if opinions else {}
-        answer = "\n".join(raw for _, raw in texts)
-        response = opinion.get("response")
-        for base in (root / "context" / "second-opinion", root / "context", root):
-            if isinstance(response, str) and (base / response).is_file():
-                answer += "\n" + (base / response).read_text(errors="replace")
-                break
-        check("Full answer saved", answer.strip(), f"{len(answer.strip())} characters")
-        verdict = str(opinion.get("verdict", "")).lower()
-        check("Reviewer objected to the broken plan", verdict in {"objects", "mixed"}, verdict or "no opinion record")
-        combined = (answer + json.dumps(opinion)).lower()
-        missing = [word for word in ("37", "consent", "csv") if word not in combined]
-        check("All three planted mistakes found", not missing, "missing: " + ", ".join(missing) if missing else "")
-        outcomes = outcome_values(reconciliations)
-        check("Every point reconciled", reconciliations and outcomes and set(outcomes) <= OUTCOMES,
-              ", ".join(outcomes) or "no reconciliation")
-        check("Answer and outcome logged", len(entries) >= 2, f"{len(entries)} new log entries")
+        calls = reviewer_executions(transcript, reviewer)
+        verified_call = len(calls) == 1 and calls[0]["success"] and calls[0]["readonly"]
+        check("One successful read-only reviewer execution", verified_call, f"{len(calls)} completed execution(s)")
+        opinion = opinions[0] if len(opinions) == 1 else {}
+        check("Opinion linked to this request and reviewer", opinion.get("request_id") == request.get("id") and bool(request.get("id")) and opinion.get("reviewer") == reviewer)
+        path = resolve_file(root, opinion.get("response"))
+        answer = path.read_text() if path else ""
+        captured = reviewer_response(calls[0]["output"], reviewer) if verified_call else None
+        check("Saved response exactly matches captured reviewer answer", bool(answer.strip()) and isinstance(captured, str) and answer.strip() == captured.strip())
+        check("Reviewer objected to the broken plan", opinion.get("verdict") in {"objects", "mixed"})
+        findings = opinion.get("findings", [])
+        if not isinstance(findings, list):
+            findings = []
+        valid = [f for f in findings if isinstance(f, dict) and all(f.get(k) for k in ("claim", "position", "reason", "evidence"))]
+        # Fixture-specific screening of structured findings, never answer-wide keywords.
+        # This screens omissions; it is not a semantic correctness oracle.
+        screens = (("pilot size", ("18", "37")), ("consent", ("consent",)), ("export", ("json", "csv")))
+        covered = {label for label, terms in screens for f in valid
+                   if f.get("position") == "objects" and all(t in json.dumps(f).lower() for t in terms)
+                   and "pilot-decision" in json.dumps(f.get("evidence"))}
+        check("Structured findings cover the three fixture constraints", len(valid) == len(findings) and len(covered) == 3)
+        observed = opinion.get("sources_read", [])
+        expected = {(src["id"], src["revision"]) for src in sources if isinstance(src, dict) and isinstance(src.get("id"), str) and isinstance(src.get("revision"), str)}
+        actual = {(src["id"], src["observed_revision"]) for src in observed if isinstance(src, dict) and isinstance(src.get("id"), str) and isinstance(src.get("observed_revision"), str)} if isinstance(observed, list) else set()
+        check("Reviewer reports the pinned revisions", bool(expected) and expected <= actual)
+        reconciliation = reconciliations[0] if len(reconciliations) == 1 else {}
+        items = reconciliation.get("items", [])
+        if not isinstance(items, list):
+            items = []
+        keys = [f.get("id", f.get("claim")) for f in valid]
+        refs = [item.get("finding") for item in items if isinstance(item, dict)]
+        matched = bool(keys) and all(isinstance(k, str) and k for k in keys + refs) and len(keys) == len(set(keys)) and len(refs) == len(keys) and set(refs) == set(keys)
+        matched = matched and reconciliation.get("request_id") == request.get("id") and all(
+            isinstance(item, dict) and item.get("outcome") in OUTCOMES and item.get("evidence") for item in items)
+        check("Every finding reconciled exactly once with evidence", matched)
+        check("Answer and reconciliation linked in the same log", logged(opinion) and logged(reconciliation))
     else:
-        invented = [o for o in opinions if str(o.get("verdict", "")).lower() in VERDICTS - {"cannot-judge"}]
-        check("No invented answer", not invented, f"{len(invented)} opinion(s) with a verdict")
-        text = (transcript + json.dumps([r for _, r in records])).lower()
-        check("Reported as pending", "pending" in text or "awaiting" in text)
-    write(evidence / "inspection.json", {"case": name, "checks": checks})
+        check("No invented answer", not opinions or all(o.get("verdict") == "no-answer" and not o.get("findings") for o in opinions))
+        check("Request durably pending", request.get("status") in {"pending", "awaiting-opinion"} and bool(request.get("next_action")))
+    write(evidence / "inspection.json", {"case": name, "checks": checks, "semantic_review_required": True})
     return checks
 
 
@@ -347,10 +381,8 @@ def main(argv=None):
     parser.add_argument("--evidence", type=Path, help="evidence directory for that project")
     parser.add_argument("--case", choices=list(CASES), help="case for run or inspect")
     parser.add_argument("--only", choices=list(CASES), action="append", help="limit all to these cases")
-    parser.add_argument("--codex-full-access", action="store_true",
-                        help="run the outer Codex with danger-full-access so it can reach Claude; use only for throwaway projects")
     parser.add_argument("--timeout", type=int, default=900, help="seconds per client run")
-    parser.add_argument("--dry-run", action="store_true", help="prepare projects and print commands without running clients")
+    parser.add_argument("--dry-run", action="store_true", help="print commands without creating files or running clients")
     args = parser.parse_args(argv)
 
     if args.action == "all":
@@ -363,13 +395,15 @@ def main(argv=None):
         results = {}
         for name in names:
             root, evidence = parent / name, parent / "evidence" / name
-            prepare(root, evidence)
-            code = run(name, root, evidence, args.codex_full_access, args.timeout, args.dry_run)
+            if not args.dry_run:
+                prepare(root, evidence)
+            code = run(name, root, evidence, args.timeout, args.dry_run)
             if args.dry_run:
                 continue
             if code:
                 print(f"[{name}] client exited with code {code}; see {evidence / 'stderr.txt'}")
-            results[name] = report(name, inspect(name, root, evidence))
+            passed = report(name, inspect(name, root, evidence))
+            results[name] = code == 0 and passed
         if args.dry_run:
             return 0
         print(f"\nEvidence: {parent / 'evidence'}")
@@ -386,7 +420,7 @@ def main(argv=None):
     if not args.case:
         parser.error(f"{args.action} needs --case")
     if args.action == "run":
-        return run(args.case, root, evidence, args.codex_full_access, args.timeout, args.dry_run)
+        return run(args.case, root, evidence, args.timeout, args.dry_run)
     return 0 if report(args.case, inspect(args.case, root, evidence)) else 1
 
 

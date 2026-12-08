@@ -11,7 +11,7 @@ Persist the request before contacting the reviewer. Use `schema_version: 1`, `ki
 | `id`, `project`, `requester`, `reviewer`, `created_at` | Stable request and project identities, both agent names from the Agent Registry when configured, timezone-aware time |
 | `question` | One answerable question about the subject, in the user's terms |
 | `mode` | `blind` (default): sources and question only. `informed`: also includes the requester's labelled conclusion for the reviewer to challenge |
-| `sources` | Array of `{id, locator, revision}` the reviewer must read; optional `sha256` for local file bytes. Include governing decisions that bound the answer |
+| `sources` | Array of `{id, locator, revision}` the reviewer must read; `sha256` for local file bytes. Include governing decisions that bound the answer |
 | `shared_excerpts` | Text sent to a reviewer that cannot open the store itself, each with its source `id` and revision |
 | `constraints` | Read-only; answer only; do not consult another agent; plus any scope or confidentiality limits that apply |
 | `route` | One of the [routes](#routes) below |
@@ -56,7 +56,7 @@ The record states what the reviewer said. The requester's view of each finding g
 
 ## Reconciliation
 
-The requester re-opens the exact source behind each finding before agreeing or disputing it. Each entry names the `finding` and its `outcome`, with `evidence`. Outcomes:
+The requester re-opens the exact source behind each finding before agreeing or disputing it. Each entry names the `finding` by its exact claim or stable finding ID and its `outcome`, with `evidence`. Reconcile every finding exactly once; record the request ID on the reconciliation. Outcomes:
 
 | Outcome | Meaning |
 | --- | --- |
@@ -84,8 +84,10 @@ Choose the first route that already exists. Installing software or changing anot
 | Route | When it exists | Read-only form |
 | --- | --- | --- |
 | `tool` | A plugin or tool server in the current client sends prompts to the reviewer | Use the bridge's review or consult action. Avoid actions that delegate edits |
-| `command` | The reviewer's command-line client is installed and signed in on a machine your authorized shell can reach | Codex: `codex exec --sandbox read-only --ephemeral -o <answer-file> "<message>"`. Claude Code: `claude -p "<message>" --permission-mode plan` |
+| `command` | The reviewer's command-line client is installed and signed in on a machine your authorized shell can reach | Codex: `codex exec --sandbox read-only --ephemeral --json "<message>"`. Claude Code: `claude -p "<message>" --permission-mode plan --output-format json` |
 | `trail` | Both agents use the same project store | The tagged request entry; the reviewer answers on its next wake |
+
+Capture the command result, its exit status and the structured output. For Codex, the last completed agent message before `turn.completed` is the final answer; for Claude, use the successful result envelope. Keep that full answer unchanged alongside the execution evidence. A failed or truncated response does not establish a complete answer.
 
 Run a command from the project directory with a bounded timeout. Codex expects a Git repository there; outside one, add `--skip-git-repo-check` only when the user agrees. A tool server that exposes the reviewer's full tool set gives it write access; prefer a review-only bridge. Chat apps usually have no live route to another agent, so they use the trail.
 
