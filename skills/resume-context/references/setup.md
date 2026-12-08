@@ -60,7 +60,9 @@ For read-only use, no write probe is needed. When setup includes authorization t
 
 ## 4. Save and explain
 
-Save `.context-engineering/config.json` under the project, or the explicit config path. The optional helper is `scripts/configure.py` in the installed skill; `init` never overwrites an existing file or writes remotely. `validate` checks structure only. `validate --ready resume|preserve|audit` also checks required mappings and recorded read/enumeration verification; it still cannot prove live access or authorize mutation.
+Save `.context-engineering/config.json` under the project, or the explicit config path.
+
+In a chat app, or any client without an authorized project directory, the configuration lives with the user. Return the finished configuration as one compact settings block: store, project root, log, Agent Registry, this agent's declared name and its last-read marker locator. Ask the user to paste it into the client's project instructions. On later runs, treat settings supplied there as the explicit configuration. Keep each agent's marker in the store itself, at the locator the block names. Never put credentials in the block. The optional helper is `scripts/configure.py` in the installed skill; `init` never overwrites an existing file or writes remotely. `validate` checks structure only. `validate --ready resume|preserve|audit` also checks required mappings and recorded read/enumeration verification; it still cannot prove live access or authorize mutation.
 
 The helper rejects symlinked destination components. Select the intended real directory explicitly if an alias is intentional. Run configuration setup with one writer; its path preflight is not a filesystem sandbox or an interprocess lock.
 
