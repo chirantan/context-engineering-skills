@@ -20,7 +20,7 @@ Use it whenever one piece of work passes through more than one AI chat.
 
 - **You use different tools for different steps.** Research in one tool and writing in another.
 - **You hit a message limit halfway through** and want to carry on somewhere else today.
-- **You want a second opinion.** One AI drafts and another checks the claims before anything goes out.
+- **You want a second opinion.** One AI drafts and another checks the claims before anything goes out. Your agent can ask the other one directly and bring back the answer. [How second opinions work](docs/second-opinion.md)
 - **You come back after a break** and the old chat is gone, or too long to scroll through.
 - **Several AI helpers share a project**, some of them on a schedule, and each needs to know what the others did.
 - **You hand work to a colleague** who uses their own AI.
@@ -88,6 +88,7 @@ Start your message with "Use project-work" and say what you want:
 | Picking up | Use project-work. Pick up where we left off on [project]. |
 | At a stopping point | Use project-work. Save what we decided and what's left, with links to the work and what you checked. |
 | Asking for a review | Use project-work. Review [document] against the notebook. Check its claims and note which version you reviewed. |
+| Getting a second opinion | Use project-work. Get a second opinion from [another agent] on [document]. [question] |
 | Something feels off | Use project-work. Check this project's notebook for contradictions and missing pieces. Tell me what you find before fixing anything. |
 
 On the first run, the agent looks at what's already on the page and suggests where things should go before it creates anything.
@@ -120,7 +121,7 @@ Chirantan
 
 ## For developers
 
-- Install in [Claude Code](docs/clients/claude.md) or [Codex](docs/clients/codex.md), or read the [full setup guide](docs/get-started.md). Claude Code also offers `/project-work`, `/save`, `/resume-context` and `/audit-context`; Codex uses `$project-work`, `$save`, `$resume-context` and `$audit-context`.
+- Install in [Claude Code](docs/clients/claude.md) or [Codex](docs/clients/codex.md), or read the [full setup guide](docs/get-started.md). Claude Code also offers `/project-work`, `/save`, `/resume-context`, `/audit-context` and `/second-opinion`; Codex uses the same names with `$`.
 - [How the shared record works](docs/continuity.md) and [the record model](shared/model.md)
 - Evidence: [test results](docs/test-results.md), [startup token measurement](docs/warm-start-evidence.md), [source audit](docs/source-audit.md) and [usage notes](docs/usage-evidence.md)
 - [Development and verification](docs/development.md)

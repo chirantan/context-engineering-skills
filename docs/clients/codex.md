@@ -1,13 +1,13 @@
 # Continuity Skills for Codex
 
-Copy `project-work`, `save`, `resume-context` and `audit-context` into your project's `.agents/skills/` to enable the entry point and three direct workflow commands. The five principle skills are optional separate installs. Keep every folder's supporting files. Codex discovers repository skills through `.agents/skills`; user-wide installation uses the same folder under your home directory. Avoid installing multiple copies with the same name. [Official skill locations](https://learn.chatgpt.com/docs/build-skills).
+Copy `project-work`, `save`, `resume-context`, `audit-context` and `second-opinion` into your project's `.agents/skills/` to enable the entry point and four direct workflow commands. The five principle skills are optional separate installs. Keep every folder's supporting files. Codex discovers repository skills through `.agents/skills`; user-wide installation uses the same folder under your home directory. Avoid installing multiple copies with the same name. [Official skill locations](https://learn.chatgpt.com/docs/build-skills).
 
 From the cloned package root, choose the project where you will test it. Replace the example path before running. The loop leaves an existing installation in place so you can review that version before updating it.
 
 ```sh
 context_test_project="/absolute/path/to/your/project"
 mkdir -p "$context_test_project/.agents/skills"
-for skill in project-work save resume-context audit-context; do
+for skill in project-work save resume-context audit-context second-opinion; do
   destination="$context_test_project/.agents/skills/$skill"
   if test -e "$destination" || test -L "$destination"; then
     echo "Already installed: $skill. Review the existing version before updating."
@@ -31,6 +31,6 @@ The guide was checked against Codex CLI 0.155.1. Desktop, web and organization p
 
 ## Direct workflows
 
-Use `$save` to preserve progress, `$resume-context` to reconstruct current context, and `$audit-context` to inspect integrity. Keep `$project-work` as the routine entry point. The built-in `/resume` command retains its session-switching meaning.
+Use `$save` to preserve progress, `$resume-context` to reconstruct current context, `$audit-context` to inspect integrity, and `$second-opinion` to ask another agent and bring back a checked answer ([how it works](../second-opinion.md)). Keep `$project-work` as the routine entry point. The built-in `/resume` command retains its session-switching meaning.
 
 If you installed an earlier version, follow the [rename migration](../get-started.md#updating-an-earlier-installation).

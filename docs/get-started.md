@@ -1,6 +1,6 @@
 # Set up Continuity Skills
 
-Install any folder from `skills/` using your client's skill mechanism. Start with `project-work`, which bundles the workflows and principle references. The other eight folders offer direct workflow or principle invocation. Workflow folders include setup and handoff helpers; principle folders stay small. If you have individual ZIPs, import or extract them according to your client. The full source bundle, `continuity-skills.zip`, contains the skill folders directly.
+Install any folder from `skills/` using your client's skill mechanism. Start with `project-work`, which bundles the workflows and principle references. The other nine folders offer direct workflow or principle invocation, including `second-opinion` for checked answers from another agent. Workflow folders include setup and handoff helpers; principle folders stay small. If you have individual ZIPs, import or extract them according to your client. The full source bundle, `continuity-skills.zip`, contains the skill folders directly.
 
 The participating agent must be able to read skill instructions and access the selected context store. Skill installation does not connect accounts or grant access. Give every participating agent the same project destination and equivalent role mappings; machine-specific local paths can differ. The store must actually be shared or synchronized if agents run on different machines.
 
