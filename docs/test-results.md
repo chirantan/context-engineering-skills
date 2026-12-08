@@ -2,6 +2,12 @@
 
 Status: public development preview for user testing. Actual Codex and Claude catch-up trials now run successfully past authentication; live-store and broader stable-release validation remain open.
 
+## Second-opinion workflow, 8 December 2026
+
+A new `second-opinion` workflow skill asks another agent one bounded question about pinned sources and brings the answer back with each point checked. It records the request and the full answer in the shared trail, followed by the requester's reconciliation. The router bundles it, so `project-work` alone carries the workflow. The deterministic suite now passes **59 tests**; the new test checks that `project-work` and the standalone archive both include the workflow and its contract. The build's format and link checks pass for all ten skills.
+
+No live second-opinion trial has run yet. The Claude Code and Codex routes follow those tools' documented read-only commands and remain unexercised in this package.
+
 ## Interrupted Codex → Claude → Codex catch-up
 
 The trial uses actual Codex CLI 0.155.1 and Claude Code 2.1.296, each in fresh sessions with the installed `project-work` skill and one isolated custom store. Each client is terminated while requesting its second page. No earlier conversation or evaluator criteria are supplied. A new decision arrives between Codex wakes, while all seed recording timestamps are equal; an older occurrence also arrives through the log's ingress order.

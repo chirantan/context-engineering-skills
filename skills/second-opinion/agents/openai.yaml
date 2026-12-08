@@ -1,0 +1,4 @@
+interface:
+  display_name: "Second Opinion"
+  short_description: "Ask another agent and bring back a checked answer"
+  default_prompt: "Use $second-opinion for the current project work within the authorized scope."

@@ -10,13 +10,13 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOWS = ("resume-context", "save", "audit-context")
+WORKFLOWS = ("resume-context", "save", "audit-context", "second-opinion")
 PRINCIPLES = ("principle-consult-current-sources", "principle-preserve-decisions-and-scope", "principle-surface-conflicts", "principle-make-uncertainty-actionable", "principle-leave-work-verifiable")
 NAMES = WORKFLOWS + ("project-work",) + PRINCIPLES
-REFERENCES = ("handoff.md", "principles.md", "setup.md", "model.md", "records.md", "adapters/notion.md", "adapters/markdown.md", "adapters/custom.md")
+REFERENCES = ("handoff.md", "second-opinion.md", "principles.md", "setup.md", "model.md", "records.md", "adapters/notion.md", "adapters/markdown.md", "adapters/custom.md")
 PUBLIC_FILES = (
     "docs/notion-sync.md",
-    "docs/ci/validate.yml", "docs/try-it.md", "docs/use-cases.md",
+    "docs/ci/validate.yml", "docs/try-it.md", "docs/use-cases.md", "docs/second-opinion.md",
     "scripts/build.py", "scripts/configure.py", "scripts/handoff.py", "tests/test_handoff.py",
     "docs/clients/codex.md", "docs/clients/claude.md", "docs/continuity.md", "docs/usage-evidence.md",
     "evals/continuity.py", "evals/catch_up.py", "tests/test_package.py", "tests/test_fixture.py",
@@ -46,6 +46,7 @@ DISPLAY = {
     "resume-context": ("Resume Context", "Resume from current evidence and unfinished work"),
     "save": ("Save", "Save useful work with verified recovery steps"),
     "audit-context": ("Audit Context", "Check context health, coverage and safe repairs"),
+    "second-opinion": ("Second Opinion", "Ask another agent and bring back a checked answer"),
 }
 
 

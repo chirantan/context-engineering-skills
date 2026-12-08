@@ -23,6 +23,7 @@ Perform the requested domain work with the appropriate tools or domain skills. T
 - Before writing related artifacts or review evidence, follow the recoverable-operation steps in [save](references/workflows/save.md): persist the operation plan first. In a unified log, that plan and its later outcome are linked work entries in the same trail. Do not postpone the first checkpoint until after the artifact write.
 - Use [save](references/workflows/save.md) after material progress and before interruption, compaction or transfer. Keep the operation recoverable if persistence fails.
 - Use [audit-context](references/workflows/audit-context.md) when context integrity is in question or a health check is requested. A routine work segment does not require a full workspace audit.
+- Use [second-opinion](references/workflows/second-opinion.md) when the user asks for another agent's view or an independent check before a consequential step. One request and one answer; the opinion informs the owner and approves nothing.
 - Follow [surface conflicts](references/principles/principle-surface-conflicts.md) for unresolved authority or overlapping edits; continue unaffected work.
 
 Load only the workflow section and source evidence needed. A routing table is an index, not an instruction to read every file at startup. The bundled workflows and principles make this entry point usable without companion skill installations.

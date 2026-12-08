@@ -224,6 +224,20 @@ class PackageTests(unittest.TestCase):
             self.assertIn("tests/test_package.py", names)
             self.assertIn("skills/resume-context/SKILL.md", names)
 
+    def test_project_work_bundles_second_opinion(self):
+        builder.build(self.root)
+        with zipfile.ZipFile(self.root / "dist/project-work.zip") as z:
+            names = set(z.namelist())
+            self.assertIn("project-work/references/workflows/second-opinion.md", names)
+            self.assertIn("project-work/references/second-opinion.md", names)
+            body = z.read("project-work/references/workflows/second-opinion.md").decode()
+            self.assertIn("](../second-opinion.md", body)
+            self.assertNotIn("](references/", body)
+        with zipfile.ZipFile(self.root / "dist/second-opinion.zip") as z:
+            names = set(z.namelist())
+            self.assertIn("second-opinion/SKILL.md", names)
+            self.assertIn("second-opinion/references/second-opinion.md", names)
+
     def test_renamed_bundle_keeps_original_behavioral_evidence(self):
         builder.build(self.root)
         with zipfile.ZipFile(self.root / "dist/continuity-skills.zip") as z:
