@@ -1,6 +1,6 @@
 # Operating principles
 
-These five portable principles are version 1.0.0. They codify a working practice; they are not claims about perfect historical compliance.
+Leave Work Verifiable is version 1.0.1; the other four principles remain version 1.0.0. The new revision requires an exact-source recheck before reporting missing evidence or a mismatch. Earlier definitions remain in version history and the evidence identifies the version tested. These principles codify a working practice; they are not claims about perfect historical compliance.
 
 | Principle | Trigger |
 | --- | --- |

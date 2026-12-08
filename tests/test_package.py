@@ -55,6 +55,67 @@ class ConfigTests(unittest.TestCase):
                 configure.create_config(p, self.config)
             self.assertEqual(p.read_bytes(), before)
 
+    def unified_config(self):
+        config = copy.deepcopy(self.config)
+        config["roles"] = {x: {"locator": x + ".json"} for x in configure.REQUIRED["resume"]}
+        for role in ("log", "journal", "decisions", "events"):
+            config["roles"][role] = {"locator": "log", "fields": {"type": "Type"}}
+        config["roles"]["agents"] = {"locator": "agents.json"}
+        config["roles"]["routines"] = {"locator": "routines.json"}
+        config["catch_up"] = {"agents": {
+            "Finch": {"marker": "markers/finch.json", "view": "views/finch"},
+            "Pebble": {"marker": "markers/pebble.json"},
+        }}
+        config["verification"].update(read="pass", enumerate="pass", evidence=["Synthetic scoped log and boundary inspected."])
+        return config
+
+    def test_unified_roles_share_one_log_without_write_authority(self):
+        config = self.unified_config()
+        self.assertEqual(configure.validate(config, "resume"), [])
+        self.assertEqual(configure.validate(config, "preserve"), [])
+        self.assertEqual(config["mode"], "read-only")
+        self.assertEqual(config["verification"]["write"], "untested")
+
+    def test_unified_log_rejects_parallel_journal_decision_or_event_store(self):
+        for role in ("journal", "decisions", "events"):
+            with self.subTest(role=role):
+                config = self.unified_config()
+                config["roles"][role]["locator"] = "separate-trail"
+                self.assertTrue(any(f"roles.{role}" in e for e in configure.validate(config)))
+
+    def test_catch_up_needs_identity_marker_and_registry(self):
+        config = self.unified_config()
+        del config["catch_up"]["agents"]
+        self.assertTrue(any("catch_up.agents" in e for e in configure.validate(config)))
+        config = self.unified_config()
+        del config["catch_up"]["agents"]["Finch"]["marker"]
+        self.assertTrue(any("Finch.marker" in e for e in configure.validate(config)))
+        config = self.unified_config()
+        config["catch_up"]["agents"]["Pebble"]["marker"] = "markers/finch.json"
+        self.assertTrue(any("separate last-read marker" in e for e in configure.validate(config)))
+        for missing in ("log", "agents"):
+            config = self.unified_config()
+            del config["roles"][missing]
+            self.assertTrue(any("mapping for " + missing in e for e in configure.validate(config)))
+        config = self.unified_config()
+        del config["catch_up"]
+        self.assertEqual(configure.validate(config), [])
+        self.assertTrue(any("catch_up" in e for e in configure.validate(config, "resume")))
+
+    def test_malformed_catch_up_fails_without_crashing(self):
+        for value in (None, [], "view", {}, {"agents": []}, {"agents": {}}, {"agents": {"": {}}}, {"agents": {"Finch": None}}, {"agents": {"Finch": {"marker": [], "view": []}}}):
+            with self.subTest(value=value):
+                config = self.unified_config()
+                config["catch_up"] = value
+                self.assertTrue(configure.validate(config))
+
+    def test_catch_up_view_optional_and_credentials_still_rejected(self):
+        config = self.unified_config()
+        del config["catch_up"]["agents"]["Finch"]["view"]
+        self.assertEqual(configure.validate(config, "resume"), [])
+        config["catch_up"]["agents"]["Finch"]["access_token"] = "synthetic-secret"
+        self.assertTrue(any("credentials" in e for e in configure.validate(config)))
+
     def test_symlink_config_not_followed(self):
         with tempfile.TemporaryDirectory() as tmp:
             target, link = Path(tmp).resolve() / "target", Path(tmp).resolve() / "config.json"
@@ -157,7 +218,7 @@ class PackageTests(unittest.TestCase):
 
     def test_bundle_includes_rebuild_sources(self):
         builder.build(self.root)
-        with zipfile.ZipFile(self.root / "dist/context-engineering-skills.zip") as z:
+        with zipfile.ZipFile(self.root / "dist/continuity-skills.zip") as z:
             names = set(z.namelist())
             self.assertIn("scripts/build.py", names)
             self.assertIn("tests/test_package.py", names)
@@ -165,7 +226,7 @@ class PackageTests(unittest.TestCase):
 
     def test_renamed_bundle_keeps_original_behavioral_evidence(self):
         builder.build(self.root)
-        with zipfile.ZipFile(self.root / "dist/context-engineering-skills.zip") as z:
+        with zipfile.ZipFile(self.root / "dist/continuity-skills.zip") as z:
             for old_name in ("resume-project-work", "preserve-project-knowledge", "audit-context-integrity"):
                 for suffix in ("", "-additional", "-regression"):
                     path = f"evals/results/{old_name}{suffix}.json"
@@ -179,14 +240,14 @@ class PackageTests(unittest.TestCase):
         private.mkdir()
         (private / "config.json").write_text('{"private":"do not ship"}')
         builder.build(self.root)
-        with zipfile.ZipFile(self.root / "dist/context-engineering-skills.zip") as z:
+        with zipfile.ZipFile(self.root / "dist/continuity-skills.zip") as z:
             self.assertFalse(any(".context-engineering" in x for x in z.namelist()))
 
     def test_unrelated_note_or_json_never_enters_bundle(self):
         (self.root / "docs/private.md").write_text("Confidential account information")
         (self.root / "scripts/config.json").write_text('{"customer":"private"}')
         builder.build(self.root)
-        with zipfile.ZipFile(self.root / "dist/context-engineering-skills.zip") as z:
+        with zipfile.ZipFile(self.root / "dist/continuity-skills.zip") as z:
             self.assertNotIn("docs/private.md", z.namelist())
             self.assertNotIn("scripts/config.json", z.namelist())
 

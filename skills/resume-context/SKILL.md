@@ -14,6 +14,10 @@ Find the project's `.context-engineering/config.json`, or use the user's explici
 
 ## Assemble the working brief
 
+When a unified log is configured, first catch up on wake: read one saved filtered view or equivalent query for entries since this agent's last-read marker whose relevance tags include its declared name. Read that slice, not other agents' trails. Follow the [marker and coverage rules](references/model.md#catch-up-and-last-read-markers); verify workspace, agent and log identity, retain timestamp ties/partial batches, and advance only after incorporation and required persistence. A missing marker needs an explicit bootstrap boundary. Read-only mode proposes a marker without writing. An unavailable or capped read is partial catch-up, not “nothing new.” Relevant entries route the following checks; avoid fetching the same journal/decision history again.
+
+Use only your own marker during ordinary work. Review another agent's artifact and published evidence without reading its private cursor. A separate, explicitly authorized continuity audit may inspect other markers when needed.
+
 1. Establish the user's current goal and project. A current explicit request can change earlier priorities; do not silently absorb unrelated work. Retrieve an answerable fact before asking for it. Ask only for an unresolved choice that materially changes the work.
 2. Read the compact health record, if configured. Check its scope, age and coverage. An absent health record means unknown health, not a failure of every source. A critical unresolved conflict blocks the affected action; independent work may continue.
 3. Retrieve the relevant project/task state, active and partially superseded decisions, and the most recent matching unfinished checkpoint. Inspect the remaining scope of partially superseded decisions. Do not choose a checkpoint by timestamp alone: match project, goal and successor links. A closed checkpoint is history, not an instruction to reopen work.

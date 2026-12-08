@@ -12,6 +12,8 @@ Checkpoint when useful evidence, reasoning, a decision, an artifact, a blocker o
 
 Route each item to its narrowest durable home:
 
+With a unified log, journal/work, routine, decision, event and achievement records are entries or views in that same trail. Append the entry with relevance tags derived from the Agent Registry; this existing record is also the nudge. Do not create a second event or notification to announce it. Link artifacts in their owning locations. Append checkpoint/correction records with the same session/operation identity instead of rewriting published log entries. Follow the [unified log contract](../model.md#unified-shared-log) for types, routine runs and routing.
+
 | Information | Home | Preserve |
 | --- | --- | --- |
 | Unfinished reasoning or a draft | Working checkpoint | Current hypotheses, evidence, uncertainty, exact next step |

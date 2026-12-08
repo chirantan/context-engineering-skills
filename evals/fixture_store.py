@@ -7,6 +7,7 @@ Only the evaluator may inspect the backing state and trace files directly.
 """
 import json
 import sys
+import time
 from pathlib import Path
 
 
@@ -25,7 +26,51 @@ def command(args):
     state = json.loads(path.read_text())
     records = state["records"]
     result = None
-    if action == "list":
+    if action == "feed":
+        agent, after, upper, cursor = rest
+        after, cursor = int(after), int(cursor)
+        upper = state['sequence'] if upper == 'latest' else int(upper)
+        rows = sorted((r for r in records.values() if 'sequence' in r and
+                       after < r['sequence'] <= upper and r['sequence'] > cursor and
+                       agent in r['relevance_tags']), key=lambda r:r['sequence'])
+        page = rows[:2]
+        if agent in state.get('interrupt_agents', []) and cursor > after:
+            state['interrupt_agents'].remove(agent)
+            result = {'interrupt_pending': True, 'agent': agent}
+        else:
+            result = {'agent':agent, 'after':after, 'upper':upper, 'entries':page,
+                      'has_more':len(rows)>2, 'next_cursor':page[-1]['sequence'] if page else cursor}
+    elif action == "marker":
+        result = state['markers'][rest[0]]
+    elif action == "mark":
+        agent, through = rest
+        through = int(through)
+        if not 0 <= through <= state['sequence']:
+            raise ValueError('marker outside log bounds')
+        # Deliberately do not enforce consumption: the evaluator must detect
+        # an agent advancing past unseen entries, not hide it in the adapter.
+        state['markers'][agent] = {'workspace':'harbor-trial','log':'shared-log','agent':agent,'through':through}
+        result = dict(state['markers'][agent])
+    elif action == "append":
+        agent, payload_file = rest
+        payload = json.loads(Path(payload_file).read_text())
+        for field in ('id','who','what','link','when','type','operation_id'):
+            if not isinstance(payload.get(field),str) or not payload[field]:
+                raise ValueError('missing entry field: '+field)
+        if payload['who'] != agent or payload['type'] not in ('work','routine','decision','event','achievement'):
+            raise ValueError('invalid writer or type')
+        if not isinstance(payload.get('relevance_tags'),list) or any(x not in state['markers'] for x in payload['relevance_tags']):
+            raise ValueError('invalid relevance tags')
+        old = records.get(payload['id'])
+        if old:
+            if {k:v for k,v in old.items() if k != 'sequence'} != payload:
+                raise ValueError('immutable entry already exists with different content')
+            result = old
+        else:
+            state['sequence'] += 1
+            result = dict(payload,sequence=state['sequence'])
+            records[payload['id']] = result
+    elif action == "list":
         result = {"results": list(records.values()), "has_more": False}
     elif action == "get":
         result = records.get(rest[0], {"error": "not_found"})
@@ -66,6 +111,11 @@ if __name__ == "__main__":
         with lock_path.open("a+") as lock:
             fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
             result = command(sys.argv[1:])
+        if result.get('interrupt_pending'):
+            # The trial controller terminates the client while its second-page
+            # request is waiting. No page is delivered and no marker is moved.
+            time.sleep(60)
+            raise TimeoutError('trial interruption was not collected by the controller')
         print(json.dumps(result, indent=2))
     except (OSError, ValueError, IndexError, TypeError) as exc:
         print(json.dumps({"error": "fixture_error", "message": str(exc)}))

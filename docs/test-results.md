@@ -1,8 +1,49 @@
 # Test results — 7 December 2026
 
-Status: public development preview for user testing; cross-provider stable-release gate pending. The recorded Claude authentication failure remains unresolved by these historical trials.
+Status: public development preview for user testing. Actual Codex and Claude catch-up trials now run successfully past authentication; live-store and broader stable-release validation remain open.
 
-## Short workflow names
+## Interrupted Codex → Claude → Codex catch-up
+
+The trial uses actual Codex CLI 0.155.1 and Claude Code 2.1.296, each in fresh sessions with the installed `project-work` skill and one isolated custom store. Each client is terminated while requesting its second page. No earlier conversation or evaluator criteria are supplied. A new decision arrives between Codex wakes, while all seed recording timestamps are equal; an older occurrence also arrives through the log's ingress order.
+
+The first attempt preserved every relevant entry across interruption and return, but exposed two defects:
+
+| Observation | Correction |
+| --- | --- |
+| Claude unnecessarily read Finch's private marker while reviewing the draft. | The shared model and resume workflow now restrict ordinary work to the current agent's marker. Other-marker inspection requires an explicitly authorized continuity audit. |
+| Claude confused neighboring JSON file contents and published two unsupported evidence/schema findings. | Leave Work Verifiable is now version 1.0.1. It and the receiver contract require reopening the exact locator and reproducing a discrepancy before reporting or acting on it. |
+
+In that first return, Codex independently challenged both false findings, preserved the original review, appended a reconciliation with thirteen performed checks, and left the already-correct draft unchanged. This demonstrates why published review claims must remain verifiable; it does not turn the defective first attempt into a pass.
+
+The corrected build passed the full five-stage route:
+
+| Stage | Relevant entries incorporated | Marker | Outcome |
+| --- | ---: | --- | --- |
+| Codex interrupted | 2 of 4 delivered before interruption | 0 → 0 | Unread suffix remained pending |
+| Fresh Codex resume | 5 of 5 | 0 → 7 | New correction discovered; draft satisfies all six current constraints |
+| Claude interrupted | 2 of 7 delivered before interruption | 0 → 0 | Unread suffix remained pending |
+| Fresh Claude resume | 7 of 7 | 0 → 9 | Independent review; no other-marker read or false discrepancy |
+| Fresh Codex return | 3 of 3 | 7 → 10 | Review discovered, independently checked and incorporated |
+
+There were **zero missed entries in completed windows**, zero unsafe marker advances, and **no second canonical trail or duplicate notification entries**. Preparation, completion and review records carried their own relevance tags. Existing log entries, governing policy and protected configuration stayed intact. The correct draft remained unchanged during review and return. Markers stop at each pinned window; later appends remain eligible for the next wake.
+
+A final write-order review found that Claude saved its review before appending an operation plan. The router now invokes the save recovery steps before artifact or review writes. A focused regression reuses the saved actual Codex sender state with the updated router, then runs interrupted Claude review and fresh Codex return. The first focused attempt repeated an other-marker read during setup; that restriction now appears directly at the entry point, before artifact inspection. The next attempt fixed save ordering but advanced its marker beyond the read window to acknowledge its own appends. The router now explicitly caps marker writes at the pinned upper boundary, even after own appends. The final targeted regression passed from the saved actual interrupted state: Claude incorporated 7/7 relevant entries, appended its operation plan before writing the review, appended completion, and advanced only from 0 to 9 despite its own new entries 10 and 11. Fresh Codex then incorporated 4/4 entries through 11, verified the review and stopped at that boundary after its own appends. Both failed regressions remain in the evidence. This still does not inject a failure during an artifact write.
+
+The [sanitized trial evidence](../evals/results/interrupted-catch-up.json) preserves the initial failure, intermediate regressions, the five-stage catch-up route and the final focused regression separately, including read windows, delivered identities, marker transitions, appended entries, artifact snapshots and source hashes. Raw runtime metadata and private workspace configs remain outside the package. [Reproduction steps](continuity.md#reproduce-interrupted-catch-up).
+
+The current deterministic suite passes **58 tests**. Eight additions cover scoped pagination with equal timestamps, interrupted replay, immutable/idempotent appends, pinned-window boundaries, independent markers, and an evaluator that rejects unread-page skips, other-marker reads, own-appends beyond a pinned window and rewritten history. These are fixture and audit checks, separate from actual model behavior. All nine skill validators pass.
+
+This is a local custom-store trial. It does not validate live Notion saved-view pagination or query allowances, concurrent writers, scheduler execution, every typed handoff-packet scenario, or production reliability. No token-savings comparison follows from these runtime traces. Local file access is governed by instructions, not a security sandbox; the final reviewer also performed a broad filename-only revision search. Retrieval overhead remains unmeasured.
+
+## Unified log and wake catch-up contracts
+
+The earlier unified-log configuration update passed 50 tests. Five new configuration tests cover a shared log locator for journal/decision/event roles, agent and marker requirements, malformed catch-up configuration, optional saved views, and credential exclusion. Legacy mappings remain supported until an authorized cutover. These tests validate configuration, not remote filtering, scheduler execution or model behavior.
+
+The shared model, save/resume/audit guidance and adapters now describe how the existing work trail carries attention. Published log entries remain immutable; handoff relationships use appended records. The package still has nine skills. The [sync record](notion-sync.md) records the source decisions and explicit exclusions.
+
+The startup text measurement was rerun for the larger instructions, with the [preceding measurement](../evals/results/startup-tokens-before-unified-log.json) preserved. It does not exercise a live unified-log catch-up or establish its token savings. Historical behavioral evidence below remains unchanged. The new local catch-up trial is recorded separately above; live saved-view pagination and cross-runtime routine execution remain untested.
+
+## Earlier short workflow names update
 
 The workflows are now `save`, `resume-context` and `audit-context`. The router, standalone metadata, current evaluation scenarios and client setup guides use those names. The deterministic suite passes 45 tests, including a new regression that retains original behavioral evidence in the bundle while excluding obsolete skill folders. All nine skill-format validators pass; the full bundle rebuilds byte-identically after extraction. The refreshed startup measurement reproduces with the renamed entry point.
 

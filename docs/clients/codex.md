@@ -1,4 +1,4 @@
-# Codex setup
+# Continuity Skills for Codex
 
 Copy `project-work`, `save`, `resume-context` and `audit-context` into your project's `.agents/skills/` to enable the entry point and three direct workflow commands. The five principle skills are optional separate installs. Keep every folder's supporting files. Codex discovers repository skills through `.agents/skills`; user-wide installation uses the same folder under your home directory. Avoid installing multiple copies with the same name. [Official skill locations](https://learn.chatgpt.com/docs/build-skills).
 
