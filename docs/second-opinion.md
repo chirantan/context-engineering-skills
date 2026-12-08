@@ -60,4 +60,27 @@ Your agent uses what is already there. It asks before installing anything or cha
 - Two agents agreeing is a good sign and still leaves room for a shared mistake. The disagreements are where the value usually is.
 - This workflow is new. Its instructions and packaging pass the automated checks, and a live trial between Claude Code and Codex is next. [Try it on one project](try-it.md) and report what happens.
 
+## Test it on your computer
+
+`evals/second_opinion.py` runs a real second opinion between Claude Code and Codex in throwaway projects, then checks what happened. Both tools need to be installed and signed in, and the test uses inference on both accounts.
+
+```sh
+cd <your continuity-skills clone> && git pull
+trial=$(mktemp -d)
+python3 evals/second_opinion.py all --parent "$trial/run" --dry-run   # prints the exact commands, runs nothing
+python3 evals/second_opinion.py all --parent "$trial/run"
+```
+
+Each case gets a fresh project whose draft plan breaks three rules of an approved decision:
+
+| Case | What happens | Passes when |
+| --- | --- | --- |
+| `claude-asks-codex` | Claude Code asks Codex through `codex exec --sandbox read-only` | Codex objects, names all three mistakes, and Claude checks each one |
+| `codex-asks-claude` | Codex asks Claude through `claude -p --permission-mode plan` | The same, in the other direction |
+| `no-route` | Claude asks Notion Agent, which has no local command | The request waits in the log as pending, with no invented answer |
+
+Every case prints a PASS or FAIL line per check: the plan stayed unchanged, the review was blind, the reviewer ran read-only, the planted mistakes were found and every point was reconciled. The evidence, including each tool's full transcript, lands in `$trial/run/evidence`. Use `--only claude-asks-codex` to run one case.
+
+If the `codex-asks-claude` case can't reach Claude, Codex's sandbox is probably blocking network access, which happens on some macOS setups even when access is turned on. Rerun that case with `--codex-full-access`. It lifts Codex's sandbox for that throwaway project only.
+
 [Back to the README](../README.md) · [The full contract](../shared/second-opinion.md)
